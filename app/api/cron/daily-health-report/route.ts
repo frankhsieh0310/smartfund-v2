@@ -13,7 +13,7 @@ import { isAuthorizedCron, unauthorizedCron } from "@/lib/cron/authorize";
 import { prisma } from "@/lib/prisma";
 import { beginRun, finishRun, reapStaleRunningRuns, readCheckpoint, writeCheckpoint } from "@/lib/cloud-ingestion/runContext";
 import { check00992BMonthlyReport } from "@/lib/daily-health-report/checkJkoamMonthlyReport";
-import { checkPipelineRunLog, checkMoneydjParseFailures, evaluateFreshness, checkEtfDataSourceGap, evaluateYahooTwReturnConsistency, evaluateFredCommodityConsistency, evaluateTdccDividendConsistency, checkCommodityTechnicalCoverage, checkFundPerformanceCoverage, checkEtfPerformanceCoverage, checkEtfHistoryFreshness, checkFundHistoryFreshness, checkCoreUniverseEtfCoverage, checkCoreUniverseFundCoverage, checkCoreUniverseFundGapDetail, checkCoreUniverseEtfGapDetail, checkActiveEtfOfficialHoldingsCoverage, checkStockTechnicalLag, checkFundHoldingsLag, checkLocalScheduleReporting, checkCoreUniverseFundCurrencyFormat, evaluateFundCurrencyOfficialConsistency, type QueryFn, type YahooTwReturnSample, type FredCommoditySample, type FundCurrencyOfficialSample, type TdccDividendSample } from "@/lib/daily-health-report/checks";
+import { checkPipelineRunLog, checkMoneydjParseFailures, evaluateFreshness, checkEtfDataSourceGap, evaluateYahooTwReturnConsistency, evaluateFredCommodityConsistency, evaluateTdccDividendConsistency, checkCommodityTechnicalCoverage, checkFundPerformanceCoverage, checkEtfPerformanceCoverage, checkEtfHistoryFreshness, checkFundHistoryFreshness, checkCoreUniverseEtfCoverage, checkCoreUniverseFundCoverage, checkCoreUniverseFundGapDetail, checkCoreUniverseEtfGapDetail, checkCoreUniverseFundKnownExceptionStatus, checkActiveEtfOfficialHoldingsCoverage, checkStockTechnicalLag, checkFundHoldingsLag, checkLocalScheduleReporting, checkCoreUniverseFundCurrencyFormat, evaluateFundCurrencyOfficialConsistency, type QueryFn, type YahooTwReturnSample, type FredCommoditySample, type FundCurrencyOfficialSample, type TdccDividendSample } from "@/lib/daily-health-report/checks";
 import { fetchTdccOffshoreDividendCsv, SOURCE as TDCC_DIVIDEND_SOURCE } from "@/lib/cron/offshoreDividendTdccSync";
 import { fetchTdccNavCsv, parseTdccNavCsv, parseTdccNavCsvRows, indexByCodeAcrossAgents, type TdccNavRow } from "@/lib/offshore-nav-sync/tdccBatchSource";
 import { mapTdccCurrencyToIso, isValidIsoCurrency } from "@/lib/tdcc-currency-map";
@@ -390,10 +390,39 @@ export async function GET(request: Request) {
   const coverage = [fundPerformanceCoverage, etfPerformanceCoverage, commodityTechnicalCoverage, etfHistoryFreshness, fundHistoryFreshness, coreUniverseEtfCoverage, coreUniverseFundCoverage];
   const etfDataSourceGap = await checkEtfDataSourceGap(query);
   const activeEtfOfficialHoldings = await checkActiveEtfOfficialHoldingsCoverage(query, 4);
+  // 2026-11-16（使用者核准，第三項告警降噪）: 要判斷STOCK_TECHNICAL_LAG是不是連續第2天以上，
+  // 需要先讀到「今天以前」每一天這支健康報告自己存的details.anomalies——跟下面原本就有的
+  // consecutiveDaysByFingerprint邏輯共用同一份14天歷史查詢，提早到這裡抓一次，不重複查詢。
+  // historicalAllAnomalySetsNewestFirst故意不filter成只剩BLOCKING（跟後面的
+  // historicalBlockingSetsNewestFirst不同）：STOCK_TECHNICAL_LAG第1天出現時會被降級成MINOR，
+  // 不會進到「昨天的BLOCKING集合」裡，如果只看BLOCKING歷史，第2天永遠數不到「昨天也有」，
+  // 連續天數就永遠卡在1——所以這裡要看「昨天的原始anomalies清單裡有沒有這個fingerprint」，
+  // 不管昨天那筆被分級成BLOCKING還是MINOR。
+  const healthReportHistoryRows = await prisma.$queryRawUnsafe<{ details: any }[]>(
+    `SELECT details FROM production_scheduler_runs
+      WHERE job_id = $1 AND status IN ('COMPLETED','PARTIAL') AND details IS NOT NULL
+      ORDER BY started_at DESC LIMIT 14`,
+    JOB,
+  );
+  const historicalAllAnomalySetsNewestFirst = healthReportHistoryRows.map((r) => {
+    const hist: any[] = Array.isArray(r.details?.anomalies) ? r.details.anomalies : [];
+    return new Set(hist.map((a) => anomalyFingerprint(a)));
+  });
+
   // 2026-11-05（使用者核准，補上個股技術指標的資料結果檢查）: 比對stock_technical跟
   // stock_history——「價格已經有新一天、技術指標還停在舊日期」直接代表使用者畫面上的技術分析
   // 可能是舊的，跟ACTIVE_ETF_OFFICIAL_HOLDINGS_GAP同一種「資料結果型」檢查，分級歸BLOCKING。
+  //
+  // 2026-11-16（使用者核准，第三項告警降噪）: 原本「任何一檔落後一天」就直接算異常、當天就推播，
+  // 會把「這次run剛好卡在價格跟技術指標寫入的中間、下次run就自己補上」這種單日時間差也當成真的
+  // 異常。改成只有連續2天以上都偵測到同一檔/同一批落後時才算BLOCKING會推播的異常；第1天先記錄
+  // 但降級成MINOR（不在推播明細裡列出來，只計入「一般」的數量），第2天如果還在，才真正BLOCKING
+  // 推播。「連續天數」沿用上面已經有的anomalyFingerprint/countConsecutiveDays機制（跟BLOCKING
+  // 清單的「已連續N天」標示同一套，不另外發明、不需要新的DB表或欄位）。
   const stockTechnicalLag = await checkStockTechnicalLag(query, 10);
+  const stockTechnicalLagConsecutiveDays = stockTechnicalLag.anomaly
+    ? countConsecutiveDays(anomalyFingerprint({ type: "STOCK_TECHNICAL_LAG" }), historicalAllAnomalySetsNewestFirst)
+    : 0;
   // 2026-11-05（使用者核准，補上基金持股的資料結果檢查）: targetMonthEndIso跟cloud-fund-holdings
   // 節流用的是同一個函式/同一套「上個月底」定義，兩邊判斷基準一致。
   const fundHoldingsLag = await checkFundHoldingsLag(query, targetMonthEndIso(), 10);
@@ -937,7 +966,7 @@ export async function GET(request: Request) {
       ? [{ type: "ACTIVE_ETF_OFFICIAL_HOLDINGS_GAP", category: "EXTERNAL_DELAY" as const, items: activeEtfGapWithEvidence.filter((e) => e.category === "EXTERNAL_DELAY") }]
       : []),
     ...(localScheduleReporting.anomaly ? [{ type: "LOCAL_SCHEDULE_NOT_REPORTED", category: SYSTEM_CATEGORY, missing: localScheduleReporting.missing }] : []),
-    ...(stockTechnicalLag.anomaly ? [{ type: "STOCK_TECHNICAL_LAG", category: SYSTEM_CATEGORY, laggingCount: stockTechnicalLag.laggingCount, sample: stockTechnicalLag.laggingSample }] : []),
+    ...(stockTechnicalLag.anomaly ? [{ type: "STOCK_TECHNICAL_LAG", category: SYSTEM_CATEGORY, laggingCount: stockTechnicalLag.laggingCount, sample: stockTechnicalLag.laggingSample, consecutiveDays: stockTechnicalLagConsecutiveDays }] : []),
     ...(fundHoldingsLag.anomaly ? [{ type: "FUND_HOLDINGS_LAG", category: SYSTEM_CATEGORY, coveragePct: fundHoldingsLag.coveragePct, laggingCount: fundHoldingsLag.laggingCount, sample: fundHoldingsLag.laggingSample }] : []),
     // 2026-10-31（使用者核准）: 單純抓取失敗(fetchFailed，例如009812這種偶發429/逾時)跟真正數值
     // 分歧分開分類——前者是來源暫時連不上，算EXTERNAL_DELAY；後者才是真的SYSTEM異常。
@@ -998,13 +1027,9 @@ export async function GET(request: Request) {
   // 版兩則訊息重複的設計）：BLOCKING明細裡每一項要標「已連續N天」，從最近幾次成功跑完的報告自己
   // 存的details.anomalies（production_scheduler_runs本來就會存，不用新建表）逐日重算各自的
   // BLOCKING fingerprint集合，由新到舊排序；14天已經遠超過任何合理的連續異常天數，足夠算對。
-  const historyRows = await prisma.$queryRawUnsafe<{ details: any }[]>(
-    `SELECT details FROM production_scheduler_runs
-      WHERE job_id = $1 AND status IN ('COMPLETED','PARTIAL') AND details IS NOT NULL
-      ORDER BY started_at DESC LIMIT 14`,
-    JOB,
-  );
-  const historicalBlockingSetsNewestFirst = historyRows.map((r) => {
+  // 2026-11-16：跟上面stockTechnicalLagConsecutiveDays共用同一份14天歷史查詢結果
+  // （healthReportHistoryRows），不重複查production_scheduler_runs。
+  const historicalBlockingSetsNewestFirst = healthReportHistoryRows.map((r) => {
     const hist: any[] = Array.isArray(r.details?.anomalies) ? r.details.anomalies : [];
     return new Set(hist.filter((a) => classifySeverity(a) === "BLOCKING").map((a) => anomalyFingerprint(a)));
   });
@@ -1012,6 +1037,13 @@ export async function GET(request: Request) {
   for (const a of blockingAnomalies) {
     const fp = anomalyFingerprint(a);
     consecutiveDaysByFingerprint[fp] = countConsecutiveDays(fp, historicalBlockingSetsNewestFirst);
+  }
+  // 2026-11-16：STOCK_TECHNICAL_LAG第1天本來就是MINOR（見severity.ts的CONSECUTIVE_DAY_GATED_
+  // TYPES），不會進到上面「BLOCKING歷史」的統計裡，用only-BLOCKING-history算出來的連續天數會
+  // 少算第1天那一天。直接用一開始已經算好的stockTechnicalLagConsecutiveDays（看的是完整的原始
+  // anomalies歷史，不限BLOCKING）覆蓋，顯示的「已連續N天」才會是真正的落後總天數。
+  if (stockTechnicalLag.anomaly && stockTechnicalLagConsecutiveDays >= 2) {
+    consecutiveDaysByFingerprint[anomalyFingerprint({ type: "STOCK_TECHNICAL_LAG" })] = stockTechnicalLagConsecutiveDays;
   }
 
   // Round-4, user-approved: send a short summary EVERY day, not only when something is wrong --
@@ -1063,6 +1095,19 @@ export async function GET(request: Request) {
       for (const { label, minPct, maxPct, days } of lowImpactByLabel.values()) {
         const pctText = minPct === maxPct ? `${minPct.toFixed(1)}%` : `${minPct.toFixed(1)}%–${maxPct.toFixed(1)}%`;
         extraNotices.push(`- ${label}：過去7天出現${days}次，覆蓋率${pctText}`);
+      }
+    }
+
+    // 2026-11-16（使用者核准，第二項告警降噪）: 新加坡大華黃金及綜合基金（美元）等
+    // CORE_UNIVERSE_FUND_KNOWN_EXCEPTION_IDS裡的已知例外，已經從上面core_universe_fund的每日
+    // 覆蓋率分母/缺口清單排除，不再觸發每日紅燈——但不是靜默刪除，這裡每週一查一次目前狀態，
+    // 只要還查無代碼就持續提醒；哪天真的解決了（例如查到真正能用的代碼、fund_history重新開始
+    // 更新），這裡自然不會再出現，不需要另外維護「已解決」名單。
+    const knownExceptionStatus = await checkCoreUniverseFundKnownExceptionStatus(query);
+    if (knownExceptionStatus.length > 0) {
+      extraNotices.push("ℹ️ 核心母體覆蓋率已知例外提醒（代碼查無，已知且已核准不計入每日紅燈，每週一提醒一次）：");
+      for (const e of knownExceptionStatus) {
+        extraNotices.push(`- ${e.name}：資料來源=${e.dataProvider ?? "無"}，fund_history最新日期=${e.fundHistoryMaxDate ?? "從未有過"}`);
       }
     }
   }

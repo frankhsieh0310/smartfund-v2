@@ -631,6 +631,22 @@ export async function checkCoreUniverseEtfGapDetail(query: QueryFn, staleDaysThr
 // 排程還在正常追的基金。
 const FROZEN_FUND_STALE_DAYS = 180;
 
+// 2026-11-16（使用者核准，第二項告警降噪——已知、已接受的例外）：新加坡大華黃金及綜合基金
+// （美元，ISIN SG9999001143）——VERIFIED funds.code/data_source都是null，深查過Yahoo/TDCC/
+// SITCA三方都查無這檔基金可用的即時報價/對照代碼，不是我方排程或比對邏輯的bug，是真正的
+// 「代碼查無」已知例外（調查過程見repo根目錄scratch_singapore_uob_gold_fix.sql）。排除在
+// 「核心母體覆蓋率」的分母跟每日缺口清單之外，不再每天觸發紅燈——但不是靜默刪除：route.ts
+// 的每週一彙總會再提醒一次目前狀態，真的哪天查到代碼解決了，提醒會自然消失。
+// 只排除這一檔USD級別本身——SGD/其他計價級別如果出現同類問題要另外個案核准，不自動套用。
+export const CORE_UNIVERSE_FUND_KNOWN_EXCEPTION_IDS: ReadonlySet<string> = new Set([
+  "2cd4c4c8-32b7-4cea-8ad0-bb43730e6de5", // 新加坡大華黃金及綜合基金(美元)
+]);
+function knownExceptionExclusionSql(column: string): string {
+  const ids = [...CORE_UNIVERSE_FUND_KNOWN_EXCEPTION_IDS];
+  if (ids.length === 0) return "";
+  return ` AND ${column} NOT IN (${ids.map((id) => `'${id}'`).join(",")})`;
+}
+
 export async function checkCoreUniverseFundCoverage(query: QueryFn, staleDaysThreshold: number): Promise<CoverageResult> {
   // 2026-10-21（使用者核准修正）: 官方從未申報過淨值的基金（latest_nav_date IS NULL）現在改成
   // 直接排除在這個指標的universe之外——它們已經有自己獨立的分類（見下面
@@ -642,7 +658,7 @@ export async function checkCoreUniverseFundCoverage(query: QueryFn, staleDaysThr
         JOIN funds f ON f.id = c.asset_id
        WHERE c.asset_type = 'FUND' AND c.status = 'APPROVED'
          AND f.latest_nav_date IS NOT NULL
-         AND f.latest_nav_date >= CURRENT_DATE - ${FROZEN_FUND_STALE_DAYS})`,
+         AND f.latest_nav_date >= CURRENT_DATE - ${FROZEN_FUND_STALE_DAYS}${knownExceptionExclusionSql("c.asset_id")})`,
     "true", staleDaysThreshold,
   );
 }
@@ -667,8 +683,24 @@ export async function checkCoreUniverseFundGapDetail(query: QueryFn, staleDaysTh
         AND (
           (SELECT MAX(h.date) FROM fund_history h WHERE h.fund_id = c.asset_id) IS NULL
           OR (SELECT MAX(h.date) FROM fund_history h WHERE h.fund_id = c.asset_id) < CURRENT_DATE - $1::int
-        )`,
+        )${knownExceptionExclusionSql("c.asset_id")}`,
     [staleDaysThreshold],
+  );
+  return rows;
+}
+
+// 2026-11-16（使用者核准）：給 route.ts 週一彙總用——已知例外目前的狀態（還查無代碼就持續出現；
+// 哪天真的解決了代碼問題，這裡自然查不到，週一彙總的提醒也會自然消失，不用手動維護「已解決」
+// 清單）。獨立於上面「排除已知例外」的覆蓋率/缺口查詢，不影響那兩個查詢的分母或清單。
+export type CoreUniverseFundKnownExceptionStatus = { fundId: string; name: string; dataProvider: string | null; fundHistoryMaxDate: string | null };
+export async function checkCoreUniverseFundKnownExceptionStatus(query: QueryFn): Promise<CoreUniverseFundKnownExceptionStatus[]> {
+  const ids = [...CORE_UNIVERSE_FUND_KNOWN_EXCEPTION_IDS];
+  if (ids.length === 0) return [];
+  const rows = await query(
+    `SELECT f.id AS "fundId", f.name, f.data_provider AS "dataProvider",
+            (SELECT MAX(h.date)::text FROM fund_history h WHERE h.fund_id = f.id) AS "fundHistoryMaxDate"
+       FROM funds f WHERE f.id = ANY($1::text[])`,
+    [ids],
   );
   return rows;
 }
@@ -968,7 +1000,23 @@ export type FundHoldingsLagResult = {
 // 1檔到位就算打開)一樣會製造假警報——多數基金本來就會晚到月底才公布，不能窗口剛打開就說剩下的
 // 都異常。改成要求「覆蓋率達到50%」才算「這個月大部分基金都已經公布、剩下的才是真的落後」，
 // 50%是跟「過半數已經到位」這個保守、可驗證的事實綁在一起，不是憑感覺挑的日期。
-export async function checkFundHoldingsLag(query: QueryFn, targetMonthEnd: string, sampleLimit = 10): Promise<FundHoldingsLagResult> {
+//
+// 2026-11-16（使用者核准，第三項告警降噪，VERIFIED對production資料庫實際查證）：直接查過去
+// 6個月、每個月底holdings快照（asset_type='FUND', source='MONEYDJ_PUBLIC_DISCLOSURE'）在
+// fund_mappings全部2,815檔MoneyDJ對照基金裡，「我方第一次寫入」的day-of-month分布：
+//   - 2026-05月底資料：到了公布月15號只有1.3%到位，18號1.5%，20號1.5%——月中遠低於50%。
+//   - 2026-07月底資料：15號22.4%，18號22.9%，20號24.9%——月中也遠低於50%。
+//   - 2026-08月底資料：18號只有8.8%，20號跳到63.0%（單日大跳，疑似我方排程批次補跑，不是
+//     官方真的在20號當天集中公布）。
+//   - 2026-06月底資料：28號只有23.4%，31號跳到94.5%（同樣單日大跳）。
+// 結論：這些「第一次寫入日」的跳躍主要反映我方排程批次執行的時間點，不是投信真正的公布節奏
+// （呼應checks.ts/route.ts其他地方「不得用日曆猜測官方節奏，要跟官方實際進度比」的原則）——
+// 所以不能把「日曆上第N天」直接當成門檻，但「月中(15號前)覆蓋率一定遠低於50%」這一點在全部
+// 取樣月份裡都成立，可以當一個保守的防呆下限：即使哪天批次排程異常提前、在月初就把覆蓋率衝
+// 衝高到50%以上（資料本身有問題的訊號，不是真的「大部分基金已公布」），也不會因為日曆還在
+// 月初就提早開窗。因此 windowOpen 改成「覆蓋率≥50%」和「已經過了當月15號（對齊公布月份，不是
+// 自然月）」兩個條件都要成立，兩者都是跟實際歷史資料對照過的保守值，不是憑感覺挑的日期。
+export async function checkFundHoldingsLag(query: QueryFn, targetMonthEnd: string, sampleLimit = 10, now = new Date()): Promise<FundHoldingsLagResult> {
   const totalRows = await query(`SELECT COUNT(*)::int AS n FROM fund_mappings WHERE moneydj_code IS NOT NULL`, []);
   const total = totalRows[0]?.n ?? 0;
   const reachedRows = await query(
@@ -980,7 +1028,9 @@ export async function checkFundHoldingsLag(query: QueryFn, targetMonthEnd: strin
   );
   const reached = reachedRows[0]?.n ?? 0;
   const coveragePct = total > 0 ? (reached / total) * 100 : 0;
-  const windowOpen = coveragePct >= 50;
+  const DISCLOSURE_WINDOW_MIN_DAY_OF_MONTH = 15; // VERIFIED：全部取樣月份月中覆蓋率都遠低於50%，見上方註解。
+  const dayOfMonth = now.getDate();
+  const windowOpen = coveragePct >= 50 && dayOfMonth >= DISCLOSURE_WINDOW_MIN_DAY_OF_MONTH;
   if (!windowOpen) {
     return { targetMonthEnd, windowOpen: false, coveragePct, laggingCount: 0, laggingSample: [], anomaly: false };
   }

@@ -70,16 +70,27 @@ export function isLowImpactCoverageGap(anomaly: { type: string; reason?: string 
   return pct != null && pct >= LOW_IMPACT_COVERAGE_THRESHOLD_PCT;
 }
 
+// 2026-11-16（使用者核准，第三項告警降噪）: 個股技術指標落後只有連續2天以上偵測到才算真的
+// BLOCKING（會被推播、列在明細裡）——單一天的落後很可能只是這次run剛好卡在價格跟技術指標
+// 寫入的中間、下一次run自己就補上，不該立刻推播。consecutiveDays由route.ts算好（用跟
+// 「已連續N天」顯示同一套countConsecutiveDays機制）放進anomaly物件；沒有這個欄位時保守地當
+// 第1天處理（降級，不升級），避免舊資料/測試資料缺欄位時意外被拉高成BLOCKING。
+const CONSECUTIVE_DAY_GATED_TYPES: Record<string, number> = {
+  STOCK_TECHNICAL_LAG: 2,
+};
+
 /** anomaly 是 route.ts `anomalies` 陣列裡的單筆物件（已經有 type/category，部分有 jobId/label）。
  *  沒列進 BLOCKING_ANOMALY_TYPES 的其他 type 預設 MINOR（白名單式「資料結果才升級」，避免遺漏
  *  判斷時意外被歸到最嚴重那一級）。*/
-export function classifySeverity(anomaly: { type: string; category?: string; jobId?: string; label?: string; reason?: string | null }): Severity {
+export function classifySeverity(anomaly: { type: string; category?: string; jobId?: string; label?: string; reason?: string | null; consecutiveDays?: number }): Severity {
   if (anomaly.category === "EXTERNAL_DELAY") return "EXTERNAL";
   if (SCHEDULE_SYMPTOM_TYPES.has(anomaly.type)) return "MINOR";
   if (anomaly.type === "FRESHNESS") {
     return anomaly.label && CORE_FRESHNESS_LABELS.has(anomaly.label) ? "BLOCKING" : "MINOR";
   }
   if (isLowImpactCoverageGap(anomaly)) return "MINOR";
+  const requiredConsecutiveDays = CONSECUTIVE_DAY_GATED_TYPES[anomaly.type];
+  if (requiredConsecutiveDays && (anomaly.consecutiveDays ?? 1) < requiredConsecutiveDays) return "MINOR";
   if (BLOCKING_ANOMALY_TYPES.has(anomaly.type)) return "BLOCKING";
   return "MINOR";
 }
