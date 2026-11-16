@@ -1008,8 +1008,17 @@ export async function GET(request: Request) {
     ...(newFundCreateFailures.length > 0
       ? [{ type: "NEW_FUND_CREATE_FAILED", category: SYSTEM_CATEGORY, count: newFundCreateFailures.length, items: newFundCreateFailures }]
       : []),
+    // 2026-11-16（使用者核准，VERIFIED富蘭克林坦伯頓全球平衡基金美元A/F股Qdis→Mdis案例）：
+    // newFundIsinConflicts的每一筆都已經是newFundListingDetection.ts createMissingOffshoreFunds()
+    // 裡「ISIN相同、TDCC代碼(taxId)也相同」才會push進skippedIsinConflict的case（見該檔案註解）
+    // ——同ISIN但代碼不同的情況根本不會進這個清單，會被當成合法新級別正常建立，不是異常。換句話
+    // 說，這個清單裡的每一筆本質上都是「官方把同一檔(同ISIN+同代碼)基金的顯示名稱換了」的改名
+    // 候選，不是「兩個不同身分的基金在搶同一個ISIN」這種真衝突。舊的NEW_FUND_ISIN_NAME_CONFLICT
+    // 名稱把這個訊號講得像是後者，容易讓看報告的人誤以為要去查是不是資料品質問題，而不是去查證
+    // 官方是否改名——改名為NEW_FUND_RENAME_CANDIDATE，讓類型名稱本身就反映真正的語意（待人工核對
+    // 官方來源確認新名稱後，用review-output的UPDATE提案處理，不自動覆寫）。
     ...(newFundIsinConflicts.length > 0
-      ? [{ type: "NEW_FUND_ISIN_NAME_CONFLICT", category: SYSTEM_CATEGORY, count: newFundIsinConflicts.length, items: newFundIsinConflicts }]
+      ? [{ type: "NEW_FUND_RENAME_CANDIDATE", category: SYSTEM_CATEGORY, count: newFundIsinConflicts.length, items: newFundIsinConflicts }]
       : []),
     ...(yahooFundCurrencyUnresolvedTotal > 0
       ? [{ type: "YAHOO_FUND_CURRENCY_UNRESOLVED", category: SYSTEM_CATEGORY, count: yahooFundCurrencyUnresolvedTotal, items: yahooFundCurrencyUnresolvedSamples }]

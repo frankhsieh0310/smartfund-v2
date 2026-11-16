@@ -68,7 +68,10 @@ const TYPE_LABELS: Record<string, string> = {
   FUND_CURRENCY_OFFICIAL_MISMATCH: "幣別與官方不符",
   FUND_CURRENCY_INVALID_FORMAT: "幣別格式錯誤",
   NEW_FUND_CREATE_FAILED: "新基金建檔失敗",
-  NEW_FUND_ISIN_NAME_CONFLICT: "新基金ISIN/名稱衝突",
+  // 2026-11-16：改名自NEW_FUND_ISIN_NAME_CONFLICT——這個type的每一筆都是同ISIN+同TDCC代碼、
+  // 只是名稱被官方換過（見newFundListingDetection.ts createMissingOffshoreFunds()的判斷邏輯），
+  // 本質是改名候選，不是兩個不同身分的基金衝突，標籤改成反映真正語意。
+  NEW_FUND_RENAME_CANDIDATE: "新基金名稱疑似官方改名（待核對更新DB）",
   NEW_FUND_SKIPPED_INVALID_CURRENCY: "新基金因幣別無效略過建檔",
   YAHOO_FUND_CURRENCY_UNRESOLVED: "基金幣別無法解析",
   RETAIL_RESTRICTED_ETF_COUNT_DROPPED: "應排除商品數量異常下降",
@@ -122,8 +125,8 @@ export function formatAnomalyDetail(a: AnomalyLike): string {
       return `${head}：${a.invalid?.length ?? 0}檔幣別格式不是三碼ISO代碼（${sampleCodes(a.invalid)}）`;
     case "NEW_FUND_CREATE_FAILED":
       return `${head}：${a.count ?? a.items?.length ?? 0}檔新基金建檔失敗（${sampleCodes(a.items)}）`;
-    case "NEW_FUND_ISIN_NAME_CONFLICT":
-      return `${head}：${a.count ?? a.items?.length ?? 0}檔新基金ISIN/名稱衝突（${sampleCodes(a.items)}）`;
+    case "NEW_FUND_RENAME_CANDIDATE":
+      return `${head}：${a.count ?? a.items?.length ?? 0}檔同ISIN+同代碼但名稱跟官方來源不同，疑似改名（${sampleCodes(a.items)}）`;
     case "YAHOO_FUND_CURRENCY_UNRESOLVED":
       return `${head}：${a.count ?? 0}檔基金幣別無法從Yahoo解析`;
     case "RETAIL_RESTRICTED_ETF_COUNT_DROPPED":
