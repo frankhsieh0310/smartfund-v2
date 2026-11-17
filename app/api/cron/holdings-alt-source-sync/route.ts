@@ -82,7 +82,7 @@ export async function GET(request: Request) {
   const shadowCycleWillReset = picked.cycleWillReset;
   const shadowCursorBefore = picked.startingState; // already reset to empty here if the cycle wrapped
 
-  let attempted = 0, fetched = 0, written = 0, writableRowCount = 0, errorCount = 0, rateLimited = false;
+  let attempted = 0, fetched = 0, written = 0, writableRowCount = 0, errorCount = 0, rateLimited = false, noOpSkipped = 0;
   let httpStatus: number | null = null;
   let consecutiveFailures = 0;
   let skippedNoHoldingsBlock = 0;
@@ -105,6 +105,7 @@ export async function GET(request: Request) {
         writableRowCount += result.holdings.holdings.length;
         const writeResult = await writeYahooOffshoreHoldings(query, YAHOO_HOLDINGS_SOURCE, { fundId: entry.fundId, yahooFundId: entry.yahooFundId, holdings: result.holdings }, writeEnabledThisRun);
         written += writeResult.written;
+        if (writeResult.skippedNoOp) noOpSkipped++;
         consecutiveFailures = 0;
       } else if (result.reason === "NO_HOLDINGS_BLOCK") {
         // 2026-10-31（使用者核准）: 頁面打得開、Yahoo自己就沒有持股區塊(貨幣市場基金/FoF等) --
@@ -153,6 +154,7 @@ export async function GET(request: Request) {
       run_mode: currentRunMode(), eligible_count: sorted.length, offshore_mapping_size: offshoreMapping.length,
       domestic_mapping_size: domesticMapping.length, offshore_attempted: offshoreAttempted, offshore_fetched: offshoreFetched,
       domestic_attempted: domesticAttempted, domestic_fetched: domesticFetched, fetched, written,
+      no_op_skipped: noOpSkipped,
       writable_row_count: writableRowCount, error_count: errorCount, rate_limited: rateLimited, http_status: httpStatus,
       skipped_no_holdings_block: skippedNoHoldingsBlock,
       stopped_reason: stoppedReason, runtime_seconds: Math.round(runtimeMs / 1000),
@@ -165,7 +167,7 @@ export async function GET(request: Request) {
     ok: true, job: JOB, runId, status, runMode: currentRunMode(), eligibleCount: sorted.length,
     offshoreMappingSize: offshoreMapping.length, domesticMappingSize: domesticMapping.length,
     offshoreAttempted, offshoreFetched, domesticAttempted, domesticFetched,
-    attempted, fetched, written, writableRowCount, errorCount, rateLimited, httpStatus, stoppedReason,
+    attempted, fetched, written, noOpSkipped, writableRowCount, errorCount, rateLimited, httpStatus, stoppedReason,
     runtimeSeconds: Math.round(runtimeMs / 1000),
     shadowCycleReset: shadowCycleWillReset,
   });

@@ -1,5 +1,5 @@
 import { createHash, randomUUID } from "node:crypto";
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { PrismaClient } from "@prisma/client";
 import {
@@ -55,6 +55,24 @@ const JOB_ID = CONFIG[MARKET].jobId;
 const DAILY_JOB_ID = CONFIG[MARKET].dailyJobId;
 const RUN_TYPE = "STOCK_PRICE_HISTORICAL";
 const RAW_ROOT = path.resolve("runtime", "historical", "yahoo", CONFIG[MARKET].rawDirectory);
+
+// 2026-11-17（效能修復, Fix 2）: findMissingStocks() 是 pg_stat_statements 比對出來的
+// 「stocks s WHERE ... NOT EXISTS (stock_history) ...」全表 NOT EXISTS 掃描之一（4.3天內
+// 5,349次呼叫、累計27,443秒），這支腳本每次被本機排程叫起都會先呼叫一次它來判斷「這個市場
+// 還有沒有缺歷史資料的股票」(line ~309)，即使這個市場早就全部補完、長期都是0筆，也還是
+// 每次都重新全表掃一次。這裡加一個跟 run-fund-risk-performance-latest.ts 同一招的檔案式
+// backoff：上次掃描若是0筆，且距今不到 MISSING_STOCKS_SCAN_BACKOFF_MS，這次直接跳過查詢、
+// 視為0筆，不送出 NOT EXISTS SQL；只影響「要不要重新掃描缺口」本身，不改每日正常資料更新
+// 的頻率，也不改這支腳本原有的 lifecycle/lock/checkpoint 機制。
+const MISSING_STOCKS_SCAN_BACKOFF_MS = 6 * 60 * 60 * 1000; // 6小時
+const missingStocksScanStatePath = path.join(RAW_ROOT, "..", `${CONFIG[MARKET].rawDirectory}-missing-scan-state.json`);
+async function readMissingStocksScanState(): Promise<{ lastScanAt: string; lastMissingCount: number } | null> {
+  try { return JSON.parse(await readFile(missingStocksScanStatePath, "utf8")); } catch { return null; }
+}
+async function writeMissingStocksScanState(lastMissingCount: number): Promise<void> {
+  await mkdir(path.dirname(missingStocksScanStatePath), { recursive: true });
+  await writeFile(missingStocksScanStatePath, JSON.stringify({ lastScanAt: new Date().toISOString(), lastMissingCount }, null, 2));
+}
 const prisma = new PrismaClient({ datasources: { db: { url: process.env.DIRECT_URL ?? process.env.DATABASE_URL } } });
 const EXCLUDED_NON_STOCK_SYMBOLS = new Set<string>();
 const OFFICIAL_CNQ_STOCK_TICKERS = new Set<string>();
@@ -306,7 +324,23 @@ async function main(): Promise<void> {
     resume?.last_symbol && MARKET_STOCK_PREFIXES[MARKET] && resume.last_symbol < universe[0]!.ticker,
   );
   if (resume?.last_symbol && resumeIndex < 0 && !checkpointPrecedesScopedUniverse) throw new Error(`CHECKPOINT_OUTSIDE_MARKET_SCOPE:${resume.last_symbol}`);
-  const missing = await findMissingStocks(resume?.last_symbol, MAX_SYMBOLS);
+  // Backoff only applies to a fresh from-scratch scan (no resume cursor) -- a resume cursor means
+  // the previous run already found and paused on real remaining work, so that case always re-queries.
+  let missing: Stock[];
+  if (!resume?.last_symbol) {
+    const priorScan = await readMissingStocksScanState();
+    const withinBackoffWindow = priorScan
+      && priorScan.lastMissingCount === 0
+      && Date.now() - new Date(priorScan.lastScanAt).getTime() < MISSING_STOCKS_SCAN_BACKOFF_MS;
+    if (withinBackoffWindow) {
+      missing = [];
+    } else {
+      missing = await findMissingStocks(resume?.last_symbol, MAX_SYMBOLS);
+      await writeMissingStocksScanState(missing.length);
+    }
+  } else {
+    missing = await findMissingStocks(resume?.last_symbol, MAX_SYMBOLS);
+  }
   const [ownLocks, ownRuns, daily] = await Promise.all([
     prisma.productionSchedulerLock.count({ where: { jobId: JOB_ID, expiresAt: { gt: new Date() } } }),
     prisma.productionSchedulerRun.count({ where: { jobId: JOB_ID, status: { in: ["RUNNING", "IN_PROGRESS", "PAUSE_REQUESTED"] }, startedAt: { gt: new Date(Date.now() - 10 * 60_000) } } }),

@@ -20,6 +20,15 @@ const CHECKPOINT_KEY = "cloud-stock-yahoo-profile-backfill:ROLLING-v2-core-unive
 const BATCH_SIZE = 500;
 const TIME_BUDGET_MS = 250_000;
 const PACE_MS = 400;
+// 2026-11-17（效能修復, Fix 2）: findStocksMissingYahooProfile()（lib/cron/stockYahooProfileBackfill.ts
+// 的 "WITH held AS (...) ... yahoo_long_name IS NULL ..." 候選查詢，4.3天內7,594次呼叫、累計
+// 19,647秒）每5分鐘被這支cron叫一次（vercel.json排程不變），即使核心母體已經全部補完
+// （候選=0）也一樣每5分鐘重新跑一次那個join候選查詢。這裡用既有的 production_scheduler_checkpoints
+// 表（沒有新schema）另開一個獨立 checkpoint_key 記錄「上次掃到空清單是什麼時候」，空清單期間
+// 直接跳過查詢本身（回SKIPPED，不動主cursor），直到 backoff 時間到才再真正查一次；只要查到非空
+// 候選就立刻清掉這個標記，下一輪恢復正常查詢頻率。不改 vercel.json 的 */5 * * * * 排程本身。
+const EMPTY_SCAN_CHECKPOINT_KEY = "cloud-stock-yahoo-profile-backfill:empty-scan-marker";
+const EMPTY_SCAN_BACKOFF_MS = 2 * 60 * 60 * 1000; // 2小時 -- 遠短於其他job的6/20小時，因為這個候選集合會隨著其他core-universe變動而變化
 
 export async function GET(request: Request) {
   if (!isAuthorizedCron(request)) return unauthorizedCron();
@@ -29,6 +38,20 @@ export async function GET(request: Request) {
   const runKey = `cloud-stock-yahoo-profile-backfill:${new Date().toISOString().slice(0, 13)}`;
   const { runId, skipped } = await beginRun({ jobName: JOB, provider: PROVIDER, runKey, universeCount: 0, batchSize: BATCH_SIZE, checkpointBefore: before });
   if (skipped) return Response.json({ ok: true, job: JOB, skipped: true, runKey });
+
+  const emptyScanMarker = await readCheckpoint(EMPTY_SCAN_CHECKPOINT_KEY);
+  if (
+    emptyScanMarker?.lastSymbol === "EMPTY" &&
+    emptyScanMarker.updatedAt &&
+    Date.now() - new Date(emptyScanMarker.updatedAt).getTime() < EMPTY_SCAN_BACKOFF_MS
+  ) {
+    await finishRun(runId, JOB, PROVIDER, started, {
+      status: "SKIPPED", attempted: 0, completed: 0, inserted: 0, updated: 0, failed: 0,
+      retryableFailures: 0, checkpointAfter: before,
+      details: { reason: "BACKOFF_NO_CANDIDATES_SINCE_LAST_EMPTY_SCAN", emptyScanMarkerUpdatedAt: emptyScanMarker.updatedAt },
+    });
+    return Response.json({ ok: true, job: JOB, skipped: true, reason: "BACKOFF_NO_CANDIDATES_SINCE_LAST_EMPTY_SCAN", runKey, emptyScanMarkerUpdatedAt: emptyScanMarker.updatedAt });
+  }
 
   const stats = newRateStats();
   let cursor = before?.lastSymbol ?? null;
@@ -71,6 +94,14 @@ export async function GET(request: Request) {
 
     const after = { lastSymbol: cursor, processed: (before?.processed ?? 0) + attempted, succeeded: (before?.succeeded ?? 0) + succeeded, failed: (before?.failed ?? 0) + failed, updatedAt: new Date().toISOString() };
     await writeCheckpoint(JOB, CHECKPOINT_KEY, runId, after);
+    // attempted===0 means findStocksMissingYahooProfile() genuinely found nothing this run (not a
+    // pacing/time-budget artifact) -- mark the empty-scan backoff window so the next ~EMPTY_SCAN_BACKOFF_MS
+    // worth of 5-minute cron ticks skip the query entirely instead of re-running the same join for
+    // nothing. Any run that DOES find candidates clears the marker immediately.
+    await writeCheckpoint(JOB, EMPTY_SCAN_CHECKPOINT_KEY, runId, {
+      lastSymbol: attempted === 0 ? "EMPTY" : null,
+      processed: 0, succeeded: 0, failed: 0,
+    });
 
     const status: "FAILED" | "PARTIAL" | "SKIPPED" | "COMPLETED" =
       attempted === 0 ? "SKIPPED"
