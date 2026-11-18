@@ -22,9 +22,11 @@ export type FxRateLookupResult = {
 
 async function queryClose(pairSymbol: string, onOrBefore: Date): Promise<{ close: string; date: string } | null> {
   const windowStart = new Date(onOrBefore.getTime() - LOOKBACK_DAYS * 86_400_000);
-  const rows = await prisma.$queryRaw<Array<{ close: unknown; open_time: Date }>>(
+  // 2026-11-18（使用者實測回報核實，跟ETF收盤價同一類問題）: close::text明確cast，避免
+  // $queryRaw把Decimal欄位先轉成JS浮點數再傳回來，出現XX.98999977這種浮點誤差尾數。
+  const rows = await prisma.$queryRaw<Array<{ close: string; open_time: Date }>>(
     Prisma.sql`
-      SELECT close, open_time
+      SELECT close::text AS close, open_time
       FROM fx_candles
       WHERE pair_symbol = ${pairSymbol}
         AND interval = ${INTERVAL}

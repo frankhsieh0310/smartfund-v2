@@ -19,8 +19,12 @@ async function loadEtfRawInput(etfId: string, period: ObservationPeriod): Promis
   });
   if (!etf) return null;
 
-  const priceRow = await prisma.$queryRaw<Array<{ date: Date; close: Prisma.Decimal | null; source: string | null; source_url: string | null }>>(
-    Prisma.sql`SELECT date, close, source, source_url FROM etf_history WHERE etf_id = ${etfId} AND close IS NOT NULL ORDER BY date DESC LIMIT 1`,
+  // 2026-11-18（使用者實測回報核實）: $queryRaw對這種「不對應單一已知model欄位」的原始SQL，
+  // 無法保證把Decimal欄位當成Decimal物件傳回來——有時會先轉成JS浮點數再傳回JS端，導致
+  // 29.99這種值出現29.98999977這種浮點誤差尾數。明確cast成text再用Prisma.Decimal解析，
+  // 全程不經過浮點數，就不會有這個問題。
+  const priceRow = await prisma.$queryRaw<Array<{ date: Date; close: string | null; source: string | null; source_url: string | null }>>(
+    Prisma.sql`SELECT date, close::text AS close, source, source_url FROM etf_history WHERE etf_id = ${etfId} AND close IS NOT NULL ORDER BY date DESC LIMIT 1`,
   );
   const latest = priceRow[0];
 
@@ -39,8 +43,8 @@ async function loadEtfRawInput(etfId: string, period: ObservationPeriod): Promis
     sourceUrl: null,
   }));
 
-  const historyRows = await prisma.$queryRaw<Array<{ date: Date; close: Prisma.Decimal | null }>>(
-    Prisma.sql`SELECT date, close FROM etf_history WHERE etf_id = ${etfId} AND date >= ${period.start} AND date <= ${period.end} AND close IS NOT NULL ORDER BY date ASC`,
+  const historyRows = await prisma.$queryRaw<Array<{ date: Date; close: string | null }>>(
+    Prisma.sql`SELECT date, close::text AS close FROM etf_history WHERE etf_id = ${etfId} AND date >= ${period.start} AND date <= ${period.end} AND close IS NOT NULL ORDER BY date ASC`,
   );
   const priceSeries: PricePoint[] = historyRows.map((r) => ({ date: r.date.toISOString().slice(0, 10), price: Number(r.close) }));
 
@@ -89,8 +93,8 @@ async function loadFundRawInput(fundId: string, period: ObservationPeriod): Prom
     zeroRecordFundClass = resolveDistributionClassForZeroRecordFund(fund.name);
   }
 
-  const historyRows = await prisma.$queryRaw<Array<{ date: Date; nav: Prisma.Decimal | null }>>(
-    Prisma.sql`SELECT date, nav FROM fund_history WHERE fund_id = ${fundId} AND date >= ${period.start} AND date <= ${period.end} AND nav IS NOT NULL ORDER BY date ASC`,
+  const historyRows = await prisma.$queryRaw<Array<{ date: Date; nav: string | null }>>(
+    Prisma.sql`SELECT date, nav::text AS nav FROM fund_history WHERE fund_id = ${fundId} AND date >= ${period.start} AND date <= ${period.end} AND nav IS NOT NULL ORDER BY date ASC`,
   );
   const priceSeries: PricePoint[] = historyRows.map((r) => ({ date: r.date.toISOString().slice(0, 10), price: Number(r.nav) }));
 
