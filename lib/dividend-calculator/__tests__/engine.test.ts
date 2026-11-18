@@ -282,6 +282,36 @@ test("calculatePortfolio: complete 100% allocation produces monthlyTotals summin
   assert.ok(Math.abs(monthlySum - expected) < 1e-6, `monthly sum ${monthlySum} should equal calculatedAnnualDistributionTwd ${expected}`);
 });
 
+// 2026-11-18（使用者實測回報核實，阻擋上線）：單檔／各檔獨立比較（app/cashflow.tsx的主要
+// 結果卡片）完全不帶percent，舊寫法「allocationComplete && percent ? 分攤 : "0"」把這種
+// 情況誤判成目標是0，造成本金/股數全部顯示0（展開明細裡的配息事件本身是對的，問題只在
+// 目標金額沒有正確傳到試算）。這裡鎖住修正：單一商品、完全沒有percent時，必須用完整目標
+// 獨立試算，不是0。
+test("calculatePortfolio: single product with NO percent at all uses the FULL goal, not zero (regression for 2026-11-18 blocking bug)", async () => {
+  const a = baseEtfInput({ productId: "a" });
+  const result = await calculatePortfolio([a], [], "120000", PERIOD, noFx);
+  assert.equal(result.products.length, 1);
+  const product = result.products[0];
+  assert.equal(product.status, "calculable");
+  assert.ok(product.requiredUnits !== null && Number(product.requiredUnits) > 0, "requiredUnits must not be 0/null when a real goal was given");
+  assert.ok(product.requiredCapitalTwd !== null && Number(product.requiredCapitalTwd) > 0, "requiredCapitalTwd must not be 0/null when a real goal was given");
+  assert.ok(product.achievedAnnualDistributionTwd !== null && Number(product.achievedAnnualDistributionTwd) > 0);
+});
+
+// 多檔「各檔獨立比較」（同樣沒有percent）每一檔都要各自拿到完整目標，不是互相瓜分。
+test("calculatePortfolio: multiple products with NO percent each independently use the FULL goal", async () => {
+  const a = baseEtfInput({ productId: "a" });
+  const b = baseEtfInput({ productId: "b" });
+  const result = await calculatePortfolio([a, b], [], "120000", PERIOD, noFx);
+  assert.equal(result.products.length, 2);
+  for (const p of result.products) {
+    assert.equal(p.status, "calculable");
+    assert.ok(Number(p.requiredCapitalTwd) > 0);
+  }
+  // 兩檔各自獨立用完整12萬目標試算，結果應該相同（同一組baseEtfInput），不是各拿一半。
+  assert.equal(result.products[0].requiredCapitalTwd, result.products[1].requiredCapitalTwd);
+});
+
 test("decimal precision: many small decimal additions do not accumulate float drift", async () => {
   const monthsInPeriod = [10, 11, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9]; // 2025-11 ~ 2026-10
   const events = monthsInPeriod.map((monthIndex, i) => ({

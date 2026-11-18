@@ -339,10 +339,15 @@ export async function calculatePortfolio(
 
   for (const raw of rawInputs) {
     const percent = allocByProduct.get(raw.productId);
-    // 無法試算的商品不得參與比例分配（override：仍可留在清單中，但以 0 分攤計算）。
+    // 2026-11-18（使用者實測回報核實）: 單檔／各檔獨立比較模式（畫面4/5）完全沒有送percent，
+    // 原本寫法「allocationComplete && percent ? 分攤 : "0"」把「沒有設定分攤比例」跟「這檔
+    // 目標是0」搞混——沒有percent時應該是每一檔各自獨立達成同一個完整年度目標（設計文件：
+    // 「每一檔各自獨立達成同一個年度目標」），不是0。只有在「比例合計剛好100%」的真正組合
+    // 模式下，才把目標拆成各檔分攤後的金額；其餘情況（單檔、比例尚未填滿、無法試算商品）
+    // 都用完整目標各自獨立試算。
     const productGoal = allocationComplete && percent
       ? goal.times(new Prisma.Decimal(percent)).dividedBy(100).toString()
-      : "0";
+      : goal.toString();
     const result = await calculateProduct(raw, productGoal, period, rateProvider);
     products.push(result);
     if (result.status === "calculable" && result.requiredUnits) {
