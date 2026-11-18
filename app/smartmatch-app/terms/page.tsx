@@ -28,7 +28,7 @@ export default function SmartMatchAppTermsPage() {
 
       <H2>三、會員帳號與訂閱</H2>
       <UL>
-        <li><strong>帳號：</strong>部分功能需要使用 Google 或 Apple 帳戶登入，與我們網站共用同一會員身份。</li>
+        <li><strong>帳號：</strong>部分功能需要使用 Google 帳戶、Apple 帳戶，或 Email 驗證碼登入，與我們網站共用同一會員身份。本 App 與我們的另一個 App「台股拼圖」共用同一套會員帳號；在任一 App 刪除帳號會同時終止兩個 App 的登入身份。</li>
         <li><strong>訂閱方案：</strong>本 App 可能提供付費訂閱方案，解鎖進階功能。方案名稱、週期與價格以您在 App Store 或 Google Play 購買頁面上實際看到的內容為準。</li>
         <li><strong>自動續訂與扣款：</strong>訂閱為自動續訂，確認購買時由您的 Apple ID 或 Google 帳戶扣款；除非在本期結束前依商店規定取消，訂閱會自動續訂並扣下一期費用。</li>
         <li><strong>取消：</strong>iPhone 在「設定 › Apple ID › 訂閱」，Android 在 Google Play「付款與訂閱 › 訂閱」取消；取消後到本期結束前仍可使用已購買的功能。</li>
