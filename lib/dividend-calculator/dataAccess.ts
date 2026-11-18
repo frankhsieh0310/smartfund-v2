@@ -7,6 +7,7 @@ import { resolveDistributionClassForZeroRecordFund } from "./classification.ts";
 import type { ObservationPeriod } from "./period.ts";
 import type { ProductRawInput, RawDistributionEvent } from "./engine.ts";
 import type { PricePoint } from "./splitHeuristic.ts";
+import { isReliablyLeveragedOrInverseCategory } from "./splitHeuristic.ts";
 import { getNavDisclosureOverrides, resolveNavDisclosed } from "../data-platform/web/navDisclosure.ts";
 
 export const fxRateProvider = getHistoricalTwdRate;
@@ -14,7 +15,7 @@ export const fxRateProvider = getHistoricalTwdRate;
 async function loadEtfRawInput(etfId: string, period: ObservationPeriod): Promise<ProductRawInput | null> {
   const etf = await prisma.etf.findUnique({
     where: { id: etfId },
-    select: { id: true, code: true, name: true, currency: true, latestPrice: true, inceptionDate: true },
+    select: { id: true, code: true, name: true, currency: true, latestPrice: true, inceptionDate: true, category: true },
   });
   if (!etf) return null;
 
@@ -54,6 +55,7 @@ async function loadEtfRawInput(etfId: string, period: ObservationPeriod): Promis
     inceptionDate: etf.inceptionDate,
     distributionEvents,
     priceSeries,
+    isReliablyLeveragedOrInverse: isReliablyLeveragedOrInverseCategory(etf.category),
   };
 }
 

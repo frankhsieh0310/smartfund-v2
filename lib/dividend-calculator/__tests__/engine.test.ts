@@ -6,7 +6,7 @@ import {
 import { resolveObservationPeriod, listMonthKeysInPeriod } from "../period.ts";
 import { normalizeCurrencyToIso } from "../currencyNormalization.ts";
 import { classifyFundDistributionType, resolveDistributionClassForZeroRecordFund } from "../classification.ts";
-import { detectSuspectedSplit } from "../splitHeuristic.ts";
+import { detectSuspectedSplit, isReliablyLeveragedOrInverseCategory } from "../splitHeuristic.ts";
 
 function test(name: string, fn: () => void | Promise<void>) {
   const run = async () => {
@@ -173,6 +173,43 @@ test("calculateProduct: suspected-split drop that coincides with a real ex-date 
   });
   const result = await calculateProduct(input, "100000", PERIOD, noFx);
   assert.equal(result.status, "calculable");
+});
+
+// 2026-11-18：延伸到 FUND —— calculateProduct 的分割啟發式（步驟4）本來就沒有針對
+// productType 分支，FUND 的 priceSeries（淨值序列）走同一條程式路徑，這裡補一個明確的
+// FUND 案例鎖住這個行為，確認「只覆蓋 ETF」不是目前程式碼的現況。
+test("calculateProduct: suspected split also applies to FUND (NAV series, same heuristic)", async () => {
+  const input = baseEtfInput({
+    productType: "FUND",
+    distributionEvents: [{ eventId: "e1", exDate: new Date("2026-03-01T00:00:00Z"), paymentDate: null, amount: "1", currency: "TWD", source: "SITCA", sourceUrl: null }],
+    priceSeries: [{ date: "2026-02-01", price: 50 }, { date: "2026-02-02", price: 20 }],
+  });
+  const result = await calculateProduct(input, "100000", PERIOD, noFx);
+  assert.equal(result.unavailableReason, "SUSPECTED_SPLIT_OR_UNIT_ADJUSTMENT");
+  assert.equal(result.suspectedSplit.flagged, true);
+});
+
+// 2026-11-18（12檔ETF全量觸發案例查證後新增）：槓桿／反向 ETF 的「可靠分類」排除。
+test("isReliablyLeveragedOrInverseCategory: matches Trading--Leveraged*/Trading--Inverse* only", () => {
+  assert.equal(isReliablyLeveragedOrInverseCategory("Trading--Leveraged Equity"), true);
+  assert.equal(isReliablyLeveragedOrInverseCategory("Trading--Inverse Equity"), true);
+  assert.equal(isReliablyLeveragedOrInverseCategory("Trading--Leveraged Commodities"), true);
+  assert.equal(isReliablyLeveragedOrInverseCategory("Trading--Inverse Debt"), true);
+  // 不可靠：Trading--Miscellaneous 混了真槓桿商品（例如 2x XRP ETF）跟非槓桿商品
+  // （例如 Roundhill WeeklyPay 系列），不應整批當成槓桿排除。
+  assert.equal(isReliablyLeveragedOrInverseCategory("Trading--Miscellaneous"), false);
+  assert.equal(isReliablyLeveragedOrInverseCategory("Large Growth"), false);
+  assert.equal(isReliablyLeveragedOrInverseCategory(null), false);
+});
+
+test("calculateProduct: ETF flagged as reliably leveraged/inverse skips the split heuristic entirely", async () => {
+  const input = baseEtfInput({
+    isReliablyLeveragedOrInverse: true,
+    priceSeries: [{ date: "2026-02-01", price: 100 }, { date: "2026-02-02", price: 20 }], // 單日跌80%
+  });
+  const result = await calculateProduct(input, "100000", PERIOD, noFx);
+  assert.equal(result.status, "calculable");
+  assert.equal(result.suspectedSplit.flagged, false);
 });
 
 test("calculateProduct: foreign-currency event uses the ex-date FX rate, discloses pair+rate+date", async () => {

@@ -22,6 +22,26 @@ export type SuspectedSplitFlag = {
  * @param distributionExDates 觀察期間內所有配息事件的除息日集合（"YYYY-MM-DD"）。
  *   當天如果剛好有配息事件，單日價格大跌通常是正常的除息效應，不應該被誤判為分割。
  */
+// 2026-11-18 VERIFIED（12 檔 ETF 全量觸發案例逐檔查證）：槓桿／反向 ETF 的單日 >40% 波動是
+// 該類商品「每日目標倍數」設計下的正常表現（追蹤標的本身的日內大幅波動 x2，不是分割）。
+// 本資料庫 etfs.category 欄位是結構化欄位（不是自由文字/商品名稱比對），且 Morningstar 式
+// 分類法下 "Trading--Leveraged*" / "Trading--Inverse*" 這組前綴本身就是乾淨、可靠的槓桿／反向
+// 標記（查證過 Trading--Inverse Debt／Trading--Leveraged Commodities／Trading--Inverse Equity／
+// Trading--Inverse Commodities／Trading--Leveraged Debt／Trading--Leveraged Equity／
+// Trading--Inverse Equity 等既有分類值，確認每一個都是真正的槓桿或反向商品）。
+//
+// 刻意不納入 "Trading--Miscellaneous"：這個分類混了真正槓桿／反向的加密貨幣商品（例如
+// XRPT「2x XRP ETF」、XXRP「Teucrium 2x Long Daily XRP ETF」）跟明顯不是槓桿的商品（例如
+// Roundhill 系列 WeeklyPay 週配息 ETF、UUP 美元指數基金），用這個分類值整批排除會誤放過
+// 真正的分割。沒有更細的欄位可以分辨 Trading--Miscellaneous 底下誰是誰，所以寧可讓 XRPT/
+// XXRP 這類商品繼續被啟發式標記（使用者人工判斷），也不要用不可靠的分類值排除。
+const LEVERAGED_OR_INVERSE_CATEGORY_PREFIXES = ["Trading--Leveraged", "Trading--Inverse"];
+
+export function isReliablyLeveragedOrInverseCategory(category: string | null | undefined): boolean {
+  if (!category) return false;
+  return LEVERAGED_OR_INVERSE_CATEGORY_PREFIXES.some((prefix) => category.startsWith(prefix));
+}
+
 export function detectSuspectedSplit(
   priceSeries: readonly PricePoint[],
   distributionExDates: ReadonlySet<string>,

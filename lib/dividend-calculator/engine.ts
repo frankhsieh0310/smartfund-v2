@@ -6,7 +6,7 @@
 // 來源原文精度的欄位（amountPerUnit、priceOrNav 原始字串）不在這裡做任何四捨五入。
 import { Prisma } from "@prisma/client";
 import { normalizeCurrencyToIso } from "./currencyNormalization.ts";
-import { detectSuspectedSplit, type PricePoint } from "./splitHeuristic.ts";
+import { detectSuspectedSplit, isReliablyLeveragedOrInverseCategory, type PricePoint } from "./splitHeuristic.ts";
 import type { ObservationPeriod } from "./period.ts";
 import {
   ACCUMULATING_FUND_TEXT,
@@ -50,6 +50,12 @@ export type ProductRawInput = {
   // 僅 FUND 且 distributionEvents.length === 0 時才需要：由呼叫端依
   // classification.ts 的 resolveDistributionClassForZeroRecordFund() 預先判斷。
   zeroRecordFundClass?: "ACCUMULATING" | "DISTRIBUTING";
+  // 2026-11-18（12檔ETF全量觸發案例查證後新增）：僅 ETF 適用。由呼叫端依 etfs.category 欄位
+  // 用 splitHeuristic.ts 的 isReliablyLeveragedOrInverseCategory() 預先判斷是否為結構化分類
+  // 下可靠的槓桿／反向商品；槓桿／反向商品的單日大幅波動是設計使然，不應被誤判為分割。
+  // 不是所有槓桿／反向商品都能被這個欄位辨識出來（見 splitHeuristic.ts 的註解），這種情況下
+  // 仍會維持原本的分割啟發式判斷。
+  isReliablyLeveragedOrInverse?: boolean;
 };
 
 function toDecimal(v: Prisma.Decimal | string | number): Prisma.Decimal {
@@ -149,9 +155,12 @@ export async function calculateProduct(
     return unavailableResult(base, "NO_POSITIVE_DISTRIBUTION_IN_PERIOD");
   }
 
-  // 4) 分割/單位調整啟發式（疑似，不是確認事實）。
+  // 4) 分割/單位調整啟發式（疑似，不是確認事實）。已知可靠分類為槓桿／反向商品的 ETF 跳過
+  // 這項檢查 —— 單日 >40% 波動是該類商品每日目標倍數設計下的正常表現，不是分割訊號。
   const exDateSet = new Set(positiveEvents.map((e) => isoDate(e.exDate)));
-  const splitFlag = detectSuspectedSplit(input.priceSeries, exDateSet);
+  const splitFlag = input.isReliablyLeveragedOrInverse
+    ? { flagged: false as const, asOfDate: null, priorPrice: null, flaggedPrice: null, dropRatio: null }
+    : detectSuspectedSplit(input.priceSeries, exDateSet);
   if (splitFlag.flagged) {
     const result = unavailableResult(base, "SUSPECTED_SPLIT_OR_UNIT_ADJUSTMENT");
     result.suspectedSplit = {
