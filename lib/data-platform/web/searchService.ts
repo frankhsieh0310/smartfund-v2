@@ -173,7 +173,12 @@ export async function globalSearch(input: { query: string; type?: SearchType; li
   const type = input.type ?? "ALL";
   if (type !== "ALL" && !SEARCH_ASSET_TYPES.includes(type)) throw new WebDataError("INVALID_QUERY", "Unsupported asset type.");
   const limit = Math.min(Math.max(Math.trunc(input.limit ?? DEFAULT_TOTAL_LIMIT), 1), MAX_TOTAL_LIMIT);
-  const types = type === "ALL" ? [...SEARCH_ASSET_TYPES] : [type];
+  // 2026-11-18（使用者核准定案）: FIXED_INCOME（公債/固定收益）資料的每日更新機制目前還沒建立
+  // （bond_market_observations/yield_curve_points 停更，government-yield-official Railway
+  // 服務也是Offline，見review-output/2026-11-18_bond_yield_staleness_report.md），上架前先不
+  // 讓使用者從全站搜尋（type=ALL）意外導覽進這批可能是過期資料的資產；單獨指定
+  // type=FIXED_INCOME 仍可查（保留給內部/未來機制建好後使用），只排除在「全部類型」聚合裡。
+  const types = type === "ALL" ? SEARCH_ASSET_TYPES.filter((t) => t !== "FIXED_INCOME") : [type];
   const stockQuery = ["tsmc", "台灣積體電路"].includes(normalize(query)) ? "2330.TW" : query;
   const settled = await Promise.allSettled(types.map(async (assetType) => ({ assetType, response: await runners[assetType](assetType === "STOCK" ? stockQuery : query) })));
   const failedDomains: SearchAssetType[] = [];

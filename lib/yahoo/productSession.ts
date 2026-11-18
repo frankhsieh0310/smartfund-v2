@@ -132,6 +132,23 @@ export async function fetchQuoteSummary(
     if (r.status === 403) { fail("AUTH_403"); invalidateAuth(); if (stats) stats.crumbRefresh++; continue; }
     if (r.status === 429) { fail("RATE_429"); if (stats) stats.rateLimited++; await sleep((attempt + 1) * 4000); continue; }
     if (r.status >= 500) { fail("SERVER_5XX"); await sleep((attempt + 1) * 4000); continue; }
+    // 2026-11-18（CLOUD_YAHOO_FUNDAMENTALS_REFRESH 診斷，不改變行為）: "OTHER" 這個桶子從建立
+    // 以來一直吃掉幾乎所有失敗（production_scheduler_runs.details.rateStats 顯示長期
+    // rateLimited=0、crumbRefresh=0、failures.OTHER≈100%），但從未記錄過真正的 HTTP 狀態碼是
+    // 什麼——不是401/403/429/5xx，但具體是哪個狀態碼、body長什麼樣子完全不知道，無法判斷是不是
+    // 真的429（只是沒被歸類到）還是別的問題（例如404/400/451或回應格式變了）。這裡純粹補記錄，
+    // 不改重試/backoff邏輯：把實際status碼計數，並留幾筆body片段樣本方便事後判讀。
+    if (stats) {
+      stats.otherStatusCounts ??= {};
+      const statusKey = String(r.status);
+      stats.otherStatusCounts[statusKey] = (stats.otherStatusCounts[statusKey] ?? 0) + 1;
+      stats.otherSamples ??= [];
+      if (stats.otherSamples.length < 5) {
+        let bodySnippet = "";
+        try { bodySnippet = (await r.text()).slice(0, 300); } catch { bodySnippet = "<unreadable body>"; }
+        stats.otherSamples.push({ symbol, status: r.status, bodySnippet });
+      }
+    }
     fail("OTHER");
     return null;
   }
@@ -144,6 +161,10 @@ export type RateStats = {
   crumbRefresh: number;
   failures?: Partial<Record<QuoteSummaryFailure, number>>;
   lastFailure?: QuoteSummaryFailure; // last-call-wins; read immediately after a fetchQuoteSummary call
+  // 2026-11-18 診斷用（見 fetchQuoteSummary 裡的 OTHER 分支）: "OTHER" 真正的 HTTP 狀態碼分布，
+  // 跟幾筆 body 片段樣本——只為了事後判讀失敗原因，不影響任何重試/backoff 判斷。
+  otherStatusCounts?: Record<string, number>;
+  otherSamples?: Array<{ symbol: string; status: number; bodySnippet: string }>;
 };
 
 export function newRateStats(): RateStats {
