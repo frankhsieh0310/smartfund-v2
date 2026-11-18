@@ -228,13 +228,26 @@ export async function calculateProduct(
   const requiredCapitalTwd = requiredUnits.times(priceConverted.amountTwd);
   const achievedAnnualDistributionTwd = requiredUnits.times(annualDistributionTwdPerUnit);
 
+  // 2026-11-18（使用者實測回報核實，跟上一輪「$queryRaw浮點誤差」是不同根因）：0056/00878/00919
+  // 顯示的「NT$29.98999977」不是查詢層的浮點數轉換問題——即時查證過，etf_history.close這欄
+  // 在schema裡就是Decimal(24,8)，資料庫裡真的存了49.47999954這種8位小數的值（上游某個抓價
+  // 流程本身寫入時就帶了這條尾數），不是Prisma/pg driver轉成JS浮點數才跑出來的誤差，上一輪
+  // 的::text cast沒有解決問題（本來就沒什麼可修的，查詢層拿到的字串本身就是這個值）。這裡才是
+  // 使用者這輪的新指示：台股／台灣掛牌ETF一律以交易所報價精度（2位小數）顯示——只調整「顯示用」
+  // 的priceOrNav字串，用Decimal.toDecimalPlaces()正確四捨五入（不經過浮點數），不影響上面已經
+  // 算好的requiredCapitalTwd（本金計算用的是priceConverted.amountTwd，在這裡被重新賦值之前就已
+  // 經算完，維持原始精度，跟使用者確認過的正確本金數字一致）。基金淨值維持「依來源公布的小數
+  // 位數顯示」，這次沒有證據顯示基金淨值有同樣問題（fund.latestNav是正常Prisma model欄位，不是
+  // 走這條有問題的$queryRaw路徑），故不動。
+  const priceOrNavDisplay = input.productType === "ETF" ? priceOrNav.toDecimalPlaces(2).toString() : priceOrNav.toString();
+
   return {
     ...base,
     status: "calculable",
     unavailableReason: null,
     unavailableReasonText: null,
     excludedReasonText: null,
-    priceOrNav: priceOrNav.toString(),
+    priceOrNav: priceOrNavDisplay,
     priceOrNavLabel: input.productType === "ETF" ? "收盤價" : "淨值",
     priceDate: isoDate(input.priceDate),
     priceSource: input.priceSource,

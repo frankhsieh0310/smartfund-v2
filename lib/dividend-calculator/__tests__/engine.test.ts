@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { Prisma } from "@prisma/client";
 import {
   calculateProduct, calculatePortfolio, computeAverageAllocation, sumAllocationPercent, isAllocationComplete,
   type ProductRawInput, type FxRateProvider,
@@ -98,6 +99,33 @@ test("calculateProduct: TWD ETF with full-year distribution — units ceiling + 
   assert.equal(result.requiredUnits, "48000");
   assert.equal(result.requiredCapitalTwd, "4800000");
   assert.equal(result.priceOrNavLabel, "收盤價");
+});
+
+// 2026-11-18（使用者實測回報核實）: 0056/00878/00919逐筆計算依據顯示「NT$29.98999977」
+// 這種8位小數的浮點尾數——即時查證過etf_history.close在schema裡是Decimal(24,8)，資料庫裡
+// 真的存了這種8位小數的值（上游某個抓價流程本身寫入時就帶了這條尾數），不是查詢層的浮點數
+// 轉換誤差。鎖住修正：ETF的priceOrNav顯示字串必須四捨五入到2位小數（台股/台灣掛牌ETF交易所
+// 報價精度），但不能動到用同一個未四捨五入的原始價格算出來的requiredCapitalTwd（本金數字
+// 已經跟使用者確認過是正確的，不能因為這次的顯示修正而跑掉）。
+test("calculateProduct: ETF priceOrNav display rounds to 2dp (exchange quote precision), without changing requiredCapitalTwd", async () => {
+  const input = baseEtfInput({ priceOrNav: "29.98999977" });
+  const result = await calculateProduct(input, "120000", PERIOD, noFx);
+  assert.equal(result.status, "calculable");
+  assert.equal(result.priceOrNav, "29.99");
+  // 本金仍用原始未四捨五入的29.98999977去算：120000/2.5=48000股 * 29.98999977
+  const expectedCapital = new Prisma.Decimal("48000").times("29.98999977").toString();
+  assert.equal(result.requiredCapitalTwd, expectedCapital);
+});
+
+// FUND 淨值維持「依來源公布的小數位數顯示」，不套用ETF的2位小數四捨五入（這次沒有證據顯示
+// 基金淨值有同樣的浮點尾數問題，fund.latestNav是正常Prisma model欄位，不是走有問題的那條
+// $queryRaw路徑）。
+test("calculateProduct: FUND priceOrNav (NAV) is NOT rounded to 2dp -- keeps source precision as-is", async () => {
+  const input = baseEtfInput({ productType: "FUND", priceOrNav: "12.3456" });
+  const result = await calculateProduct(input, "120000", PERIOD, noFx);
+  assert.equal(result.status, "calculable");
+  assert.equal(result.priceOrNav, "12.3456");
+  assert.equal(result.priceOrNavLabel, "淨值");
 });
 
 test("calculateProduct: ceiling rounds UP, not to nearest, for a non-integer unit count", async () => {
