@@ -1,0 +1,265 @@
+import assert from "node:assert/strict";
+import {
+  calculateProduct, calculatePortfolio, computeAverageAllocation, sumAllocationPercent, isAllocationComplete,
+  type ProductRawInput, type FxRateProvider,
+} from "../engine.ts";
+import { resolveObservationPeriod, listMonthKeysInPeriod } from "../period.ts";
+import { normalizeCurrencyToIso } from "../currencyNormalization.ts";
+import { classifyFundDistributionType, resolveDistributionClassForZeroRecordFund } from "../classification.ts";
+import { detectSuspectedSplit } from "../splitHeuristic.ts";
+
+function test(name: string, fn: () => void | Promise<void>) {
+  const run = async () => {
+    try { await fn(); console.log(`PASS: ${name}`); }
+    catch (e) { console.log(`FAIL: ${name} — ${(e as Error).stack ?? e}`); process.exitCode = 1; }
+  };
+  pending.push(run());
+}
+const pending: Promise<void>[] = [];
+
+const NOW = new Date("2026-11-18T00:00:00Z");
+const PERIOD = resolveObservationPeriod(NOW);
+
+const noFx: FxRateProvider = async () => null;
+const fixedFx = (rate: string, pairSymbol = "USDTWD"): FxRateProvider =>
+  async (currencyIso, date) => currencyIso === "TWD" ? { rate: "1", pairSymbol: "TWDTWD", rateDate: date.toISOString().slice(0, 10) } : { rate, pairSymbol, rateDate: date.toISOString().slice(0, 10) };
+
+function baseEtfInput(overrides: Partial<ProductRawInput> = {}): ProductRawInput {
+  return {
+    productId: "etf-1",
+    productType: "ETF",
+    name: "測試ETF（0050）",
+    currency: "TWD",
+    priceOrNav: "100",
+    priceDate: new Date("2026-11-10T00:00:00Z"),
+    priceSource: "TEST",
+    inceptionDate: new Date("2010-01-01T00:00:00Z"),
+    distributionEvents: [
+      { eventId: "e1", exDate: new Date("2026-01-15T00:00:00Z"), paymentDate: null, amount: "1.25", currency: "TWD", source: "TWSE", sourceUrl: null },
+      { eventId: "e2", exDate: new Date("2026-07-15T00:00:00Z"), paymentDate: null, amount: "1.25", currency: "TWD", source: "TWSE", sourceUrl: null },
+    ],
+    priceSeries: [],
+    ...overrides,
+  };
+}
+
+test("period: resolves last 12 complete calendar months", () => {
+  assert.equal(PERIOD.startIso, "2025-11-01");
+  assert.equal(PERIOD.endIso, "2026-10-31");
+  assert.equal(listMonthKeysInPeriod(PERIOD).length, 12);
+  assert.equal(listMonthKeysInPeriod(PERIOD)[0], "2025-11");
+  assert.equal(listMonthKeysInPeriod(PERIOD)[11], "2026-10");
+});
+
+test("currency normalization: ISO passthrough and Chinese-name translation", () => {
+  assert.equal(normalizeCurrencyToIso("USD").currencyIso, "USD");
+  assert.equal(normalizeCurrencyToIso("USD").wasNormalized, false);
+  assert.equal(normalizeCurrencyToIso("美元").currencyIso, "USD");
+  assert.equal(normalizeCurrencyToIso("美元").wasNormalized, true);
+  assert.equal(normalizeCurrencyToIso("瑞典幣").currencyIso, "SEK");
+  assert.equal(normalizeCurrencyToIso("不知道哪種幣").currencyIso, null);
+});
+
+test("classification: accumulating/distributing/unknown by name", () => {
+  assert.equal(classifyFundDistributionType("某基金-累積型"), "ACCUMULATING");
+  assert.equal(classifyFundDistributionType("某基金 Acc"), "ACCUMULATING");
+  assert.equal(classifyFundDistributionType("某基金-月配息"), "DISTRIBUTING");
+  assert.equal(classifyFundDistributionType("某基金 Mdis"), "DISTRIBUTING");
+  assert.equal(classifyFundDistributionType("某基金"), "UNKNOWN");
+  // override D: UNKNOWN 預設歸入 DISTRIBUTING-no-records 這個較保守的桶
+  assert.equal(resolveDistributionClassForZeroRecordFund("某基金"), "DISTRIBUTING");
+  assert.equal(resolveDistributionClassForZeroRecordFund("某基金-累積"), "ACCUMULATING");
+});
+
+test("split heuristic: flags a >40% single-day drop with no matching distribution event", () => {
+  const series = [{ date: "2026-01-01", price: 100 }, { date: "2026-01-02", price: 50 }];
+  const flag = detectSuspectedSplit(series, new Set());
+  assert.equal(flag.flagged, true);
+  assert.equal(flag.asOfDate, "2026-01-02");
+});
+
+test("split heuristic: same drop is NOT flagged when a distribution event lands on that date", () => {
+  const series = [{ date: "2026-01-01", price: 100 }, { date: "2026-01-02", price: 50 }];
+  const flag = detectSuspectedSplit(series, new Set(["2026-01-02"]));
+  assert.equal(flag.flagged, false);
+});
+
+test("split heuristic: a <=40% drop is not flagged", () => {
+  const series = [{ date: "2026-01-01", price: 100 }, { date: "2026-01-02", price: 65 }];
+  const flag = detectSuspectedSplit(series, new Set());
+  assert.equal(flag.flagged, false);
+});
+
+test("calculateProduct: TWD ETF with full-year distribution — units ceiling + capital, no float drift", async () => {
+  const result = await calculateProduct(baseEtfInput(), "120000", PERIOD, noFx);
+  assert.equal(result.status, "calculable");
+  // 2.5/股，120000/2.5=48000股，剛好整除
+  assert.equal(result.annualDistributionTwdPerUnit, "2.5");
+  assert.equal(result.requiredUnits, "48000");
+  assert.equal(result.requiredCapitalTwd, "4800000");
+  assert.equal(result.priceOrNavLabel, "收盤價");
+});
+
+test("calculateProduct: ceiling rounds UP, not to nearest, for a non-integer unit count", async () => {
+  const input = baseEtfInput({
+    distributionEvents: [{ eventId: "e1", exDate: new Date("2026-03-01T00:00:00Z"), paymentDate: null, amount: "1.3", currency: "TWD", source: "TWSE", sourceUrl: null }],
+  });
+  const result = await calculateProduct(input, "100000", PERIOD, noFx);
+  assert.equal(result.status, "calculable");
+  // 100000/1.3 = 76923.07... -> ceil -> 76924 (would be 76923 if rounded normally)
+  assert.equal(result.requiredUnits, "76924");
+});
+
+test("calculateProduct: FUND unit precision ceils to 3 decimals, not an integer", async () => {
+  const input = baseEtfInput({
+    productType: "FUND",
+    distributionEvents: [{ eventId: "e1", exDate: new Date("2026-03-01T00:00:00Z"), paymentDate: null, amount: "0.1", currency: "TWD", source: "SITCA", sourceUrl: null }],
+  });
+  const result = await calculateProduct(input, "100", PERIOD, noFx);
+  assert.equal(result.status, "calculable");
+  assert.equal(result.requiredUnitsPrecision, "THREE_DECIMALS");
+  assert.equal(result.requiredUnits, "1000"); // 100/0.1 = 1000 exactly
+  assert.equal(result.priceOrNavLabel, "淨值");
+});
+
+test("calculateProduct: FUND zero-distribution-record + accumulating name -> excluded, not unavailable", async () => {
+  const input = baseEtfInput({ productType: "FUND", distributionEvents: [], zeroRecordFundClass: "ACCUMULATING" });
+  const result = await calculateProduct(input, "100000", PERIOD, noFx);
+  assert.equal(result.status, "excluded");
+  assert.equal(result.excludedReasonText, "此級別不配息");
+  assert.equal(result.unavailableReason, null);
+});
+
+test("calculateProduct: FUND zero-distribution-record + distributing name -> unavailable with fixed reason text", async () => {
+  const input = baseEtfInput({ productType: "FUND", distributionEvents: [], zeroRecordFundClass: "DISTRIBUTING" });
+  const result = await calculateProduct(input, "100000", PERIOD, noFx);
+  assert.equal(result.status, "unavailable");
+  assert.equal(result.unavailableReason, "DISTRIBUTING_FUND_NO_RECORDS");
+  assert.equal(result.unavailableReasonText, "尚無配息紀錄，暫無法試算");
+});
+
+test("calculateProduct: newly listed (<1yr) -> unavailable NEWLY_LISTED_UNDER_ONE_YEAR", async () => {
+  const input = baseEtfInput({ inceptionDate: new Date("2026-06-01T00:00:00Z") });
+  const result = await calculateProduct(input, "100000", PERIOD, noFx);
+  assert.equal(result.unavailableReason, "NEWLY_LISTED_UNDER_ONE_YEAR");
+});
+
+test("calculateProduct: no positive distribution in period -> unavailable", async () => {
+  const input = baseEtfInput({ distributionEvents: [] });
+  const result = await calculateProduct(input, "100000", PERIOD, noFx);
+  assert.equal(result.unavailableReason, "NO_POSITIVE_DISTRIBUTION_IN_PERIOD");
+});
+
+test("calculateProduct: missing price/NAV -> unavailable MISSING_PRICE_OR_NAV", async () => {
+  const input = baseEtfInput({ priceOrNav: null, priceDate: null });
+  const result = await calculateProduct(input, "100000", PERIOD, noFx);
+  assert.equal(result.unavailableReason, "MISSING_PRICE_OR_NAV");
+});
+
+test("calculateProduct: suspected split (big drop, no matching distribution) -> unavailable with fixed verbatim reason text", async () => {
+  const input = baseEtfInput({
+    priceSeries: [{ date: "2026-02-01", price: 100 }, { date: "2026-02-02", price: 40 }],
+  });
+  const result = await calculateProduct(input, "100000", PERIOD, noFx);
+  assert.equal(result.unavailableReason, "SUSPECTED_SPLIT_OR_UNIT_ADJUSTMENT");
+  assert.equal(result.unavailableReasonText, "期間內疑似股票分割或單位調整，暫無法試算");
+  assert.equal(result.suspectedSplit.flagged, true);
+});
+
+test("calculateProduct: suspected-split drop that coincides with a real ex-date is NOT flagged", async () => {
+  const input = baseEtfInput({
+    distributionEvents: [{ eventId: "e1", exDate: new Date("2026-02-02T00:00:00Z"), paymentDate: null, amount: "1", currency: "TWD", source: "TWSE", sourceUrl: null }],
+    priceSeries: [{ date: "2026-02-01", price: 100 }, { date: "2026-02-02", price: 40 }],
+  });
+  const result = await calculateProduct(input, "100000", PERIOD, noFx);
+  assert.equal(result.status, "calculable");
+});
+
+test("calculateProduct: foreign-currency event uses the ex-date FX rate, discloses pair+rate+date", async () => {
+  const input = baseEtfInput({
+    currency: "USD",
+    priceOrNav: "10",
+    distributionEvents: [{ eventId: "e1", exDate: new Date("2026-03-01T00:00:00Z"), paymentDate: null, amount: "1", currency: "USD", source: "TEST", sourceUrl: null }],
+  });
+  const result = await calculateProduct(input, "32000", PERIOD, fixedFx("32"));
+  assert.equal(result.status, "calculable");
+  assert.equal(result.distributions[0].fx?.pairSymbol, "USDTWD");
+  assert.equal(result.distributions[0].fx?.rate, "32");
+  assert.equal(result.distributions[0].amountTwd, "32");
+  assert.equal(result.priceFx?.rate, "32");
+  // 32000 / 32(TWD per unit) = 1000股；本金 1000 * (10美元*32) = 320000
+  assert.equal(result.requiredUnits, "1000");
+  assert.equal(result.requiredCapitalTwd, "320000");
+});
+
+test("calculateProduct: Chinese-name currency on a distribution event gets normalized at calc time", async () => {
+  const input = baseEtfInput({
+    distributionEvents: [{ eventId: "e1", exDate: new Date("2026-03-01T00:00:00Z"), paymentDate: null, amount: "1", currency: "美元", source: "TEST", sourceUrl: null }],
+  });
+  const result = await calculateProduct(input, "32000", PERIOD, fixedFx("32"));
+  assert.equal(result.distributions[0].currencyIso, "USD");
+  assert.equal(result.distributions[0].currencyWasNormalized, true);
+  assert.equal(result.distributions[0].originalCurrency, "美元");
+});
+
+test("calculateProduct: no reliable FX rate for a needed date -> unavailable, never guesses", async () => {
+  const input = baseEtfInput({
+    currency: "USD",
+    distributionEvents: [{ eventId: "e1", exDate: new Date("2026-03-01T00:00:00Z"), paymentDate: null, amount: "1", currency: "USD", source: "TEST", sourceUrl: null }],
+  });
+  const result = await calculateProduct(input, "100000", PERIOD, noFx);
+  assert.equal(result.unavailableReason, "FX_RATE_UNAVAILABLE");
+});
+
+test("portfolio allocation: must sum to exactly 100%, not merely close", () => {
+  assert.equal(isAllocationComplete([{ productId: "a", percent: "40" }, { productId: "b", percent: "60" }]), true);
+  assert.equal(isAllocationComplete([{ productId: "a", percent: "40" }, { productId: "b", percent: "59.99" }]), false);
+  assert.equal(sumAllocationPercent([{ productId: "a", percent: "33.33" }, { productId: "b", percent: "33.33" }, { productId: "c", percent: "33.34" }]).toString(), "100");
+});
+
+test("computeAverageAllocation: sums to exactly 100 even with a non-divisible count (remainder absorbed by last product)", () => {
+  const allocations = computeAverageAllocation(["a", "b", "c"]);
+  assert.equal(sumAllocationPercent(allocations).toString(), "100");
+  assert.equal(allocations[0].percent, "33.3333");
+  assert.equal(allocations[1].percent, "33.3333");
+});
+
+test("calculatePortfolio: incomplete allocation (not 100%) still returns independent per-product results but no monthlyTotals/totalCapitalTwd", async () => {
+  const a = baseEtfInput({ productId: "a" });
+  const b = baseEtfInput({ productId: "b" });
+  const result = await calculatePortfolio([a, b], [{ productId: "a", percent: "40" }, { productId: "b", percent: "50" }], "120000", PERIOD, noFx);
+  assert.equal(result.allocationComplete, false);
+  assert.equal(result.products.length, 2);
+  assert.equal(result.monthlyTotals.length, 0);
+  assert.equal(result.totalCapitalTwd, null);
+});
+
+test("calculatePortfolio: complete 100% allocation produces monthlyTotals summing to the historical-equivalent total", async () => {
+  const a = baseEtfInput({ productId: "a" });
+  const b = baseEtfInput({ productId: "b" });
+  const result = await calculatePortfolio([a, b], [{ productId: "a", percent: "40" }, { productId: "b", percent: "60" }], "120000", PERIOD, noFx);
+  assert.equal(result.allocationComplete, true);
+  assert.notEqual(result.totalCapitalTwd, null);
+  const monthlySum = result.monthlyTotals.reduce((acc, m) => acc + Number(m.amountTwd), 0);
+  const expected = Number(result.calculatedAnnualDistributionTwd);
+  assert.ok(Math.abs(monthlySum - expected) < 1e-6, `monthly sum ${monthlySum} should equal calculatedAnnualDistributionTwd ${expected}`);
+});
+
+test("decimal precision: many small decimal additions do not accumulate float drift", async () => {
+  const monthsInPeriod = [10, 11, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9]; // 2025-11 ~ 2026-10
+  const events = monthsInPeriod.map((monthIndex, i) => ({
+    eventId: `e${i}`,
+    exDate: new Date(Date.UTC(monthIndex >= 10 ? 2025 : 2026, monthIndex, 10)),
+    paymentDate: null,
+    amount: "0.1",
+    currency: "TWD",
+    source: "TEST",
+    sourceUrl: null,
+  }));
+  const input = baseEtfInput({ distributionEvents: events });
+  const result = await calculateProduct(input, "1", PERIOD, noFx);
+  // 0.1 * 12 = 1.2 exactly in decimal arithmetic (would show drift like 1.1999999999999997 with naive float sums)
+  assert.equal(result.annualDistributionTwdPerUnit, "1.2");
+});
+
+await Promise.all(pending);
