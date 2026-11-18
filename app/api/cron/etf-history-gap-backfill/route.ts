@@ -76,10 +76,19 @@ export async function GET(request: Request) {
   // on that exchange right now. An ETF behind its own exchange's peer-max is a real gap; an ETF
   // whose whole exchange shares the same max (e.g. every TWSE/TPEx ETF on a non-trading day) is
   // not -- this sidesteps needing an exchange holiday calendar entirely.
+  // 2026-11-18（使用者核准，DB效能跟進任務）: 原本的 JOIN+GROUP BY 對 coreIds 範圍內的
+  // etf_history 做一次大聚合掃描（pg_stat_statements 量到平均53.9秒/次，見 tw-data-updater
+  // review-output/2026-11-17_db_performance_investigation_report.md #8）。改寫成 LATERAL：
+  // 外層只掃 etfs（限 coreIds），每一檔用既有索引 etf_history_etf_id_date_idx 做自己的
+  // MAX(date)，再在極小的結果集（筆數=coreIds數）上做 GROUP BY exchange，語意完全等價，
+  // 已用即時連線驗證（相同 coreIds 參數）新舊查詢回傳完全相同的 {exchange, max_date} 列。
   const peerMaxRows = await prisma.$queryRawUnsafe<{ exchange: string | null; max_date: Date | null }[]>(
-    `SELECT e.exchange, MAX(h.date) AS max_date
-     FROM etfs e JOIN etf_history h ON h.etf_id = e.id
-     WHERE e.id = ANY($1::text[]) AND h.price IS NOT NULL
+    `SELECT e.exchange, MAX(em.max_date) AS max_date
+     FROM etfs e
+     CROSS JOIN LATERAL (
+       SELECT MAX(h.date) AS max_date FROM etf_history h WHERE h.etf_id = e.id AND h.price IS NOT NULL
+     ) em
+     WHERE e.id = ANY($1::text[])
      GROUP BY e.exchange`,
     coreIds,
   );
