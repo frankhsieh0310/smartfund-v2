@@ -24,7 +24,12 @@ export type UnavailableReason =
   | "SUSPECTED_SPLIT_OR_UNIT_ADJUSTMENT"
   | "DISTRIBUTING_FUND_NO_RECORDS"
   | "CURRENCY_INCONSISTENT"
-  | "SOURCE_UNAVAILABLE";
+  | "SOURCE_UNAVAILABLE"
+  // 2026-11-19（9項審查批次 item 一，資料完整度）：商品自己過去24個月的除息間隔推算出來的
+  // 配息頻率（月配/季配/半年配/年配），跟觀察期間內實際配息事件數量不符（超過1次容忍值）
+  // 時使用。見 completenessCheck.ts 的詳細說明；這是「可用性門檔」，不是用來修正或外推數字，
+  // 不可跟既有任何原因重疊共用。
+  | "OBSERVATION_PERIOD_DISTRIBUTION_INCOMPLETE";
 
 // 文案定稿 — 逐字對應 override C 的固定文案，以及設計文件畫面 9（無法試算）＋計算規則章節
 // 列出的各項缺資料原因；DISTRIBUTING_FUND_NO_RECORDS、SUSPECTED_SPLIT_OR_UNIT_ADJUSTMENT
@@ -38,6 +43,7 @@ export const UNAVAILABLE_REASON_TEXT: Record<UnavailableReason, string> = {
   DISTRIBUTING_FUND_NO_RECORDS: "尚無配息紀錄，暫無法試算",
   CURRENCY_INCONSISTENT: "配息資料幣別不一致，暫無法試算",
   SOURCE_UNAVAILABLE: "資料來源暫時無法使用，暫無法試算",
+  OBSERVATION_PERIOD_DISTRIBUTION_INCOMPLETE: "觀察期間除息紀錄不完整",
 };
 
 export const ACCUMULATING_FUND_TEXT = "此級別不配息";
@@ -45,7 +51,7 @@ export const ACCUMULATING_FUND_TEXT = "此級別不配息";
 export type FxConversionDetail = {
   pairSymbol: string;
   rate: string; // decimal string, "本程式計算" 用途的換算匯率
-  rateDate: string; // ISO date — 歷史配息事件用除息日；參考本金用價格/淨值基準日
+  rateDate: string; // ISO date — 觀察期間內已除息的現金配息事件用除息日；參考本金用價格/淨值基準日
   source: string; // 固定 "fx_candles"（本資料庫既有歷史匯率表）
 };
 

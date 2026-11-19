@@ -8,6 +8,8 @@ import { resolveObservationPeriod, listMonthKeysInPeriod } from "../period.ts";
 import { normalizeCurrencyToIso } from "../currencyNormalization.ts";
 import { classifyFundDistributionType, resolveDistributionClassForZeroRecordFund } from "../classification.ts";
 import { detectSuspectedSplit, isReliablyLeveragedOrInverseCategory } from "../splitHeuristic.ts";
+import { dedupeByExDate } from "../dedup.ts";
+import { inferDistributionFrequency, checkObservationPeriodCompleteness } from "../completenessCheck.ts";
 
 function test(name: string, fn: () => void | Promise<void>) {
   const run = async () => {
@@ -355,6 +357,154 @@ test("decimal precision: many small decimal additions do not accumulate float dr
   const result = await calculateProduct(input, "1", PERIOD, noFx);
   // 0.1 * 12 = 1.2 exactly in decimal arithmetic (would show drift like 1.1999999999999997 with naive float sums)
   assert.equal(result.annualDistributionTwdPerUnit, "1.2");
+});
+
+// ======================================================================================
+// 9項審查批次 item 一／二（2026-11-19）：觀察期間完整度門檔 + 除息日去重。
+// ======================================================================================
+
+// 24個月窗口：2024-11 ~ 2026-10（period = 2025-11-01 ~ 2026-10-31），每月15日各一筆，
+// 純粹的月配頻率（gap恆為~30天）。
+function monthlyExDatesUtc(startYear: number, startMonthIndex: number, count: number): Date[] {
+  const dates: Date[] = [];
+  let y = startYear, m = startMonthIndex;
+  for (let i = 0; i < count; i++) {
+    dates.push(new Date(Date.UTC(y, m, 15)));
+    m += 1;
+    if (m === 12) { m = 0; y += 1; }
+  }
+  return dates;
+}
+
+const FULL_24M_MONTHLY_EXDATES = monthlyExDatesUtc(2024, 10, 24); // 2024-11-15 ~ 2026-10-15
+const IN_PERIOD_MONTHLY_EXDATES = FULL_24M_MONTHLY_EXDATES.slice(12); // 2025-11-15 ~ 2026-10-15 (12筆)
+
+function monthlyDistributionEvents(exDates: Date[]): ProductRawInput["distributionEvents"] {
+  return exDates.map((exDate, i) => ({
+    eventId: `m${i}`, exDate, paymentDate: null, amount: "1", currency: "TWD", source: "TWSE", sourceUrl: null,
+  }));
+}
+
+test("completenessCheck: inferDistributionFrequency classifies monthly/quarterly/semi-annual/annual by median gap", () => {
+  const monthly = monthlyExDatesUtc(2024, 0, 6);
+  assert.equal(inferDistributionFrequency(monthly), "MONTHLY");
+  const quarterly = [new Date("2024-01-15"), new Date("2024-04-15"), new Date("2024-07-15"), new Date("2024-10-15")];
+  assert.equal(inferDistributionFrequency(quarterly), "QUARTERLY");
+  const semiAnnual = [new Date("2024-01-15"), new Date("2024-07-15"), new Date("2025-01-15")];
+  assert.equal(inferDistributionFrequency(semiAnnual), "SEMI_ANNUAL");
+  const annual = [new Date("2023-01-15"), new Date("2024-01-15"), new Date("2025-01-15")];
+  assert.equal(inferDistributionFrequency(annual), "ANNUAL");
+  // 2026-11-19 VERIFIED（全367檔TWSE/TPEx ETF全量試跑時發現）：台股常見的「雙月配」
+  // （例如00930永豐ESG低碳高息，間隔中位數60天）若沒有獨立分類，會被切進月配桶，
+  // 導致期望值12次/年遠高於它真正的6次/年，誤判成「觀察期間除息紀錄不完整」。
+  const biMonthly = [new Date("2024-11-26"), new Date("2025-01-22"), new Date("2025-03-20"), new Date("2025-05-27")];
+  assert.equal(inferDistributionFrequency(biMonthly), "BI_MONTHLY");
+  // 樣本不足（<3筆）無法推算
+  assert.equal(inferDistributionFrequency([new Date("2024-01-15"), new Date("2024-02-15")]), null);
+});
+
+test("completenessCheck: not applicable when <24mo history is signalled by the caller", () => {
+  const result = checkObservationPeriodCompleteness(false, FULL_24M_MONTHLY_EXDATES, 2);
+  assert.equal(result.applicable, false);
+});
+
+test("calculateProduct: full24mo monthly history + exact matching in-period count (12) -> still calculable", async () => {
+  const input = baseEtfInput({
+    inceptionDate: new Date("2010-01-01T00:00:00Z"),
+    distributionEvents: monthlyDistributionEvents(IN_PERIOD_MONTHLY_EXDATES),
+    hasFullTwentyFourMonthHistory: true,
+    last24MonthsPositiveExDates: FULL_24M_MONTHLY_EXDATES,
+  });
+  const result = await calculateProduct(input, "120000", PERIOD, noFx);
+  assert.equal(result.status, "calculable");
+  // 12筆 * 1元 = 12元/股
+  assert.equal(result.annualDistributionTwdPerUnit, "12");
+});
+
+test("calculateProduct: full24mo monthly history but in-period count falls well short (6 of 12) -> unavailable with new reason", async () => {
+  const shortfallEvents = monthlyDistributionEvents(IN_PERIOD_MONTHLY_EXDATES.filter((_, i) => i % 2 === 0)); // 6筆
+  const input = baseEtfInput({
+    inceptionDate: new Date("2010-01-01T00:00:00Z"),
+    distributionEvents: shortfallEvents,
+    hasFullTwentyFourMonthHistory: true,
+    last24MonthsPositiveExDates: FULL_24M_MONTHLY_EXDATES,
+  });
+  const result = await calculateProduct(input, "120000", PERIOD, noFx);
+  assert.equal(result.status, "unavailable");
+  assert.equal(result.unavailableReason, "OBSERVATION_PERIOD_DISTRIBUTION_INCOMPLETE");
+  assert.equal(result.unavailableReasonText, "觀察期間除息紀錄不完整");
+});
+
+test("calculateProduct: in-period count only 1 short (11 of 12, within the 1-event tolerance) -> still calculable, not blocked", async () => {
+  const almostFullEvents = monthlyDistributionEvents(IN_PERIOD_MONTHLY_EXDATES.slice(1)); // 11筆（少第一筆）
+  const input = baseEtfInput({
+    inceptionDate: new Date("2010-01-01T00:00:00Z"),
+    distributionEvents: almostFullEvents,
+    hasFullTwentyFourMonthHistory: true,
+    last24MonthsPositiveExDates: FULL_24M_MONTHLY_EXDATES,
+  });
+  const result = await calculateProduct(input, "120000", PERIOD, noFx);
+  assert.equal(result.status, "calculable");
+});
+
+// <24個月歷史：不發明新規則，交給既有的新上市規則。這裡成立日滿12個月觀察期間（不會被
+// NEWLY_LISTED_UNDER_ONE_YEAR擋）、但不滿24個月（hasFullTwentyFourMonthHistory=false），
+// 應該直接走一般流程，不套用新的完整度門檔。
+test("calculateProduct: <24mo history (but >=12mo, passes existing newly-listed check) -> new gate does NOT apply, still calculable", async () => {
+  const input = baseEtfInput({
+    inceptionDate: new Date("2025-06-01T00:00:00Z"), // 滿12個月觀察期間，但不滿24個月歷史
+    hasFullTwentyFourMonthHistory: false,
+    last24MonthsPositiveExDates: [],
+  });
+  const result = await calculateProduct(input, "120000", PERIOD, noFx);
+  assert.equal(result.status, "calculable");
+});
+
+test("dedup.ts: dedupeByExDate collapses same-ex-date events, preferring SOURCE_VERIFIED over SOURCE_PARSED", () => {
+  const events = [
+    { eventId: "a", exDate: new Date("2026-01-15"), source: "YAHOO_CHART", verificationStatus: "SOURCE_PARSED" },
+    { eventId: "b", exDate: new Date("2026-01-15"), source: "ISHARES_OFFICIAL_PRODUCT_DISTRIBUTIONS", verificationStatus: "SOURCE_VERIFIED" },
+  ];
+  const result = dedupeByExDate(events);
+  assert.equal(result.length, 1);
+  assert.equal(result[0].eventId, "b");
+});
+
+test("dedup.ts: without verificationStatus, YAHOO_CHART loses to any other source (tie-break rule 2)", () => {
+  const events = [
+    { eventId: "a", exDate: new Date("2026-01-15"), source: "YAHOO_CHART" },
+    { eventId: "b", exDate: new Date("2026-01-15"), source: "TWSE_EX_DIVIDEND_NOTICE" },
+  ];
+  const result = dedupeByExDate(events);
+  assert.equal(result[0].eventId, "b");
+});
+
+test("dedup.ts: fully tied (same source, no verificationStatus) falls back to eventId order deterministically", () => {
+  const events = [
+    { eventId: "z", exDate: new Date("2026-01-15"), source: "TEST" },
+    { eventId: "a", exDate: new Date("2026-01-15"), source: "TEST" },
+  ];
+  assert.equal(dedupeByExDate(events)[0].eventId, "a");
+});
+
+test("calculateProduct: duplicate ex-date distribution events are deduplicated BEFORE the annual total is summed (no double-counting)", async () => {
+  const input = baseEtfInput({
+    distributionEvents: [
+      { eventId: "e1", exDate: new Date("2026-01-15T00:00:00Z"), paymentDate: null, amount: "1.25", currency: "TWD", source: "TWSE_EX_DIVIDEND_NOTICE", sourceUrl: null, verificationStatus: "SOURCE_VERIFIED" },
+      // 同一天的重複事件：YAHOO_CHART解析出來的金額略有差異，且驗證狀態較低，應該被去重掉。
+      { eventId: "e1-dup", exDate: new Date("2026-01-15T00:00:00Z"), paymentDate: null, amount: "1.2501234", currency: "TWD", source: "YAHOO_CHART", sourceUrl: null, verificationStatus: "SOURCE_PARSED" },
+      { eventId: "e2", exDate: new Date("2026-07-15T00:00:00Z"), paymentDate: null, amount: "1.25", currency: "TWD", source: "TWSE", sourceUrl: null },
+    ],
+  });
+  const result = await calculateProduct(input, "120000", PERIOD, noFx);
+  assert.equal(result.status, "calculable");
+  assert.equal(result.distributions.length, 2); // 不是3
+  // 1.25 + 1.25 = 2.5，不是 1.25+1.2501234+1.25=3.7501234（重複計入才會是這個數字）
+  assert.equal(result.annualDistributionTwdPerUnit, "2.5");
+  // 保留的是verificationStatus=SOURCE_VERIFIED那一筆（e1，金額1.25），不是YAHOO_CHART那筆
+  const janEvent = result.distributions.find((d) => d.exDate === "2026-01-15");
+  assert.equal(janEvent?.eventId, "e1");
+  assert.equal(janEvent?.amountPerUnit, "1.25");
 });
 
 await Promise.all(pending);

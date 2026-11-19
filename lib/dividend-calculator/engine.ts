@@ -7,6 +7,8 @@
 import { Prisma } from "@prisma/client";
 import { normalizeCurrencyToIso } from "./currencyNormalization.ts";
 import { detectSuspectedSplit, isReliablyLeveragedOrInverseCategory, type PricePoint } from "./splitHeuristic.ts";
+import { dedupeByExDate } from "./dedup.ts";
+import { checkObservationPeriodCompleteness } from "./completenessCheck.ts";
 import type { ObservationPeriod } from "./period.ts";
 import {
   ACCUMULATING_FUND_TEXT,
@@ -32,6 +34,11 @@ export type RawDistributionEvent = {
   currency: string;
   source: string;
   sourceUrl: string | null;
+  // 2026-11-19（9項審查批次 item 二，去重用）：同一真實配息被多個資料來源各寫入一筆時的
+  // 品質/驗證狀態依據。ETF 的 etf_distribution_events 有這個欄位；FUND 的
+  // fund_distribution_observations 沒有，一律是 undefined（dedup.ts 的 tie-break 規則2/3
+  // 會接手處理）。
+  verificationStatus?: string | null;
 };
 
 export type ProductRawInput = {
@@ -56,6 +63,14 @@ export type ProductRawInput = {
   // 不是所有槓桿／反向商品都能被這個欄位辨識出來（見 splitHeuristic.ts 的註解），這種情況下
   // 仍會維持原本的分割啟發式判斷。
   isReliablyLeveragedOrInverse?: boolean;
+  // 2026-11-19（9項審查批次 item 一，觀察期間完整度門檔用）：是否有滿24個月的歷史可以推算
+  // 配息頻率（inceptionDate 早於「觀察期間結束日 - 24個月」）。由呼叫端依商品成立日判斷；
+  // false 時這個門檔不適用，見 completenessCheck.ts 說明。
+  hasFullTwentyFourMonthHistory?: boolean;
+  // 24個月窗口（period.end 往前24個月）內、正值配息的除息日（未去重，calculateProduct 內部
+  // 會用 dedup.ts 的 dedupeByExDate 去重後再拿去推算頻率）。只有 hasFullTwentyFourMonthHistory
+  // 為 true 時才需要提供。
+  last24MonthsPositiveExDates?: Date[];
 };
 
 function toDecimal(v: Prisma.Decimal | string | number): Prisma.Decimal {
@@ -150,9 +165,29 @@ export async function calculateProduct(
   }
 
   // 3) 期間內沒有正的現金配息紀錄。
-  const positiveEvents = input.distributionEvents.filter((e) => toDecimal(e.amount).greaterThan(0));
+  // 2026-11-19（9項審查批次 item 二）：先依「除息日」去重，避免同一筆真實配息被不同資料
+  // 來源各記一筆、在下面annualDistributionTwdPerUnit累加時被重複計入兩次。見 dedup.ts。
+  const dedupedEvents = dedupeByExDate(input.distributionEvents);
+  const positiveEvents = dedupedEvents.filter((e) => toDecimal(e.amount).greaterThan(0));
   if (positiveEvents.length === 0) {
     return unavailableResult(base, "NO_POSITIVE_DISTRIBUTION_IN_PERIOD");
+  }
+
+  // 3.5) 觀察期間除息紀錄完整度門檔（9項審查批次 item 一）：用商品自己過去24個月的除息間隔
+  // 推算配息頻率，檢查觀察期間內的實際配息次數是否符合這個頻率的期望值（容忍1次邊界效應）。
+  // 這只是「可不可以試算」的門檔，不會對數字做任何年化/外推修正——見 completenessCheck.ts。
+  const dedupedLast24MonthsExDates = input.last24MonthsPositiveExDates
+    ? dedupeByExDate(
+        input.last24MonthsPositiveExDates.map((d, i) => ({ eventId: `prior-${i}`, exDate: d, source: "PRIOR" })),
+      ).map((e) => e.exDate).sort((a, b) => a.getTime() - b.getTime())
+    : [];
+  const completeness = checkObservationPeriodCompleteness(
+    input.hasFullTwentyFourMonthHistory ?? false,
+    dedupedLast24MonthsExDates,
+    positiveEvents.length,
+  );
+  if (completeness.applicable && !completeness.pass) {
+    return unavailableResult(base, "OBSERVATION_PERIOD_DISTRIBUTION_INCOMPLETE");
   }
 
   // 4) 分割/單位調整啟發式（疑似，不是確認事實）。已知可靠分類為槓桿／反向商品的 ETF 跳過
@@ -177,7 +212,11 @@ export async function calculateProduct(
   }
   const priceOrNav = toDecimal(input.priceOrNav);
 
-  // 6) 逐筆配息換算 TWD（歷史配息用「除息日」當天匯率 — override B/F）。
+  // 6) 逐筆配息換算 TWD（觀察期間內已除息的現金配息用「除息日」當天匯率 — override B/F）。
+  // 2026-11-19（9項審查批次 item 五）：使用者指定把「歷史配息」這個說法改成「觀察期間內
+  // 已除息的現金配息」，避免「歷史」給人「任意時間回溯」的錯覺——這裡找過整個 backend
+  // 沒有任何 user-facing 欄位字面文字是「歷史配息」（之前只出現在這兩行程式註解裡，
+  // 不會渲染給使用者看），這裡連同註解文字一起改掉，避免之後維護者照抄舊字樣。
   const distributions: DistributionEventDetail[] = [];
   let annualDistributionTwdPerUnit = new Prisma.Decimal(0);
   for (const event of positiveEvents) {

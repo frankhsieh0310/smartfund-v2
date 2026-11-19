@@ -12,6 +12,12 @@ import { getNavDisclosureOverrides, resolveNavDisclosed } from "../data-platform
 
 export const fxRateProvider = getHistoricalTwdRate;
 
+// 2026-11-19（9項審查批次 item 一）：觀察期間完整度門檔需要比12個月觀察窗更長的歷史
+// （往前再抓12個月，總共24個月）才能推算商品自己的常態配息頻率。見 completenessCheck.ts。
+function twentyFourMonthWindowStart(period: ObservationPeriod): Date {
+  return new Date(Date.UTC(period.start.getUTCFullYear(), period.start.getUTCMonth() - 12, period.start.getUTCDate()));
+}
+
 async function loadEtfRawInput(etfId: string, period: ObservationPeriod): Promise<ProductRawInput | null> {
   const etf = await prisma.etf.findUnique({
     where: { id: etfId },
@@ -30,7 +36,7 @@ async function loadEtfRawInput(etfId: string, period: ObservationPeriod): Promis
 
   const events = await prisma.etfDistributionEvent.findMany({
     where: { etfId, exDate: { gte: period.start, lte: period.end }, amount: { gt: 0 } },
-    select: { id: true, exDate: true, paymentDate: true, amount: true, currency: true, source: true, sourceRecordId: true },
+    select: { id: true, exDate: true, paymentDate: true, amount: true, currency: true, source: true, sourceRecordId: true, verificationStatus: true },
     orderBy: { exDate: "asc" },
   });
   const distributionEvents: RawDistributionEvent[] = events.map((e) => ({
@@ -41,7 +47,18 @@ async function loadEtfRawInput(etfId: string, period: ObservationPeriod): Promis
     currency: e.currency,
     source: e.source,
     sourceUrl: null,
+    verificationStatus: e.verificationStatus,
   }));
+
+  // 2026-11-19（9項審查批次 item 一）：24個月窗口（含觀察期間本身）的正值配息除息日，只拿
+  // exDate 做頻率推算，不需要金額/來源細節。
+  const twentyFourMonthStart = twentyFourMonthWindowStart(period);
+  const priorExDateRows = await prisma.etfDistributionEvent.findMany({
+    where: { etfId, exDate: { gte: twentyFourMonthStart, lte: period.end }, amount: { gt: 0 } },
+    select: { exDate: true },
+    orderBy: { exDate: "asc" },
+  });
+  const hasFullTwentyFourMonthHistory = etf.inceptionDate != null && etf.inceptionDate.getTime() <= twentyFourMonthStart.getTime();
 
   const historyRows = await prisma.$queryRaw<Array<{ date: Date; close: string | null }>>(
     Prisma.sql`SELECT date, close::text AS close FROM etf_history WHERE etf_id = ${etfId} AND date >= ${period.start} AND date <= ${period.end} AND close IS NOT NULL ORDER BY date ASC`,
@@ -60,6 +77,8 @@ async function loadEtfRawInput(etfId: string, period: ObservationPeriod): Promis
     distributionEvents,
     priceSeries,
     isReliablyLeveragedOrInverse: isReliablyLeveragedOrInverseCategory(etf.category),
+    hasFullTwentyFourMonthHistory,
+    last24MonthsPositiveExDates: priorExDateRows.map((r) => r.exDate),
   };
 }
 
@@ -93,6 +112,17 @@ async function loadFundRawInput(fundId: string, period: ObservationPeriod): Prom
     zeroRecordFundClass = resolveDistributionClassForZeroRecordFund(fund.name);
   }
 
+  // 2026-11-19（9項審查批次 item 一）：同ETF，24個月窗口的正值配息除息日供頻率推算。
+  // fund_distribution_observations 沒有 verificationStatus 欄位，RawDistributionEvent 的
+  // verificationStatus 維持 undefined（dedup.ts 的 tie-break 規則2/3會接手處理）。
+  const twentyFourMonthStart = twentyFourMonthWindowStart(period);
+  const priorExDateRows = await prisma.fundDistributionObservation.findMany({
+    where: { fundId, exDate: { gte: twentyFourMonthStart, lte: period.end }, distributionAmount: { gt: 0 } },
+    select: { exDate: true },
+    orderBy: { exDate: "asc" },
+  });
+  const hasFullTwentyFourMonthHistory = fund.inceptionDate != null && fund.inceptionDate.getTime() <= twentyFourMonthStart.getTime();
+
   const historyRows = await prisma.$queryRaw<Array<{ date: Date; nav: string | null }>>(
     Prisma.sql`SELECT date, nav::text AS nav FROM fund_history WHERE fund_id = ${fundId} AND date >= ${period.start} AND date <= ${period.end} AND nav IS NOT NULL ORDER BY date ASC`,
   );
@@ -110,6 +140,8 @@ async function loadFundRawInput(fundId: string, period: ObservationPeriod): Prom
     distributionEvents,
     priceSeries,
     zeroRecordFundClass,
+    hasFullTwentyFourMonthHistory,
+    last24MonthsPositiveExDates: priorExDateRows.map((r) => r.exDate),
   };
 }
 
