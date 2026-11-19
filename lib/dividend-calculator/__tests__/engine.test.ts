@@ -312,6 +312,49 @@ test("calculatePortfolio: complete 100% allocation produces monthlyTotals summin
   assert.ok(Math.abs(monthlySum - expected) < 1e-6, `monthly sum ${monthlySum} should equal calculatedAnnualDistributionTwd ${expected}`);
 });
 
+// 2026-11-19（ChatGPT第二次審查item四，使用者核實這次是誤判——截圖上看到的「2026/06出現兩次」
+// 其中一個其實是2026/05被看錯，不是真的bug——但使用者仍要求補一個鎖住這個不變量的自動化測試，
+// 避免之後真的出現bug卻沒有測試抓到）：觀察期間一定剛好12個不同的「年／月」，不多不少、
+// 不重複；沒有任何配息事件的月份amountTwd必須是"0"（前端據此顯示「無除息」，不是省略整列）；
+// 同一個月內的多筆除息事件要合併加總成這個月同一個productBreakdown項目，不是各自一列。
+test("calculatePortfolio: monthlyTotals always has exactly 12 distinct year-months, zero-filled gaps, and same-month events merged (item 四)", async () => {
+  const a = baseEtfInput({
+    productId: "a",
+    // 同一個月（2026-01）故意放兩筆除息事件，驗證合併加總成一個productBreakdown項目。
+    distributionEvents: [
+      { eventId: "jan-1", exDate: new Date("2026-01-05T00:00:00Z"), paymentDate: null, amount: "0.5", currency: "TWD", source: "TWSE", sourceUrl: null },
+      { eventId: "jan-2", exDate: new Date("2026-01-25T00:00:00Z"), paymentDate: null, amount: "0.5", currency: "TWD", source: "TWSE", sourceUrl: null },
+      // 2026-07 完全沒有改動，維持baseEtfInput原本就有的一筆，其他10個月故意留空。
+      { eventId: "jul-1", exDate: new Date("2026-07-15T00:00:00Z"), paymentDate: null, amount: "1.25", currency: "TWD", source: "TWSE", sourceUrl: null },
+    ],
+  });
+  const result = await calculatePortfolio([a], [{ productId: "a", percent: "100" }], "120000", PERIOD, noFx);
+  assert.equal(result.allocationComplete, true);
+
+  // 剛好12個月，不多不少。
+  assert.equal(result.monthlyTotals.length, 12);
+  // 每個「年／月」只出現一次（Set去重後長度不變）。
+  const yearMonths = result.monthlyTotals.map((m) => m.yearMonth);
+  assert.equal(new Set(yearMonths).size, 12, `yearMonths must all be distinct, got: ${yearMonths.join(",")}`);
+  // 跟period.ts的listMonthKeysInPeriod完全一致（同一組12個月，不是另外算出來的12個月）。
+  assert.deepEqual(yearMonths, listMonthKeysInPeriod(PERIOD));
+
+  // 沒有除息的月份：amountTwd必須是"0"字串（前端formatTwd("0")顯示NT$0、再判斷amountTwd==="0"
+  // 顯示「無除息」），不是null、不是省略這個月。
+  const feb = result.monthlyTotals.find((m) => m.yearMonth === "2026-02")!;
+  assert.equal(feb.amountTwd, "0");
+  assert.equal(feb.productBreakdown.length, 0);
+
+  // 2026-01有兩筆事件，但同一個產品在同一個月只能有一個productBreakdown項目（合併加總），
+  // 不是兩筆事件各自一條。
+  const jan = result.monthlyTotals.find((m) => m.yearMonth === "2026-01")!;
+  assert.equal(jan.productBreakdown.length, 1);
+  assert.equal(jan.productBreakdown[0].events.length, 2, "both January events must be attributed to the same merged month entry");
+  const janUnitAmount = Number(jan.productBreakdown[0].amountTwd);
+  const janEventsSum = jan.productBreakdown[0].events.reduce((acc, e) => acc + Number(e.amountTwd), 0);
+  assert.ok(Math.abs(janUnitAmount - janEventsSum) < 1e-6, "merged month amount must equal the sum of its individual events");
+});
+
 // 2026-11-18（使用者實測回報核實，阻擋上線）：單檔／各檔獨立比較（app/cashflow.tsx的主要
 // 結果卡片）完全不帶percent，舊寫法「allocationComplete && percent ? 分攤 : "0"」把這種
 // 情況誤判成目標是0，造成本金/股數全部顯示0（展開明細裡的配息事件本身是對的，問題只在

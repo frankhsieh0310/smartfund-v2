@@ -1,11 +1,16 @@
 // 配息試算 2.0 — 計算 API。
 //
 // POST body:
-//   { goalTwd: string, products: [{ productId: string, productType: "ETF"|"FUND", percent?: string }] }
+//   { goalTwd: string, products: [{ productId: string, productType: "ETF"|"FUND", percent?: string, pricedAsOf?: string }] }
 // 只有一檔商品時視為「單檔比較」（畫面4）；percent 全部省略或只有一檔時不需要配置比例。
 // 兩檔以上且每一檔都帶 percent 且總和為 100 時，才會額外回傳 monthlyTotals / totalCapitalTwd
 // （組合計算，畫面6/7）。比例不足或超過 100 時，products 仍逐檔獨立試算（畫面5「獨立比較」），
 // 但不會產生組合彙總數字 —— 對應設計文件「比例合計必須等於100%才能產生完整組合結果」。
+//
+// 2026-11-19（第二次審查item一.3）：可選的pricedAsOf——App端在組合試算時，會把「獨立比較」
+// 已經顯示過的priceDate原封不動傳回來，釘住查詢「<=這一天的最新一筆」而不是「全域最新一筆」，
+// 避免兩次API請求之間資料庫被排程更新過、組合明細跟獨立比較卡片顯示不同價格快照。單檔／
+// 獨立比較的第一次試算不傳這個欄位，維持原行為（撈全域最新）。
 //
 // 這個路由不自行判斷股票下市/分割資料來源，也不新增 cron；純粹讀取既有資料表計算，是唯讀
 // SELECT 疊加記憶體內計算，沒有任何 DB 寫入。
@@ -17,7 +22,7 @@ import type { AllocationInput, ProductType } from "@/lib/dividend-calculator/typ
 
 const headers = { "Access-Control-Allow-Origin": "*", "Cache-Control": "no-store" };
 
-type RequestProduct = { productId: string; productType: ProductType; percent?: string };
+type RequestProduct = { productId: string; productType: ProductType; percent?: string; pricedAsOf?: string };
 
 export async function OPTIONS() {
   return new Response(null, { status: 204, headers });
@@ -50,7 +55,11 @@ export async function POST(req: Request) {
   const period = resolveObservationPeriod();
 
   const rawInputs = await Promise.all(
-    products.map((p) => loadProductRawInput(p.productType, p.productId, period)),
+    products.map((p) => {
+      const pricedAsOf = typeof p.pricedAsOf === "string" && p.pricedAsOf.trim() !== "" ? new Date(p.pricedAsOf) : undefined;
+      const validPricedAsOf = pricedAsOf && !Number.isNaN(pricedAsOf.getTime()) ? pricedAsOf : undefined;
+      return loadProductRawInput(p.productType, p.productId, period, validPricedAsOf);
+    }),
   );
   const missing = products.filter((_, i) => rawInputs[i] === null);
   if (missing.length > 0) {
