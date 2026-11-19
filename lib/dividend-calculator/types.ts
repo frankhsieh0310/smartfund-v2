@@ -29,7 +29,11 @@ export type UnavailableReason =
   // 配息頻率（月配/季配/半年配/年配），跟觀察期間內實際配息事件數量不符（超過1次容忍值）
   // 時使用。見 completenessCheck.ts 的詳細說明；這是「可用性門檔」，不是用來修正或外推數字，
   // 不可跟既有任何原因重疊共用。
-  | "OBSERVATION_PERIOD_DISTRIBUTION_INCOMPLETE";
+  | "OBSERVATION_PERIOD_DISTRIBUTION_INCOMPLETE"
+  // 2026-11-19（ChatGPT第二次審查item二，使用者核准定案）：同一商品、同一除息日的重複配息
+  // 紀錄，幣別不同，或金額不同且四捨五入到較粗那筆的小數位數後仍不相等（見dedup.ts的
+  // resolveDistributionEventsByExDate），不可以自己挑一筆用，整個商品直接判定無法試算。
+  | "DISTRIBUTION_SOURCE_CONFLICT";
 
 // 文案定稿 — 逐字對應 override C 的固定文案，以及設計文件畫面 9（無法試算）＋計算規則章節
 // 列出的各項缺資料原因；DISTRIBUTING_FUND_NO_RECORDS、SUSPECTED_SPLIT_OR_UNIT_ADJUSTMENT
@@ -44,6 +48,8 @@ export const UNAVAILABLE_REASON_TEXT: Record<UnavailableReason, string> = {
   CURRENCY_INCONSISTENT: "配息資料幣別不一致，暫無法試算",
   SOURCE_UNAVAILABLE: "資料來源暫時無法使用，暫無法試算",
   OBSERVATION_PERIOD_DISTRIBUTION_INCOMPLETE: "觀察期間除息紀錄不完整",
+  // 使用者逐字核准定案的文案，不得改寫。
+  DISTRIBUTION_SOURCE_CONFLICT: "同一除息日的配息資料來源不一致，暫無法試算",
 };
 
 export const ACCUMULATING_FUND_TEXT = "此級別不配息";

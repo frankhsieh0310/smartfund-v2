@@ -8,7 +8,7 @@ import { resolveObservationPeriod, listMonthKeysInPeriod } from "../period.ts";
 import { normalizeCurrencyToIso } from "../currencyNormalization.ts";
 import { classifyFundDistributionType, resolveDistributionClassForZeroRecordFund } from "../classification.ts";
 import { detectSuspectedSplit, isReliablyLeveragedOrInverseCategory } from "../splitHeuristic.ts";
-import { dedupeByExDate } from "../dedup.ts";
+import { dedupeByExDate, resolveDistributionEventsByExDate } from "../dedup.ts";
 import { inferDistributionFrequency, checkObservationPeriodCompleteness } from "../completenessCheck.ts";
 
 function test(name: string, fn: () => void | Promise<void>) {
@@ -530,24 +530,115 @@ test("dedup.ts: fully tied (same source, no verificationStatus) falls back to ev
   assert.equal(dedupeByExDate(events)[0].eventId, "a");
 });
 
-test("calculateProduct: duplicate ex-date distribution events are deduplicated BEFORE the annual total is summed (no double-counting)", async () => {
+test("dedup.ts: resolveDistributionEventsByExDate merges rounding-consistent duplicates, keeping the more precise amount", () => {
+  const events = [
+    { eventId: "official", exDate: new Date("2026-01-15"), source: "ISHARES_OFFICIAL_PRODUCT_DISTRIBUTIONS", verificationStatus: "SOURCE_VERIFIED", amount: "0.172388", currency: "USD" },
+    { eventId: "yahoo", exDate: new Date("2026-01-15"), source: "YAHOO_CHART", verificationStatus: "SOURCE_PARSED", amount: "0.172", currency: "USD" },
+  ];
+  const { resolved, conflicts } = resolveDistributionEventsByExDate(events);
+  assert.equal(conflicts.length, 0);
+  assert.equal(resolved.length, 1);
+  assert.equal(resolved[0].eventId, "official");
+  assert.equal(resolved[0].amount, "0.172388");
+});
+
+test("dedup.ts: resolveDistributionEventsByExDate flags a real conflict when amounts still disagree after rounding to the coarser precision", () => {
+  const events = [
+    { eventId: "official", exDate: new Date("2026-01-15"), source: "ISHARES_OFFICIAL_PRODUCT_DISTRIBUTIONS", verificationStatus: "SOURCE_VERIFIED", amount: "0.25634", currency: "USD" },
+    { eventId: "yahoo", exDate: new Date("2026-01-15"), source: "YAHOO_CHART", verificationStatus: "SOURCE_PARSED", amount: "0.513", currency: "USD" },
+  ];
+  const { resolved, conflicts } = resolveDistributionEventsByExDate(events);
+  assert.equal(resolved.length, 0);
+  assert.equal(conflicts.length, 1);
+  assert.equal(conflicts[0].events.length, 2);
+});
+
+test("dedup.ts: resolveDistributionEventsByExDate treats a currency mismatch as a conflict without ever comparing amounts", () => {
+  const events = [
+    { eventId: "a", exDate: new Date("2026-01-15"), source: "A", amount: "1.25", currency: "USD" },
+    { eventId: "b", exDate: new Date("2026-01-15"), source: "B", amount: "1.25", currency: "TWD" },
+  ];
+  const { resolved, conflicts } = resolveDistributionEventsByExDate(events);
+  assert.equal(resolved.length, 0);
+  assert.equal(conflicts.length, 1);
+});
+
+test("dedup.ts: resolveDistributionEventsByExDate does not use a percentage threshold -- a tiny-amount mismatch that fails rounding-equality is still a conflict", () => {
+  // 0.02四捨五入到0位小數是0（0.02的小數位數比較後，較粗那筆是0位小數的"0"？這裡故意測試
+  // 「不是按百分比判斷接近」：0.019 跟 0.021 四捨五入到2位小數分別是0.02跟0.02——會合併；
+  // 但0.019跟0.03四捨五入到2位小數是0.02跟0.03，不相等——即使百分比看起來都是「小金額」，
+  // 一律照四捨五入規則判斷，不是看差異百分比。
+  const merges = resolveDistributionEventsByExDate([
+    { eventId: "a", exDate: new Date("2026-01-15"), source: "A", amount: "0.019", currency: "USD" },
+    { eventId: "b", exDate: new Date("2026-01-15"), source: "B", amount: "0.02", currency: "USD" },
+  ]);
+  assert.equal(merges.conflicts.length, 0, "0.019 rounds to 0.02 at the coarser 2dp precision -> merge");
+
+  const conflicts = resolveDistributionEventsByExDate([
+    { eventId: "a", exDate: new Date("2026-01-15"), source: "A", amount: "0.019", currency: "USD" },
+    { eventId: "b", exDate: new Date("2026-01-15"), source: "B", amount: "0.03", currency: "USD" },
+  ]);
+  assert.equal(conflicts.resolved.length, 0, "0.019 does not round to 0.03 at 2dp -> real conflict, even though both are tiny amounts");
+  assert.equal(conflicts.conflicts.length, 1);
+});
+
+// 2026-11-19（使用者核准定案更新去重規則後，這個測試改用跟正式資料庫觀察到的真實模式一致的
+// 資料排列：官方來源小數位數較多（較精確），YAHOO_CHART較少位數（四捨五入過）——這是1,142組
+// 真實重複裡99.7%的樣貌。四捨五入到較粗那筆的小數位數後兩者相等，視為同一筆真實配息，合併
+// 採用較精確（小數位數較多）的那個數字，不是看verificationStatus。
+test("calculateProduct: duplicate ex-date distribution events (rounding-consistent) are merged BEFORE the annual total is summed, keeping the more-precise amount", async () => {
   const input = baseEtfInput({
     distributionEvents: [
-      { eventId: "e1", exDate: new Date("2026-01-15T00:00:00Z"), paymentDate: null, amount: "1.25", currency: "TWD", source: "TWSE_EX_DIVIDEND_NOTICE", sourceUrl: null, verificationStatus: "SOURCE_VERIFIED" },
-      // 同一天的重複事件：YAHOO_CHART解析出來的金額略有差異，且驗證狀態較低，應該被去重掉。
-      { eventId: "e1-dup", exDate: new Date("2026-01-15T00:00:00Z"), paymentDate: null, amount: "1.2501234", currency: "TWD", source: "YAHOO_CHART", sourceUrl: null, verificationStatus: "SOURCE_PARSED" },
+      // 官方來源，小數7位，較精確。
+      { eventId: "e1-official", exDate: new Date("2026-01-15T00:00:00Z"), paymentDate: null, amount: "1.2501234", currency: "TWD", source: "TWSE_EX_DIVIDEND_NOTICE", sourceUrl: null, verificationStatus: "SOURCE_VERIFIED" },
+      // YAHOO_CHART解析來源，只有小數2位，四捨五入後跟官方數字一致（1.2501234四捨五入到2位=1.25）。
+      { eventId: "e1-yahoo", exDate: new Date("2026-01-15T00:00:00Z"), paymentDate: null, amount: "1.25", currency: "TWD", source: "YAHOO_CHART", sourceUrl: null, verificationStatus: "SOURCE_PARSED" },
       { eventId: "e2", exDate: new Date("2026-07-15T00:00:00Z"), paymentDate: null, amount: "1.25", currency: "TWD", source: "TWSE", sourceUrl: null },
     ],
   });
   const result = await calculateProduct(input, "120000", PERIOD, noFx);
   assert.equal(result.status, "calculable");
-  assert.equal(result.distributions.length, 2); // 不是3
-  // 1.25 + 1.25 = 2.5，不是 1.25+1.2501234+1.25=3.7501234（重複計入才會是這個數字）
-  assert.equal(result.annualDistributionTwdPerUnit, "2.5");
-  // 保留的是verificationStatus=SOURCE_VERIFIED那一筆（e1，金額1.25），不是YAHOO_CHART那筆
+  assert.equal(result.distributions.length, 2); // 不是3——1月的兩筆合併成1筆
+  // 1.2501234 + 1.25 = 2.5001234，不是三筆都算（那會是3.7501234）、也不是四捨五入成2.5
+  // （那會丟失官方來源的精確度）。
+  assert.equal(result.annualDistributionTwdPerUnit, "2.5001234");
+  // 保留的是較精確（小數位數較多）的官方來源那一筆，不是YAHOO_CHART。
   const janEvent = result.distributions.find((d) => d.exDate === "2026-01-15");
-  assert.equal(janEvent?.eventId, "e1");
-  assert.equal(janEvent?.amountPerUnit, "1.25");
+  assert.equal(janEvent?.eventId, "e1-official");
+  assert.equal(janEvent?.amountPerUnit, "1.2501234");
+});
+
+// 2026-11-19（使用者核准定案）：幣別相同、金額不同，且四捨五入到較粗小數位數後仍不相等——
+// 真正的來源衝突，不可以自己挑一筆用，整個商品直接判定「無法試算」，原因是逐字固定文案
+// 「同一除息日的配息資料來源不一致，暫無法試算」，不是NO_POSITIVE_DISTRIBUTION_IN_PERIOD
+// 或其他原因。
+test("calculateProduct: duplicate ex-date events that still disagree after rounding -> unavailable DISTRIBUTION_SOURCE_CONFLICT", async () => {
+  const input = baseEtfInput({
+    distributionEvents: [
+      // 0.25634 四捨五入到3位是0.256，跟0.513四捨五入到3位(0.513)不相等——真衝突，不是精度問題。
+      { eventId: "e1-official", exDate: new Date("2026-01-15T00:00:00Z"), paymentDate: null, amount: "0.25634", currency: "USD", source: "ISHARES_OFFICIAL_PRODUCT_DISTRIBUTIONS", sourceUrl: null, verificationStatus: "SOURCE_VERIFIED" },
+      { eventId: "e1-yahoo", exDate: new Date("2026-01-15T00:00:00Z"), paymentDate: null, amount: "0.513", currency: "USD", source: "YAHOO_CHART", sourceUrl: null, verificationStatus: "SOURCE_PARSED" },
+    ],
+  });
+  const result = await calculateProduct(input, "120000", PERIOD, noFx);
+  assert.equal(result.status, "unavailable");
+  assert.equal(result.unavailableReason, "DISTRIBUTION_SOURCE_CONFLICT");
+  assert.equal(result.unavailableReasonText, "同一除息日的配息資料來源不一致，暫無法試算");
+  assert.equal(result.requiredCapitalTwd, null);
+  assert.equal(result.requiredUnits, null);
+});
+
+// 幣別本身就不同（不可能是同一筆配息的不同精度記法）——直接判定衝突，不嘗試用金額四捨五入比較。
+test("calculateProduct: duplicate ex-date events with different currencies -> unavailable DISTRIBUTION_SOURCE_CONFLICT (never compared by amount)", async () => {
+  const input = baseEtfInput({
+    distributionEvents: [
+      { eventId: "e1-a", exDate: new Date("2026-01-15T00:00:00Z"), paymentDate: null, amount: "1.25", currency: "USD", source: "A", sourceUrl: null },
+      { eventId: "e1-b", exDate: new Date("2026-01-15T00:00:00Z"), paymentDate: null, amount: "1.25", currency: "TWD", source: "B", sourceUrl: null },
+    ],
+  });
+  const result = await calculateProduct(input, "120000", PERIOD, noFx);
+  assert.equal(result.status, "unavailable");
+  assert.equal(result.unavailableReason, "DISTRIBUTION_SOURCE_CONFLICT");
 });
 
 await Promise.all(pending);

@@ -7,7 +7,7 @@
 import { Prisma } from "@prisma/client";
 import { normalizeCurrencyToIso } from "./currencyNormalization.ts";
 import { detectSuspectedSplit, isReliablyLeveragedOrInverseCategory, type PricePoint } from "./splitHeuristic.ts";
-import { dedupeByExDate } from "./dedup.ts";
+import { dedupeByExDate, resolveDistributionEventsByExDate } from "./dedup.ts";
 import { checkObservationPeriodCompleteness } from "./completenessCheck.ts";
 import type { ObservationPeriod } from "./period.ts";
 import {
@@ -165,9 +165,14 @@ export async function calculateProduct(
   }
 
   // 3) 期間內沒有正的現金配息紀錄。
-  // 2026-11-19（9項審查批次 item 二）：先依「除息日」去重，避免同一筆真實配息被不同資料
-  // 來源各記一筆、在下面annualDistributionTwdPerUnit累加時被重複計入兩次。見 dedup.ts。
-  const dedupedEvents = dedupeByExDate(input.distributionEvents);
+  // 2026-11-19（9項審查批次 item 二，使用者核准定案更新）：先依「除息日」判斷同一筆真實配息
+  // 的重複紀錄能不能合併（見 dedup.ts 的 resolveDistributionEventsByExDate）——能合併的，
+  // 避免在下面annualDistributionTwdPerUnit累加時被重複計入兩次；四捨五入後仍不一致的（真正
+  // 來源衝突），不可以自己挑一筆用，整個商品直接判定「無法試算」。
+  const { resolved: dedupedEvents, conflicts } = resolveDistributionEventsByExDate(input.distributionEvents);
+  if (conflicts.length > 0) {
+    return unavailableResult(base, "DISTRIBUTION_SOURCE_CONFLICT");
+  }
   const positiveEvents = dedupedEvents.filter((e) => toDecimal(e.amount).greaterThan(0));
   if (positiveEvents.length === 0) {
     return unavailableResult(base, "NO_POSITIVE_DISTRIBUTION_IN_PERIOD");
