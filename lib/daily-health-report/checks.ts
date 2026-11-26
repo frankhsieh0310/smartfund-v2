@@ -1016,7 +1016,53 @@ export type FundHoldingsLagResult = {
 // 衝高到50%以上（資料本身有問題的訊號，不是真的「大部分基金已公布」），也不會因為日曆還在
 // 月初就提早開窗。因此 windowOpen 改成「覆蓋率≥50%」和「已經過了當月15號（對齊公布月份，不是
 // 自然月）」兩個條件都要成立，兩者都是跟實際歷史資料對照過的保守值，不是憑感覺挑的日期。
-export async function checkFundHoldingsLag(query: QueryFn, targetMonthEnd: string, sampleLimit = 10, now = new Date()): Promise<FundHoldingsLagResult> {
+// 2026-11-26（使用者核准，第二輪降噪：用官方期限取代日曆日近似值）：
+// lib/cloud-ingestion/issuerMonthlyHoldings.ts第1行已經查證過官方依據——「依投信投顧公會規定，
+// 每月第10個營業日揭露基金持有前10大標的」——是SITCA對基金月底持股揭露的法定期限，不是我方
+// 猜的。原本`dayOfMonth >= 15`只是粗略近似（11月的第10個營業日通常落在13號附近，15號看起來
+// 夠寬鬆），但遇到國定假日集中的月份（過年、連假），第10個營業日可能落在比15號更晚，「寫死15號」
+// 這種情況下會太早觸發警報，把「還沒到法定期限」的基金也標成異常。改成實際算「當月第10個營業日」
+// （排除週末+台灣國定假日），比日曆日15號更貼近官方期限。
+//
+// 假日清單直接沿用config/production-yahoo-daily-jobs.json裡twse-yahoo-daily/tpex-yahoo-daily
+// 這個repo既有的台灣證交所公告假日來源（兩邊本來就該是同一份清單，避免維護兩份不一致的假日
+// 表）；這個檔案本身保持「不碰DB/Next.js、純函式、好單元測試」的既有慣例（見檔案開頭註解），
+// 所以假日清單用參數傳入，不在這裡直接import config JSON，呼叫端（route.ts）負責讀那個檔案
+// 傳進來；沒有傳的話退回只排除週末（比完全不排除假日更準，但不是最準的版本）。
+const TW_WEEKDAYS = [1, 2, 3, 4, 5]; // Mon-Fri，跟production-yahoo-daily-jobs.json的weekdays欄位一致
+
+function isTwTradingDay(dateIso: string, holidays: readonly string[]): boolean {
+  const weekday = new Date(`${dateIso}T00:00:00Z`).getUTCDay();
+  if (!TW_WEEKDAYS.includes(weekday)) return false;
+  return !holidays.includes(dateIso);
+}
+
+/** 回傳西元year/monthIndexZeroBased那個月，第n個台灣交易日的日期(YYYY-MM-DD)。 */
+export function nthTwBusinessDayOfMonth(year: number, monthIndexZeroBased: number, n: number, holidays: readonly string[] = []): string {
+  let count = 0;
+  let day = 1;
+  // 月份最多31天，上限給40天純防呆（避免holidays資料異常造成無限迴圈），不會真的用到。
+  while (day <= 40) {
+    const d = new Date(Date.UTC(year, monthIndexZeroBased, day));
+    if (d.getUTCMonth() !== monthIndexZeroBased) break; // 已經跨到下個月，這個月份沒有第n個交易日（不應發生）
+    const iso = d.toISOString().slice(0, 10);
+    if (isTwTradingDay(iso, holidays)) {
+      count += 1;
+      if (count === n) return iso;
+    }
+    day += 1;
+  }
+  // 防呆fallback：理論上不會走到這裡（任何正常月份都有遠超過10個交易日）。
+  return new Date(Date.UTC(year, monthIndexZeroBased, n)).toISOString().slice(0, 10);
+}
+
+export async function checkFundHoldingsLag(
+  query: QueryFn,
+  targetMonthEnd: string,
+  sampleLimit = 10,
+  now = new Date(),
+  twHolidays: readonly string[] = [],
+): Promise<FundHoldingsLagResult> {
   const totalRows = await query(`SELECT COUNT(*)::int AS n FROM fund_mappings WHERE moneydj_code IS NOT NULL`, []);
   const total = totalRows[0]?.n ?? 0;
   const reachedRows = await query(
@@ -1028,9 +1074,19 @@ export async function checkFundHoldingsLag(query: QueryFn, targetMonthEnd: strin
   );
   const reached = reachedRows[0]?.n ?? 0;
   const coveragePct = total > 0 ? (reached / total) * 100 : 0;
-  const DISCLOSURE_WINDOW_MIN_DAY_OF_MONTH = 15; // VERIFIED：全部取樣月份月中覆蓋率都遠低於50%，見上方註解。
-  const dayOfMonth = now.getDate();
-  const windowOpen = coveragePct >= 50 && dayOfMonth >= DISCLOSURE_WINDOW_MIN_DAY_OF_MONTH;
+  // targetMonthEnd是「上個月月底」，法定揭露期限是「次月第10個營業日」，也就是targetMonthEnd
+  // 那個月份的下一個月第10個交易日。
+  const targetEndDate = new Date(`${targetMonthEnd}T00:00:00Z`);
+  const disclosureDeadline = nthTwBusinessDayOfMonth(
+    targetEndDate.getUTCFullYear(),
+    targetEndDate.getUTCMonth() + 1,
+    10,
+    twHolidays,
+  );
+  const pastDeadline = now.toISOString().slice(0, 10) >= disclosureDeadline;
+  // 2026-11-16核准的「覆蓋率≥50%」保守下限繼續保留——即使某天我方排程批次異常提前把覆蓋率衝高，
+  // 只要還沒過法定期限，一樣不開窗；兩個條件都要成立。
+  const windowOpen = coveragePct >= 50 && pastDeadline;
   if (!windowOpen) {
     return { targetMonthEnd, windowOpen: false, coveragePct, laggingCount: 0, laggingSample: [], anomaly: false };
   }

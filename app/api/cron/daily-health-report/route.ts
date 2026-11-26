@@ -18,6 +18,10 @@ import { fetchTdccOffshoreDividendCsv, SOURCE as TDCC_DIVIDEND_SOURCE } from "@/
 import { fetchTdccNavCsv, parseTdccNavCsv, parseTdccNavCsvRows, indexByCodeAcrossAgents, type TdccNavRow } from "@/lib/offshore-nav-sync/tdccBatchSource";
 import { mapTdccCurrencyToIso, isValidIsoCurrency } from "@/lib/tdcc-currency-map";
 import { fetchYahooChartPeriod } from "@/lib/services/dataProviders/yahoo/yahooClient";
+// 2026-11-26（使用者核准，基金持股落後警報改用SITCA官方期限）：沿用這個repo既有的TWSE/TPEx
+// 公告假日清單（跟twse-yahoo-daily/tpex-yahoo-daily這兩個Railway job共用同一份，不另外維護
+// 第二份容易兩邊不一致的假日表），算出checkFundHoldingsLag需要的「次月第10個營業日」。
+import productionYahooDailyJobsConfig from "@/config/production-yahoo-daily-jobs.json";
 import { CORE_COMMODITY_ROOTS } from "@/lib/cron/commodityUpdate";
 import { notifyAnomaly } from "@/lib/daily-health-report/notify";
 import { buildDailySummary } from "@/lib/daily-health-report/buildDailySummary";
@@ -425,7 +429,12 @@ export async function GET(request: Request) {
     : 0;
   // 2026-11-05（使用者核准，補上基金持股的資料結果檢查）: targetMonthEndIso跟cloud-fund-holdings
   // 節流用的是同一個函式/同一套「上個月底」定義，兩邊判斷基準一致。
-  const fundHoldingsLag = await checkFundHoldingsLag(query, targetMonthEndIso(), 10);
+  // 2026-11-26（使用者核准，第二輪降噪）：改用SITCA官方期限「次月第10個營業日」判斷，不是日曆日
+  // 15號近似值——假日清單沿用這個repo既有的TWSE/TPEx公告假日來源（twse-yahoo-daily跟
+  // tpex-yahoo-daily這個config本來就該是同一份假日表，取其中一個即可，兩者內容本來就一致）。
+  const twHolidaysForFundDeadline: string[] =
+    productionYahooDailyJobsConfig.jobs.find((j) => j.id === "twse-yahoo-daily")?.holidays ?? [];
+  const fundHoldingsLag = await checkFundHoldingsLag(query, targetMonthEndIso(), 10, new Date(), twHolidaysForFundDeadline);
   const localScheduleReporting = await checkLocalScheduleReporting(query);
 
   // 2026-10-21（使用者核准）: core_universe_fund 覆蓋率缺口的證據分類——VERIFIED 直接查證過：

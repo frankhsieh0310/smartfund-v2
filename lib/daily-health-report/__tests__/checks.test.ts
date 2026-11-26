@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { checkPipelineRunLog, evaluateFreshness, checkEtfDataSourceGap, evaluateYahooTwReturnConsistency, type QueryFn } from "../checks.ts";
+import { checkPipelineRunLog, evaluateFreshness, checkEtfDataSourceGap, evaluateYahooTwReturnConsistency, checkFundHoldingsLag, nthTwBusinessDayOfMonth, type QueryFn } from "../checks.ts";
 
 function test(name: string, fn: () => Promise<void> | void) {
   const p = Promise.resolve().then(fn);
@@ -183,5 +183,63 @@ function test(name: string, fn: () => Promise<void> | void) {
       { code: "0056", ourReturn1y: 69.38, yahooTwReturn1y: 72.07, fetchFailed: false },
     ]);
     assert.equal(r.anomaly, false);
+  });
+
+  // 2026-11-26（使用者核准，第二輪降噪）：第10個營業日計算，無假日版本——2026年11月1日是星期日，
+  // Mon-Fri數到第10個交易日應該是11/13（2,3,4,5,6＝1~5；9,10,11,12,13＝6~10）。
+  test("nthTwBusinessDayOfMonth: November 2026, no holidays -> 10th business day is 2026-11-13", () => {
+    assert.equal(nthTwBusinessDayOfMonth(2026, 10, 10, []), "2026-11-13");
+  });
+
+  test("nthTwBusinessDayOfMonth: inserting a holiday on what would be the 8th business day pushes the 10th later", () => {
+    // 不給假日版本第10個商業日=11/13；把原本第8個交易日(11/11，週三)標成假日，第10個往後推到11/16。
+    assert.equal(nthTwBusinessDayOfMonth(2026, 10, 10, ["2026-11-11"]), "2026-11-16");
+  });
+
+  // 2026-11-26（使用者核准，第二輪降噪：改用官方期限「次月第10個營業日」取代日曆日15號近似值）：
+  // targetMonthEnd=2026-09-30時，法定期限是10月份第10個交易日——2026年10月1日是星期四，數到
+  // 第10個交易日是10/14（1,2=1~2；5,6,7,8,9=3~7；12,13,14=8~10）。
+  test("checkFundHoldingsLag: before the official disclosure deadline -> window stays closed even if coverage is already high", async () => {
+    const calls: unknown[][] = [];
+    const query: QueryFn = async (_sql, params) => {
+      calls.push(params ?? []);
+      if (calls.length === 1) return [{ n: 100 }]; // total
+      if (calls.length === 2) return [{ n: 80 }]; // reached -> 80% coverage, well past 50%
+      throw new Error("should not query laggingCount before the deadline has passed");
+    };
+    const now = new Date("2026-10-10T00:00:00Z"); // 10/14之前
+    const r = await checkFundHoldingsLag(query, "2026-09-30", 10, now, []);
+    assert.equal(r.windowOpen, false);
+    assert.equal(r.laggingCount, 0);
+    assert.equal(r.anomaly, false);
+  });
+
+  test("checkFundHoldingsLag: on/after the official disclosure deadline with coverage>=50% -> window opens, lagging funds flagged", async () => {
+    const calls: unknown[][] = [];
+    const query: QueryFn = async (_sql, params) => {
+      calls.push(params ?? []);
+      if (calls.length === 1) return [{ n: 100 }]; // total
+      if (calls.length === 2) return [{ n: 80 }]; // reached -> 80% coverage
+      if (calls.length === 3) return [{ n: 3 }]; // laggingCount
+      return [{ code: "0001", name: "測試基金", dbDate: "2026-08-31" }]; // sample
+    };
+    const now = new Date("2026-10-15T00:00:00Z"); // 10/14（期限）之後
+    const r = await checkFundHoldingsLag(query, "2026-09-30", 10, now, []);
+    assert.equal(r.windowOpen, true);
+    assert.equal(r.laggingCount, 3);
+    assert.equal(r.anomaly, true);
+  });
+
+  test("checkFundHoldingsLag: exactly on the deadline day itself still counts as past -- not off-by-one", async () => {
+    let n = 0;
+    const counted: QueryFn = async () => {
+      n += 1;
+      if (n === 1) return [{ n: 100 }];
+      if (n === 2) return [{ n: 50 }]; // 正好50%，邊界值
+      return [{ n: 0 }];
+    };
+    const now = new Date("2026-10-14T00:00:00Z"); // 期限當天
+    const r = await checkFundHoldingsLag(counted, "2026-09-30", 10, now, []);
+    assert.equal(r.windowOpen, true);
   });
 })();

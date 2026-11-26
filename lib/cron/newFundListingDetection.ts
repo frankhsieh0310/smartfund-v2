@@ -22,6 +22,26 @@ import { isValidIsoCurrency } from "@/lib/tdcc-currency-map";
 const DOMESTIC_SOURCE = "SITCA nav.csv (基金統編 diff)";
 const OFFSHORE_SOURCE = "TDCC opendata 3-4 (基金名稱 diff)";
 
+// 2026-11-26（使用者核准，修正改名偵測誤報）：下面skippedIsinConflict的判斷假設「ISIN+TDCC代碼
+// 都相同、名稱不同」一定是「TDCC NAV CSV（dataset 3-4）的name欄位是官方最新改名後的名稱，我方
+// funds.name是改名前的舊名稱」——即時核對這11檔（2026-11-26任務）發現方向相反：第三方市場資料
+// （Yahoo奇摩股市即時基金頁面）跟一份2020年的官方改名對照文件都顯示我方funds.name現有名稱才是
+// 目前仍在使用的正確名稱，TDCC dataset 3-4這次抓到的name欄位反而是舊/過期的名稱（詳見
+// review-output/2026-11-26_fund_rename_candidates_VERIFICATION.md）。這代表dataset 3-4的name
+// 欄位本身對「已經存在、ISIN+代碼都沒變」的基金來說不保證是最新的——不能看到名稱不同就直接
+// 當成「官方改名，我方要跟著改」。
+//
+// 這裡沒有把整個「ISIN+代碼相同、名稱不同→視為改名候選」的機制拿掉（對真正的新改名案例，例如
+// 之前VERIFIED過的富蘭克林坦伯頓Qdis→Mdis案例，這個訊號本身還是有用，不能因為這次抓到的11檔
+// 是假警報就整個停用）。改成：已經核對過確認是假警報的這11檔（taxId當key，跟程式碼其他地方
+// 既有的「代碼比對」慣例一致），往後偵測到的同一組taxId即使名稱還是不同，也不再標成改名候選
+// ——這11檔已經人工核對過，不需要每天重複產生同樣的誤報讓人再查一次。
+export const CONFIRMED_FALSE_POSITIVE_RENAME_TAX_IDS: ReadonlySet<string> = new Set([
+  "FSIFAG4", "FSIFASB", "FSIFEMFB", "FSIFGEML4", "FSIFIS1", "FSIFIS3", "FSIFSMG1", // 首源投資環球傘型基金 7檔
+  "IE00B7XCGB41", // 路博邁投資基金 NB美國多元企業機會基金I累積類股
+  "LU1884790905", "LU1884791200", "LU1884791465", // 施羅德環球基金系列 環球收益股票 3檔
+]);
+
 type ProductType = "DOMESTIC_FUND" | "OFFSHORE_FUND";
 
 async function knownKeys(productType: ProductType, source: string): Promise<Set<string>> {
@@ -279,6 +299,10 @@ async function createMissingOffshoreFunds(
     if (navRow.isin && existingByIsin.has(navRow.isin)) {
       const existing = existingByIsin.get(navRow.isin)!;
       if (existing.code === row.taxId) {
+        // 已經人工核對過確認是假警報（TDCC dataset 3-4的name欄位本身過期，不是我方funds.name
+        // 過期）的taxId，不再標成改名候選，也不當成缺漏（existingFundNames已經有這筆，本來就
+        // 不會被誤建立）。
+        if (CONFIRMED_FALSE_POSITIVE_RENAME_TAX_IDS.has(row.taxId)) continue;
         skippedIsinConflict.push({ taxId: row.taxId, name: row.name, isin: navRow.isin, existingName: existing.name, existingCode: existing.code });
         continue;
       }
