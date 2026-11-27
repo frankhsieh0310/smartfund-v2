@@ -23,6 +23,8 @@ export type AnomalyLike = {
   checkedCount?: number;
   gapCount?: number;
   laggingCount?: number;
+  thresholdTradingDays?: number;
+  byCountrySample?: Array<{ country: string; count: number }>;
   coveragePct?: number;
   currentCount?: number;
   minBaseline?: number;
@@ -76,6 +78,9 @@ const TYPE_LABELS: Record<string, string> = {
   YAHOO_FUND_CURRENCY_UNRESOLVED: "基金幣別無法解析",
   RETAIL_RESTRICTED_ETF_COUNT_DROPPED: "應排除商品數量異常下降",
   STOCK_TECHNICAL_LAG: "個股技術指標落後",
+  // 2026-11-27：跟上面STOCK_TECHNICAL_LAG（只查TW、落後1天就算）故意分開——這個抓「整個市場
+  // 從來沒排進每日refresh、累積很久才發現」這種嚴重情況，門檔10個交易日，掃全部市場不限TW。
+  STOCK_TECHNICAL_SEVERE_LAG: "個股技術指標嚴重停更",
   FUND_HOLDINGS_LAG: "基金持股資料落後",
   MONEYDJ_PARSE_FAILED: "持股資料解析失敗",
   MONEYDJ_NAME_ONLY_NO_WEIGHT: "持股只有名稱缺權重",
@@ -133,6 +138,10 @@ export function formatAnomalyDetail(a: AnomalyLike): string {
       return `${head}：應排除商品數量從${a.minBaseline ?? "?"}降到${a.currentCount ?? "?"}，可能誤放行`;
     case "STOCK_TECHNICAL_LAG":
       return `${head}：${a.laggingCount ?? 0}檔個股技術指標落後最新價格`;
+    case "STOCK_TECHNICAL_SEVERE_LAG": {
+      const byCountry = (a.byCountrySample ?? []).slice(0, 5).map((c: any) => `${c.country}:${c.count}`).join("、");
+      return `${head}：${a.laggingCount ?? 0}檔個股技術指標落後超過${a.thresholdTradingDays ?? 10}個交易日（${byCountry}）`;
+    }
     case "FUND_HOLDINGS_LAG":
       return `${head}：當月已有${a.coveragePct?.toFixed(1) ?? "?"}%基金到位，仍有${a.laggingCount ?? 0}檔落後`;
     case "MONEYDJ_PARSE_FAILED":

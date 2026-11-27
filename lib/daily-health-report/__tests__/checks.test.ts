@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { checkPipelineRunLog, evaluateFreshness, checkEtfDataSourceGap, evaluateYahooTwReturnConsistency, checkFundHoldingsLag, nthTwBusinessDayOfMonth, type QueryFn } from "../checks.ts";
+import { checkPipelineRunLog, evaluateFreshness, checkEtfDataSourceGap, evaluateYahooTwReturnConsistency, checkFundHoldingsLag, nthTwBusinessDayOfMonth, checkStockTechnicalSevereLag, type QueryFn } from "../checks.ts";
 
 function test(name: string, fn: () => Promise<void> | void) {
   const p = Promise.resolve().then(fn);
@@ -228,6 +228,33 @@ function test(name: string, fn: () => Promise<void> | void) {
     assert.equal(r.windowOpen, true);
     assert.equal(r.laggingCount, 3);
     assert.equal(r.anomaly, true);
+  });
+
+  // 2026-11-27（使用者核准，上架前必修第3項）：跟checkStockTechnicalLag（只查TW、落後1天）
+  // 分開的「嚴重停更」檢查，門檔10個交易日，掃全部市場。
+  test("checkStockTechnicalSevereLag: no stocks past the threshold -> no anomaly, only 1 query needed", async () => {
+    let calls = 0;
+    const query: QueryFn = async () => { calls += 1; return [{ n: 0 }]; };
+    const r = await checkStockTechnicalSevereLag(query, 10, 10);
+    assert.equal(r.anomaly, false);
+    assert.equal(r.laggingCount, 0);
+    assert.equal(calls, 1, "should short-circuit after the count query when there's nothing to report");
+  });
+
+  test("checkStockTechnicalSevereLag: stocks past the threshold -> anomaly with per-country breakdown and sample", async () => {
+    let n = 0;
+    const query: QueryFn = async () => {
+      n += 1;
+      if (n === 1) return [{ n: 7359 }]; // count
+      if (n === 2) return [{ country: "CN", n: 7359 }]; // by-country breakdown
+      return [{ ticker: "000001", country: "CN", priceDate: "2026-11-26", technicalDate: "2026-07-27", sessionsBehind: 85 }]; // sample
+    };
+    const r = await checkStockTechnicalSevereLag(query, 10, 10);
+    assert.equal(r.anomaly, true);
+    assert.equal(r.laggingCount, 7359);
+    assert.equal(r.thresholdTradingDays, 10);
+    assert.equal(r.byCountrySample[0]?.country, "CN");
+    assert.equal(r.laggingSample[0]?.sessionsBehind, 85);
   });
 
   test("checkFundHoldingsLag: exactly on the deadline day itself still counts as past -- not off-by-one", async () => {

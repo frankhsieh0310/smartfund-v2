@@ -1164,6 +1164,61 @@ export async function checkStockTechnicalLag(query: QueryFn, sampleLimit = 10): 
   };
 }
 
+export type StockTechnicalSevereLagResult = {
+  thresholdTradingDays: number;
+  laggingCount: number;
+  byCountrySample: Array<{ country: string; count: number }>;
+  laggingSample: Array<{ ticker: string; country: string; priceDate: string; technicalDate: string | null; sessionsBehind: number }>;
+  anomaly: boolean;
+};
+
+// 2026-11-27（使用者核准，上架前必修第3項）：跟上面checkStockTechnicalLag（只查TW、落後1天
+// 就算異常，門檔很敏感，專門抓「每天該追上卻沒追上」的輕微落後）故意分開、不合併成一個檢查——
+// 這裡要抓的是「整個市場從來沒被排進每日refresh，累積了很長一段時間才被發現」這種嚴重情況
+// （中國A股這次就是這樣，累積了好幾個月），門檔訂得寬鬆（預設10個「交易日」，不是日曆天），
+// 避免跟上面那個敏感的TW檢查互相干擾、互相稀釋彼此的語意。
+//
+// 用「stock_history裡，日期晚於目前stock_technical最新日期的那些row數」當「落後幾個交易日」，
+// 不是用日曆天數反推——這樣天然就對齊每個市場自己實際的交易日曆（周末/假日不會被誤算成
+// 落後），不用另外維護14個市場各自的假日清單，跟這個session一路遵守的「跟官方來源實際進度比，
+// 不是跟日曆猜」原則一致。掃描範圍是全部active股票（不限country），讓任何市場（包含之後
+// 可能新增的）都在保護範圍內，不是硬寫這次已知的15個市場清單。
+export async function checkStockTechnicalSevereLag(query: QueryFn, thresholdTradingDays = 10, sampleLimit = 10): Promise<StockTechnicalSevereLagResult> {
+  const sessionsBehindClause = `
+    (SELECT COUNT(*) FROM stock_history h WHERE h.stock_id = s.id
+       AND h.date > COALESCE((SELECT MAX(t.date) FROM stock_technical t WHERE t.stock_id = s.id), '1900-01-01'::date))`;
+  const countRows = await query(
+    `SELECT COUNT(*)::int AS n FROM stocks s WHERE s.is_active AND ${sessionsBehindClause} > $1`,
+    [thresholdTradingDays],
+  );
+  const laggingCount = countRows[0]?.n ?? 0;
+  if (laggingCount === 0) {
+    return { thresholdTradingDays, laggingCount: 0, byCountrySample: [], laggingSample: [], anomaly: false };
+  }
+  const byCountryRows = await query(
+    `SELECT s.country, COUNT(*)::int AS n FROM stocks s WHERE s.is_active AND ${sessionsBehindClause} > $1
+     GROUP BY s.country ORDER BY n DESC LIMIT 20`,
+    [thresholdTradingDays],
+  );
+  const sample = await query(
+    `SELECT s.ticker, s.country,
+            (SELECT MAX(h.date)::text FROM stock_history h WHERE h.stock_id = s.id) AS "priceDate",
+            (SELECT MAX(t.date)::text FROM stock_technical t WHERE t.stock_id = s.id) AS "technicalDate",
+            ${sessionsBehindClause} AS "sessionsBehind"
+       FROM stocks s WHERE s.is_active AND ${sessionsBehindClause} > $1
+      ORDER BY "sessionsBehind" DESC
+      LIMIT $2`,
+    [thresholdTradingDays, sampleLimit],
+  );
+  return {
+    thresholdTradingDays,
+    laggingCount,
+    byCountrySample: byCountryRows.map((r: any) => ({ country: r.country, count: r.n })),
+    laggingSample: sample.map((r: any) => ({ ticker: r.ticker, country: r.country, priceDate: r.priceDate, technicalDate: r.technicalDate ?? null, sessionsBehind: Number(r.sessionsBehind) })),
+    anomaly: true,
+  };
+}
+
 export async function checkActiveEtfOfficialHoldingsCoverage(query: QueryFn, staleDaysThreshold = 4): Promise<ActiveEtfOfficialHoldingsResult> {
   const rows = await query(
     `SELECT e.code, e.name, e.provider,

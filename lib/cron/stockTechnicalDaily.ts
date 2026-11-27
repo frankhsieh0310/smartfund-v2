@@ -146,6 +146,45 @@ export async function findStaleUsStocks(limit: number, afterTicker: string | nul
   return findStaleStocksByCountry(["US"], limit, afterTicker);
 }
 
+// 2026-11-27（使用者核准，上架前必修：中國A股跟其他海外市場技術指標停更）：VERIFIED中國A股
+// 7,359/7,363檔（99.9%）stock_technical停在2026年7月中~8月中——跟TW/US當初的狀況一樣，是
+// 「這個market從來沒被排進每日refresh」，不是資料來源本身的問題（stock_history本身每天
+// 正常更新，查過了）。這裡仿照findStaleTwStocks/findStaleUsStocks同一套慣例，一次把其他
+// 15個「網站主機會更新價格」的海外市場都補上（包含UK/France/Netherlands/Switzerland這4個
+// 市場——這4個tw-data-updater的全市場排程雖然不覆蓋，但lib/stoxx600-price.js這個既有的
+// STOXX600子集管道還是會寫一部分這4國的stock_history，只要有price資料就值得算技術指標，
+// 不是「這個國家完全沒有我方資料」）。
+//
+// 國家代碼沿用這個DB裡實際觀察到的雙重寫法（ISO代碼跟全名都有人寫過，跟tw-data-updater
+// lib/global-price.js的GLOBAL_MARKETS同一個現實問題）——用IN清單同時比對兩種寫法，不是只信
+// 一種。
+export const GLOBAL_TECHNICAL_MARKETS: Readonly<Record<string, readonly string[]>> = {
+  CN: ["CN", "China"],
+  JP: ["JP", "Japan"],
+  KR: ["KR", "Korea", "South Korea"],
+  HK: ["HK", "Hong Kong"],
+  AU: ["AU", "Australia"],
+  SG: ["SG", "Singapore"],
+  SE: ["SE", "Sweden"],
+  ES: ["ES", "Spain"],
+  IT: ["IT", "Italy"],
+  DE: ["DE", "Germany"],
+  GB: ["GB", "UK", "United Kingdom"],
+  FR: ["FR", "France"],
+  NL: ["NL", "Netherlands"],
+  CH: ["CH", "Switzerland"],
+  CA: ["CA", "Canada"],
+};
+
+/** 同findStaleTwStocks/findStaleUsStocks，但market是參數（取自GLOBAL_TECHNICAL_MARKETS），
+ * 一個函式服務15個市場，不是複製15份幾乎一樣的程式碼。market不在清單裡會直接丟錯——呼叫端
+ * （route.ts）要先驗證，不在這裡用空陣列悄悄retrun全市場（那樣會變成「整個stocks表」掃描）。 */
+export async function findStaleGlobalStocks(market: string, limit: number, afterTicker: string | null): Promise<StaleStock[]> {
+  const countries = GLOBAL_TECHNICAL_MARKETS[market];
+  if (!countries) throw new Error(`UNKNOWN_GLOBAL_TECHNICAL_MARKET:${market}`);
+  return findStaleStocksByCountry([...countries], limit, afterTicker);
+}
+
 /** Fetches enough trailing price history (240+ bars for MA240) to recompute correctly, then
  * upserts only the rows strictly after `sinceDate` (null = upsert everything, used for a stock
  * that has zero prior technical rows reached via this path, which shouldn't normally happen since

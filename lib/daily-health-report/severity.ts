@@ -49,6 +49,10 @@ const BLOCKING_ANOMALY_TYPES = new Set([
   "RETAIL_RESTRICTED_ETF_COUNT_DROPPED", // 應排除的商品變回可購買=誤導使用者可購買性
   "STOCK_TECHNICAL_LAG", // 2026-11-05: 價格已經有新一天、技術指標還停在舊日期=使用者看到的技術分析可能是舊的
   "FUND_HOLDINGS_LAG", // 2026-11-05: 當月已有≥50%基金拿到月底資料時，剩下還沒到位的才算異常
+  // 2026-11-27：門檔本身就是「落後超過10個交易日」，已經證明是持續性問題（不是單次run的
+  // 暫時性落差），不需要像STOCK_TECHNICAL_LAG那樣再等「連續2天」才升級成BLOCKING——這個
+  // 檢查一偵測到就直接BLOCKING。
+  "STOCK_TECHNICAL_SEVERE_LAG",
 ]);
 const CORE_FRESHNESS_LABELS = new Set(["tw_stock_price", "domestic_fund_nav"]);
 
