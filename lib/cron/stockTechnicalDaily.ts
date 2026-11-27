@@ -158,7 +158,13 @@ export async function findStaleUsStocks(limit: number, afterTicker: string | nul
 // 國家代碼沿用這個DB裡實際觀察到的雙重寫法（ISO代碼跟全名都有人寫過，跟tw-data-updater
 // lib/global-price.js的GLOBAL_MARKETS同一個現實問題）——用IN清單同時比對兩種寫法，不是只信
 // 一種。
+//
+// 2026-11-27（使用者核正：vercel.json排程數上限100個，15個市場各一個排程會超過上限）：改成
+// 單一排程輪流處理，這裡把US也併進同一個輪轉清單（原本獨立的stock-technical-daily-us排程
+// 因此拿掉，省下的1個名額剛好讓新的單一輪轉排程不超出總數），US的語意跟findStaleUsStocks
+// 完全一樣（country IN ('US')），只是現在由輪轉排程呼叫，不是獨立cron。
 export const GLOBAL_TECHNICAL_MARKETS: Readonly<Record<string, readonly string[]>> = {
+  US: ["US"],
   CN: ["CN", "China"],
   JP: ["JP", "Japan"],
   KR: ["KR", "Korea", "South Korea"],

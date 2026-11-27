@@ -15,8 +15,8 @@ function test(name: string, fn: () => Promise<void> | void) {
 }
 
 (async () => {
-  test("GLOBAL_TECHNICAL_MARKETS: covers all 15 markets per 2026-11-27使用者指示（CN/JP/KR/HK/AU/SG/SE/ES/IT/DE/GB/FR/NL/CH/CA）", () => {
-    const expected = ["CN", "JP", "KR", "HK", "AU", "SG", "SE", "ES", "IT", "DE", "GB", "FR", "NL", "CH", "CA"];
+  test("GLOBAL_TECHNICAL_MARKETS: covers US+15個市場（合併成單一輪轉排程後，US也併入同一輪轉清單）", () => {
+    const expected = ["US", "CN", "JP", "KR", "HK", "AU", "SG", "SE", "ES", "IT", "DE", "GB", "FR", "NL", "CH", "CA"];
     assert.deepEqual(Object.keys(GLOBAL_TECHNICAL_MARKETS).sort(), expected.sort());
     // 每個市場至少要有一個country字串，不能是空陣列（空陣列會讓WHERE country = ANY('{}')永遠
     // 比對不到任何row，整個market悄悄變成no-op，不會報錯但也完全沒在跑）。

@@ -261,24 +261,9 @@
       "schedule": "0 8-14 * * 1-5"
     },
     {
-      "path": "/api/cron/stock-technical-daily-us",
-      "schedule": "0 10 * * 1-5"
+      "path": "/api/cron/stock-technical-daily-global",
+      "schedule": "0,12,24,36,48 6,7,8 * * 1-5"
     },
-    { "path": "/api/cron/stock-technical-daily-global?market=CN", "schedule": "0 6 * * 1-5" },
-    { "path": "/api/cron/stock-technical-daily-global?market=JP", "schedule": "10 6 * * 1-5" },
-    { "path": "/api/cron/stock-technical-daily-global?market=KR", "schedule": "20 6 * * 1-5" },
-    { "path": "/api/cron/stock-technical-daily-global?market=HK", "schedule": "30 6 * * 1-5" },
-    { "path": "/api/cron/stock-technical-daily-global?market=AU", "schedule": "40 6 * * 1-5" },
-    { "path": "/api/cron/stock-technical-daily-global?market=SG", "schedule": "50 6 * * 1-5" },
-    { "path": "/api/cron/stock-technical-daily-global?market=SE", "schedule": "0 7 * * 1-5" },
-    { "path": "/api/cron/stock-technical-daily-global?market=ES", "schedule": "10 7 * * 1-5" },
-    { "path": "/api/cron/stock-technical-daily-global?market=IT", "schedule": "20 7 * * 1-5" },
-    { "path": "/api/cron/stock-technical-daily-global?market=DE", "schedule": "30 7 * * 1-5" },
-    { "path": "/api/cron/stock-technical-daily-global?market=GB", "schedule": "40 7 * * 1-5" },
-    { "path": "/api/cron/stock-technical-daily-global?market=FR", "schedule": "50 7 * * 1-5" },
-    { "path": "/api/cron/stock-technical-daily-global?market=NL", "schedule": "0 8 * * 1-5" },
-    { "path": "/api/cron/stock-technical-daily-global?market=CH", "schedule": "10 8 * * 1-5" },
-    { "path": "/api/cron/stock-technical-daily-global?market=CA", "schedule": "20 8 * * 1-5" },
     {
       "path": "/api/cron/cloud-yahoo-fundamentals-refresh",
       "schedule": "*/15 * * * *"
