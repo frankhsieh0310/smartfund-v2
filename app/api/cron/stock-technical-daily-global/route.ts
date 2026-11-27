@@ -7,19 +7,25 @@
 // 2026-11-27（使用者核正，部署失敗後修正）：原本打算每個市場各一個vercel.json排程（15個），
 // 但網站主機（Vercel）排程總數上限是100個，原本99個+15個=114個超過上限，部署失敗。改成
 // 「單一排程，每次執行輪流處理下一個市場」——輪到哪個市場存在production_scheduler_checkpoints
-// （checkpoint_key='stock-technical-daily-global:rotation'的last_symbol欄位），每次呼叫先
-// 讀目前輪到誰，立刻往後推進一位再處理（不是處理完才推進）：這樣即使某個市場這次處理失敗/
-// 逾時，下次還是會往下一個市場走，不會卡死在同一個市場重試，確保「一天內15個市場都至少跑
-// 一次」這個目標不會被單一市場的問題擋住。
-//
-// 排程本身（見vercel.json）固定在UTC 06:00-08:48、每12分鐘一次、平日執行，剛好15次/天，
-// 跟輪轉清單16個市場（US+15個海外市場）的週期錯開1天完成一輪不影響——重點是這個時間窗
-// 本來就是原本15個個別排程使用的時段（確認過是這些市場全部收盤、資料也更新完畢之後），
-// 所以輪轉排程不管轮到哪個市場，執行時機都符合「市場收盤後、資料已更新後」這個前提。
+// （checkpoint_key='stock-technical-daily-global:rotation'的last_symbol欄位）。
 //
 // US原本有自己獨立的stock-technical-daily-us排程，這次把它併進同一個輪轉清單、拿掉那個
 // 獨立排程——省下的1個名額讓這支新的單一輪轉排程不會把總數推過100（含這次合併後，總數跟
 // 合併前的99個一致，保留1個名額）。
+//
+// 2026-11-27（使用者第二次核正：併入US後輪轉清單共16個市場，但原本排程一天只開15次，必有
+// 1個市場輪不到）：排程改成一天開18次（見vercel.json），≥16個市場，每個市場一天至少跑到
+// 一次都有餘裕。
+//
+// 失敗/逾時市場的重試優先權：checkpoint的last_symbol代表「上次成功完成（或至少沒有整批
+// 丟例外）的市場」，只有成功結束（try區塊沒有丟例外）才會把last_symbol推進到這次處理的
+// 市場；一旦這次處理整批丟例外（視為失敗/逾時），不推進checkpoint，下一次（同一天內，
+// 約11分鐘後）會重新算出「同一個market」再試一次，不用等輪轉繞完一圈才回來——同一天18次
+// 執行裡的任何一次，都可能被用來重試前一次失敗的市場，不會被平均分攤掉其他市場的機會
+// （因為正常成功的市場下一次就會推進到下一個，只有失敗的市場才會佔用額外一次）。
+// 注意：「reachedEnd=false但沒有任何單檔丟例外」(例如中國A股這種待補數量太大、單次
+// 250秒時間預算內跑不完)是正常情況、不是失敗，這種狀況視為「這次成功處理了一部分」，
+// 一樣會推進到下一個市場，不會讓待補量特別大的市場卡住整個輪轉。
 import { isAuthorizedCron, unauthorizedCron } from "@/lib/cron/authorize";
 import { beginRun, finishRun } from "@/lib/cloud-ingestion/runContext";
 import { findStaleGlobalStocks, refreshStockTechnical, GLOBAL_TECHNICAL_MARKETS } from "@/lib/cron/stockTechnicalDaily";
@@ -35,10 +41,12 @@ const BATCH_SIZE = 100;
 const TIME_BUDGET_MS = 250_000;
 const ROTATION_CHECKPOINT_KEY = "stock-technical-daily-global:rotation";
 
-/** Reads which market was processed last, advances to the next one in GLOBAL_TECHNICAL_MARKETS'
- * key order (wrapping around), and persists that advancement immediately -- so a failure or
- * timeout processing this market never blocks the rotation from reaching every other market. */
-async function advanceRotation(): Promise<string> {
+/** Computes which market this invocation should process, without persisting anything yet:
+ * the market right after the last one that FINISHED (see commitRotationAdvance below). If the
+ * previous invocation failed/timed out, last_symbol was never advanced past it, so this peek
+ * naturally returns that same market again -- giving it priority retry on the very next
+ * invocation instead of waiting for the rotation to wrap all the way back around. */
+async function peekNextMarket(): Promise<string> {
   const markets = Object.keys(GLOBAL_TECHNICAL_MARKETS);
   const rows = await prisma.$queryRawUnsafe<{ last_symbol: string | null }[]>(
     `SELECT last_symbol FROM production_scheduler_checkpoints WHERE checkpoint_key = $1 LIMIT 1`,
@@ -46,27 +54,32 @@ async function advanceRotation(): Promise<string> {
   );
   const last = rows[0]?.last_symbol ?? null;
   const lastIdx = last ? markets.indexOf(last) : -1;
-  const next = markets[(lastIdx + 1) % markets.length];
+  return markets[(lastIdx + 1) % markets.length];
+}
+
+/** Only called after this invocation's market finished without throwing -- persists it as the
+ * new "last completed" market so the NEXT invocation moves on to the one after it. */
+async function commitRotationAdvance(market: string): Promise<void> {
   await prisma.$executeRawUnsafe(
     `INSERT INTO production_scheduler_checkpoints
        (checkpoint_key, job_id, run_id, last_symbol, processed, succeeded, failed, started_at, updated_at, run_type)
      VALUES ($1, $2, $3, $4, 0, 0, 0, now(), now(), 'ROLLING')
      ON CONFLICT (checkpoint_key) DO UPDATE SET last_symbol = EXCLUDED.last_symbol, updated_at = now()`,
-    ROTATION_CHECKPOINT_KEY, "STOCK_TECHNICAL_DAILY_GLOBAL_ROTATION", "cron", next,
+    ROTATION_CHECKPOINT_KEY, "STOCK_TECHNICAL_DAILY_GLOBAL_ROTATION", "cron", market,
   );
-  return next;
 }
 
 export async function GET(request: Request) {
   if (!isAuthorizedCron(request)) return unauthorizedCron();
 
   // market query param仍保留，供手動測試/補跑單一市場用；排程本身(vercel.json)不帶這個
-  // 參數，一律走輪轉。
+  // 參數，一律走輪轉。手動指定時不影響輪轉checkpoint（不peek、不commit）。
   const marketOverride = new URL(request.url).searchParams.get("market")?.trim().toUpperCase();
   if (marketOverride && !GLOBAL_TECHNICAL_MARKETS[marketOverride]) {
     return Response.json({ ok: false, error: "UNKNOWN_MARKET", market: marketOverride, supported: Object.keys(GLOBAL_TECHNICAL_MARKETS) }, { status: 400 });
   }
-  const market = marketOverride ?? (await advanceRotation());
+  const isRotation = !marketOverride;
+  const market = marketOverride ?? (await peekNextMarket());
 
   const started = Date.now();
   const JOB = `STOCK_TECHNICAL_DAILY_GLOBAL_${market}`;
@@ -99,6 +112,9 @@ export async function GET(request: Request) {
       if (stale.length < BATCH_SIZE) { reachedEnd = true; break; }
       if (Date.now() - started >= TIME_BUDGET_MS) break;
     }
+    // 這裡能跑到(沒有丟例外)就算這個市場這次「有處理到」，即使reachedEnd=false(待補量太大
+    // 沒跑完)也要推進輪轉——那不是失敗，是正常的「下次繼續」，不能讓它卡住其他15個市場。
+    if (isRotation) await commitRotationAdvance(market);
     await finishRun(runId, JOB, "INTERNAL_COMPUTE", started, {
       status: failed.length > 0 && totalWritten === 0 ? "PARTIAL" : "COMPLETED",
       attempted: totalChecked, completed: totalStale, inserted: totalWritten, updated: 0,
@@ -107,6 +123,8 @@ export async function GET(request: Request) {
     });
     return Response.json({ ok: true, task: "stock-technical-daily-global", market, writeEnabled, totalChecked, totalStale, totalWritten, failed, cursor, reachedEnd });
   } catch (e) {
+    // 整批丟例外＝這個市場這次失敗/逾時——故意不推進checkpoint，讓下一次(同一天內)輪轉
+    // 重新選到同一個市場優先重試，不用等繞完一圈才回來。
     await finishRun(runId, JOB, "INTERNAL_COMPUTE", started, { status: "FAILED", attempted: totalChecked, completed: 0, inserted: totalWritten, updated: 0, failed: 1, retryableFailures: 1, checkpointAfter: null, error: (e as Error).message });
     return Response.json({ ok: false, task: "stock-technical-daily-global", market, error: (e as Error).message }, { status: 500 });
   }

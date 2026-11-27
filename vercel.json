@@ -262,7 +262,7 @@
     },
     {
       "path": "/api/cron/stock-technical-daily-global",
-      "schedule": "0,12,24,36,48 6,7,8 * * 1-5"
+      "schedule": "0,11,22,33,44,55 6,7,8 * * 1-5"
     },
     {
       "path": "/api/cron/cloud-yahoo-fundamentals-refresh",
