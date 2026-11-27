@@ -17,18 +17,24 @@
 // 1個市場輪不到）：排程改成一天開18次（見vercel.json），≥16個市場，每個市場一天至少跑到
 // 一次都有餘裕。
 //
-// 失敗/逾時市場的重試優先權：checkpoint的last_symbol代表「上次成功完成（或至少沒有整批
-// 丟例外）的市場」，只有成功結束（try區塊沒有丟例外）才會把last_symbol推進到這次處理的
-// 市場；一旦這次處理整批丟例外（視為失敗/逾時），不推進checkpoint，下一次（同一天內，
-// 約11分鐘後）會重新算出「同一個market」再試一次，不用等輪轉繞完一圈才回來——同一天18次
-// 執行裡的任何一次，都可能被用來重試前一次失敗的市場，不會被平均分攤掉其他市場的機會
-// （因為正常成功的市場下一次就會推進到下一個，只有失敗的市場才會佔用額外一次）。
-// 注意：「reachedEnd=false但沒有任何單檔丟例外」(例如中國A股這種待補數量太大、單次
-// 250秒時間預算內跑不完)是正常情況、不是失敗，這種狀況視為「這次成功處理了一部分」，
-// 一樣會推進到下一個市場，不會讓待補量特別大的市場卡住整個輪轉。
+// 2026-11-27（使用者第三次核正：單一市場持續失敗會一直被重試，拖累其他15個市場完全停擺）：
+// 「失敗不推進」改成「連續失敗最多重試2次（含第一次共3次），仍失敗才推進」——用既有的
+// production_scheduler_failures表（job_id+stock_id為PK，這裡job_id固定是這支rotation的
+// 名字、stock_id借用來存market代碼）記錄每個市場目前連續失敗了幾次、最近一次錯誤原因：
+//   - 這次處理沒有丟例外（包含reachedEnd=false的正常「待補量太大沒跑完」）：清掉這個市場的
+//     失敗紀錄（連續失敗streak歸零）、正常推進到下一個市場。
+//   - 這次整批丟例外：記錄失敗次數+1跟錯誤原因；次數<3時不推進（下次(同一天內)重試同一個
+//     市場）；次數=3時仍然推進到下一個市場（不讓單一市場永遠卡住其他15個），失敗紀錄照樣
+//     留著供人工查看／每日健康報告讀取（見lib/daily-health-report/checks.ts的
+//     checkStockTechnicalMarketFailureStreak，那邊是另一套「連續幾天都失敗」的日粒度檢查，
+//     跟這裡「同一次rotation最多重試3次」的次粒度檢查是兩件獨立的事，互不取代）。
+//     注意：如果這個市場下一輪再失敗，次數會從目前的3繼續往上累加（不會自動歸零重新給3次
+//     機會）——對一個持續壞掉的資料來源，這代表之後每次輪到它都只會嘗試1次就讓出位置給其他
+//     市場，不會重複浪費3次嘗試的時間預算，比「每次都重新給3次機會」更能保護其他15個市場。
 import { isAuthorizedCron, unauthorizedCron } from "@/lib/cron/authorize";
 import { beginRun, finishRun } from "@/lib/cloud-ingestion/runContext";
 import { findStaleGlobalStocks, refreshStockTechnical, GLOBAL_TECHNICAL_MARKETS } from "@/lib/cron/stockTechnicalDaily";
+import { pickNextMarket, decideRotationOutcome } from "@/lib/cron/stockTechnicalRotation";
 import { isStockTechnicalSyncWriteEnabledGlobal } from "@/lib/cron/stockTechnicalWriteGate";
 import { inForbiddenWindowTaipei } from "@/lib/data-platform/web/stockYahooHkProfile";
 import { prisma } from "@/lib/prisma";
@@ -40,12 +46,13 @@ export const dynamic = "force-dynamic";
 const BATCH_SIZE = 100;
 const TIME_BUDGET_MS = 250_000;
 const ROTATION_CHECKPOINT_KEY = "stock-technical-daily-global:rotation";
+const ROTATION_FAILURE_JOB_ID = "STOCK_TECHNICAL_DAILY_GLOBAL_ROTATION";
 
 /** Computes which market this invocation should process, without persisting anything yet:
  * the market right after the last one that FINISHED (see commitRotationAdvance below). If the
- * previous invocation failed/timed out, last_symbol was never advanced past it, so this peek
- * naturally returns that same market again -- giving it priority retry on the very next
- * invocation instead of waiting for the rotation to wrap all the way back around. */
+ * previous invocation failed and hadn't yet used up its retry budget, last_symbol was never
+ * advanced past it, so this peek naturally returns that same market again. Pure selection logic
+ * lives in lib/cron/stockTechnicalRotation.ts (pickNextMarket) -- this just supplies the DB read. */
 async function peekNextMarket(): Promise<string> {
   const markets = Object.keys(GLOBAL_TECHNICAL_MARKETS);
   const rows = await prisma.$queryRawUnsafe<{ last_symbol: string | null }[]>(
@@ -53,19 +60,47 @@ async function peekNextMarket(): Promise<string> {
     ROTATION_CHECKPOINT_KEY,
   );
   const last = rows[0]?.last_symbol ?? null;
-  const lastIdx = last ? markets.indexOf(last) : -1;
-  return markets[(lastIdx + 1) % markets.length];
+  return pickNextMarket(markets, last);
 }
 
-/** Only called after this invocation's market finished without throwing -- persists it as the
- * new "last completed" market so the NEXT invocation moves on to the one after it. */
+/** Reads this market's current consecutive-failure count (0 if none on record). */
+async function readMarketFailureCount(market: string): Promise<number> {
+  const rows = await prisma.$queryRawUnsafe<{ attempts: number }[]>(
+    `SELECT attempts FROM production_scheduler_failures WHERE job_id = $1 AND stock_id = $2`,
+    ROTATION_FAILURE_JOB_ID, market,
+  );
+  return rows[0]?.attempts ?? 0;
+}
+
+/** Persists `market` as the new "last completed" market so the NEXT invocation moves on to the
+ * one after it -- called either after a clean success, or after exhausting the retry budget. */
 async function commitRotationAdvance(market: string): Promise<void> {
   await prisma.$executeRawUnsafe(
     `INSERT INTO production_scheduler_checkpoints
        (checkpoint_key, job_id, run_id, last_symbol, processed, succeeded, failed, started_at, updated_at, run_type)
      VALUES ($1, $2, $3, $4, 0, 0, 0, now(), now(), 'ROLLING')
      ON CONFLICT (checkpoint_key) DO UPDATE SET last_symbol = EXCLUDED.last_symbol, updated_at = now()`,
-    ROTATION_CHECKPOINT_KEY, "STOCK_TECHNICAL_DAILY_GLOBAL_ROTATION", "cron", market,
+    ROTATION_CHECKPOINT_KEY, ROTATION_FAILURE_JOB_ID, "cron", market,
+  );
+}
+
+/** Persists this market's consecutive-failure counter (already computed by
+ * decideRotationOutcome) and the failure reason. */
+async function persistMarketFailure(market: string, attempts: number, reason: string): Promise<void> {
+  await prisma.$executeRawUnsafe(
+    `INSERT INTO production_scheduler_failures (job_id, stock_id, symbol, attempts, last_error, last_attempted_at)
+     VALUES ($1, $2, $2, $3, $4, now())
+     ON CONFLICT (job_id, stock_id) DO UPDATE SET
+       attempts = EXCLUDED.attempts, last_error = EXCLUDED.last_error, last_attempted_at = now()`,
+    ROTATION_FAILURE_JOB_ID, market, attempts, reason.slice(0, 2000),
+  );
+}
+
+/** Clears this market's consecutive-failure streak after a clean (non-throwing) run. */
+async function clearMarketFailureStreak(market: string): Promise<void> {
+  await prisma.$executeRawUnsafe(
+    `DELETE FROM production_scheduler_failures WHERE job_id = $1 AND stock_id = $2`,
+    ROTATION_FAILURE_JOB_ID, market,
   );
 }
 
@@ -73,7 +108,8 @@ export async function GET(request: Request) {
   if (!isAuthorizedCron(request)) return unauthorizedCron();
 
   // market query param仍保留，供手動測試/補跑單一市場用；排程本身(vercel.json)不帶這個
-  // 參數，一律走輪轉。手動指定時不影響輪轉checkpoint（不peek、不commit）。
+  // 參數，一律走輪轉。手動指定時不影響輪轉checkpoint跟失敗重試計數（不peek、不commit、
+  // 不記錄/清除失敗次數）。
   const marketOverride = new URL(request.url).searchParams.get("market")?.trim().toUpperCase();
   if (marketOverride && !GLOBAL_TECHNICAL_MARKETS[marketOverride]) {
     return Response.json({ ok: false, error: "UNKNOWN_MARKET", market: marketOverride, supported: Object.keys(GLOBAL_TECHNICAL_MARKETS) }, { status: 400 });
@@ -113,8 +149,11 @@ export async function GET(request: Request) {
       if (Date.now() - started >= TIME_BUDGET_MS) break;
     }
     // 這裡能跑到(沒有丟例外)就算這個市場這次「有處理到」，即使reachedEnd=false(待補量太大
-    // 沒跑完)也要推進輪轉——那不是失敗，是正常的「下次繼續」，不能讓它卡住其他15個市場。
-    if (isRotation) await commitRotationAdvance(market);
+    // 沒跑完)也要推進輪轉、清掉失敗streak——那不是失敗，是正常的「下次繼續」。
+    if (isRotation) {
+      await commitRotationAdvance(market);
+      await clearMarketFailureStreak(market);
+    }
     await finishRun(runId, JOB, "INTERNAL_COMPUTE", started, {
       status: failed.length > 0 && totalWritten === 0 ? "PARTIAL" : "COMPLETED",
       attempted: totalChecked, completed: totalStale, inserted: totalWritten, updated: 0,
@@ -123,9 +162,25 @@ export async function GET(request: Request) {
     });
     return Response.json({ ok: true, task: "stock-technical-daily-global", market, writeEnabled, totalChecked, totalStale, totalWritten, failed, cursor, reachedEnd });
   } catch (e) {
-    // 整批丟例外＝這個市場這次失敗/逾時——故意不推進checkpoint，讓下一次(同一天內)輪轉
-    // 重新選到同一個市場優先重試，不用等繞完一圈才回來。
-    await finishRun(runId, JOB, "INTERNAL_COMPUTE", started, { status: "FAILED", attempted: totalChecked, completed: 0, inserted: totalWritten, updated: 0, failed: 1, retryableFailures: 1, checkpointAfter: null, error: (e as Error).message });
-    return Response.json({ ok: false, task: "stock-technical-daily-global", market, error: (e as Error).message }, { status: 500 });
+    const reason = (e as Error).message;
+    let consecutiveAttempts = 1;
+    let advancedAfterGivingUp = false;
+    if (isRotation) {
+      const previousFailures = await readMarketFailureCount(market);
+      const outcome = decideRotationOutcome(false, previousFailures);
+      consecutiveAttempts = outcome.consecutiveFailures;
+      await persistMarketFailure(market, consecutiveAttempts, reason);
+      if (outcome.shouldAdvance) {
+        // 連續失敗已達上限（第一次+2次重試）——不再重試同一個市場，推進到下一個，不讓它
+        // 繼續卡住其他15個市場。失敗紀錄本身保留(production_scheduler_failures)，供人工
+        // 查看／每日健康報告的checkStockTechnicalMarketFailureStreak讀取。
+        await commitRotationAdvance(market);
+        advancedAfterGivingUp = true;
+      }
+      // 還沒到上限：故意不呼叫commitRotationAdvance，下一次(同一天內)輪轉重新peek會算出
+      // 同一個market，優先重試。
+    }
+    await finishRun(runId, JOB, "INTERNAL_COMPUTE", started, { status: "FAILED", attempted: totalChecked, completed: 0, inserted: totalWritten, updated: 0, failed: 1, retryableFailures: 1, checkpointAfter: null, error: reason, details: { market, consecutiveAttempts, advancedAfterGivingUp } });
+    return Response.json({ ok: false, task: "stock-technical-daily-global", market, error: reason, consecutiveAttempts, advancedAfterGivingUp }, { status: 500 });
   }
 }

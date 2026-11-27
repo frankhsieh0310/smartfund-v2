@@ -13,7 +13,7 @@ import { isAuthorizedCron, unauthorizedCron } from "@/lib/cron/authorize";
 import { prisma } from "@/lib/prisma";
 import { beginRun, finishRun, reapStaleRunningRuns, readCheckpoint, writeCheckpoint } from "@/lib/cloud-ingestion/runContext";
 import { check00992BMonthlyReport } from "@/lib/daily-health-report/checkJkoamMonthlyReport";
-import { checkPipelineRunLog, checkMoneydjParseFailures, evaluateFreshness, checkEtfDataSourceGap, evaluateYahooTwReturnConsistency, evaluateFredCommodityConsistency, evaluateTdccDividendConsistency, checkCommodityTechnicalCoverage, checkFundPerformanceCoverage, checkEtfPerformanceCoverage, checkEtfHistoryFreshness, checkFundHistoryFreshness, checkCoreUniverseEtfCoverage, checkCoreUniverseFundCoverage, checkCoreUniverseFundGapDetail, checkCoreUniverseEtfGapDetail, checkCoreUniverseFundKnownExceptionStatus, checkActiveEtfOfficialHoldingsCoverage, checkStockTechnicalLag, checkStockTechnicalSevereLag, checkFundHoldingsLag, checkLocalScheduleReporting, checkCoreUniverseFundCurrencyFormat, evaluateFundCurrencyOfficialConsistency, type QueryFn, type YahooTwReturnSample, type FredCommoditySample, type FundCurrencyOfficialSample, type TdccDividendSample } from "@/lib/daily-health-report/checks";
+import { checkPipelineRunLog, checkMoneydjParseFailures, evaluateFreshness, checkEtfDataSourceGap, evaluateYahooTwReturnConsistency, evaluateFredCommodityConsistency, evaluateTdccDividendConsistency, checkCommodityTechnicalCoverage, checkFundPerformanceCoverage, checkEtfPerformanceCoverage, checkEtfHistoryFreshness, checkFundHistoryFreshness, checkCoreUniverseEtfCoverage, checkCoreUniverseFundCoverage, checkCoreUniverseFundGapDetail, checkCoreUniverseEtfGapDetail, checkCoreUniverseFundKnownExceptionStatus, checkActiveEtfOfficialHoldingsCoverage, checkStockTechnicalLag, checkStockTechnicalSevereLag, checkStockTechnicalMarketFailureStreak, checkFundHoldingsLag, checkLocalScheduleReporting, checkCoreUniverseFundCurrencyFormat, evaluateFundCurrencyOfficialConsistency, type QueryFn, type YahooTwReturnSample, type FredCommoditySample, type FundCurrencyOfficialSample, type TdccDividendSample } from "@/lib/daily-health-report/checks";
 import { fetchTdccOffshoreDividendCsv, SOURCE as TDCC_DIVIDEND_SOURCE } from "@/lib/cron/offshoreDividendTdccSync";
 import { fetchTdccNavCsv, parseTdccNavCsv, parseTdccNavCsvRows, indexByCodeAcrossAgents, type TdccNavRow } from "@/lib/offshore-nav-sync/tdccBatchSource";
 import { mapTdccCurrencyToIso, isValidIsoCurrency } from "@/lib/tdcc-currency-map";
@@ -23,6 +23,7 @@ import { fetchYahooChartPeriod } from "@/lib/services/dataProviders/yahoo/yahooC
 // 第二份容易兩邊不一致的假日表），算出checkFundHoldingsLag需要的「次月第10個營業日」。
 import productionYahooDailyJobsConfig from "@/config/production-yahoo-daily-jobs.json";
 import { CORE_COMMODITY_ROOTS } from "@/lib/cron/commodityUpdate";
+import { GLOBAL_TECHNICAL_MARKETS } from "@/lib/cron/stockTechnicalDaily";
 import { notifyAnomaly } from "@/lib/daily-health-report/notify";
 import { buildDailySummary } from "@/lib/daily-health-report/buildDailySummary";
 import { summarizeSeverity, classifySeverity, anomalyFingerprint, countConsecutiveDays, isLowImpactCoverageGap } from "@/lib/daily-health-report/severity";
@@ -431,6 +432,14 @@ export async function GET(request: Request) {
   // 分開——這個門檔10個交易日，掃全部市場，一偵測到就是BLOCKING（見severity.ts，不用連續天數
   // 累積的gate，因為門檔本身已經證明是持續性問題）。
   const stockTechnicalSevereLag = await checkStockTechnicalSevereLag(query, 10, 10);
+  // 2026-11-27（使用者核准，輪轉排程連續失敗第3次才推進市場後的對應報告項）：這個跟上面兩個
+  // 技術指標「資料結果」檢查性質不同，是排程症狀型——只代表stock-technical-daily-global這個
+  // 輪轉排程連續2次執行都失敗（不是資料本身落後，資料落後已經有上面STOCK_TECHNICAL_SEVERE_LAG
+  // 10個交易日的檢查單獨把關）。只列出，不走BLOCKING/MINOR/EXTERNAL分級、不佔用那套「連續N天」
+  // 計數，也不觸發額外推播——併入extraNotices，跟著原本就會發的每日報告訊息一起顯示一次。
+  const stockTechnicalMarketFailureStreak = await checkStockTechnicalMarketFailureStreak(
+    query, Object.keys(GLOBAL_TECHNICAL_MARKETS), 2,
+  );
   // 2026-11-05（使用者核准，補上基金持股的資料結果檢查）: targetMonthEndIso跟cloud-fund-holdings
   // 節流用的是同一個函式/同一套「上個月底」定義，兩邊判斷基準一致。
   // 2026-11-26（使用者核准，第二輪降噪）：改用SITCA官方期限「次月第10個營業日」判斷，不是日曆日
@@ -1132,6 +1141,13 @@ export async function GET(request: Request) {
       for (const e of knownExceptionStatus) {
         extraNotices.push(`- ${e.name}：資料來源=${e.dataProvider ?? "無"}，fund_history最新日期=${e.fundHistoryMaxDate ?? "從未有過"}`);
       }
+    }
+  }
+
+  if (stockTechnicalMarketFailureStreak.failingMarkets.length > 0) {
+    extraNotices.push("⚠️ 以下市場的技術指標輪轉排程連續2次執行都失敗（只列出，不計入紅燈/黃燈分級，不另外推播）：");
+    for (const m of stockTechnicalMarketFailureStreak.failingMarkets) {
+      extraNotices.push(`- ${m.market}：連續失敗${m.consecutiveFailedRuns}次，最近一次錯誤=${m.lastError ?? "（無錯誤訊息）"}`);
     }
   }
 

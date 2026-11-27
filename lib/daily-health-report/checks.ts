@@ -1219,6 +1219,39 @@ export async function checkStockTechnicalSevereLag(query: QueryFn, thresholdTrad
   };
 }
 
+// 2026-11-27（使用者核准，輪轉排程連續失敗第3次才推進市場後的對應報告項）：stock-technical-
+// daily-global這個輪轉排程每天每個市場最多只會留下1筆production_scheduler_runs紀錄（beginRun
+// 用同一個run_key=`stock-technical-daily-global-<market>:<date>`，同一天的重試upsert同一筆，
+// 最後狀態就是當天最終狀態）——所以「連續N天失敗」直接看「最近N筆依started_at排序的紀錄狀態」
+// 就夠了，不用額外group by日期。這是排程症狀型檢查（只證明排程連續失敗，不是資料本身落後——
+// 資料落後已經有checkStockTechnicalSevereLag獨立把關），所以回報格式故意跟其他「資料結果型」
+// 檢查不同、不走anomaly/BLOCKING那套，呼叫端只列進每日報告的extraNotices，不計分級、不推播。
+export type StockTechnicalMarketFailureStreakResult = {
+  minConsecutiveRuns: number;
+  failingMarkets: Array<{ market: string; lastError: string | null; consecutiveFailedRuns: number }>;
+};
+
+export async function checkStockTechnicalMarketFailureStreak(
+  query: QueryFn,
+  markets: readonly string[],
+  minConsecutiveRuns = 2,
+): Promise<StockTechnicalMarketFailureStreakResult> {
+  const failingMarkets: StockTechnicalMarketFailureStreakResult["failingMarkets"] = [];
+  for (const market of markets) {
+    const rows = await query(
+      `SELECT status, error FROM production_scheduler_runs
+        WHERE job_id = $1 ORDER BY started_at DESC LIMIT $2`,
+      [`STOCK_TECHNICAL_DAILY_GLOBAL_${market}`, minConsecutiveRuns],
+    );
+    if (rows.length < minConsecutiveRuns) continue; // 紀錄筆數還不夠（例如剛上線沒幾天），不算
+    const allFailed = rows.every((r: any) => r.status === "FAILED");
+    if (allFailed) {
+      failingMarkets.push({ market, lastError: rows[0]?.error ?? null, consecutiveFailedRuns: rows.length });
+    }
+  }
+  return { minConsecutiveRuns, failingMarkets };
+}
+
 export async function checkActiveEtfOfficialHoldingsCoverage(query: QueryFn, staleDaysThreshold = 4): Promise<ActiveEtfOfficialHoldingsResult> {
   const rows = await query(
     `SELECT e.code, e.name, e.provider,

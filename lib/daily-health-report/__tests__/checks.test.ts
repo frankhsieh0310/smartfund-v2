@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { checkPipelineRunLog, evaluateFreshness, checkEtfDataSourceGap, evaluateYahooTwReturnConsistency, checkFundHoldingsLag, nthTwBusinessDayOfMonth, checkStockTechnicalSevereLag, type QueryFn } from "../checks.ts";
+import { checkPipelineRunLog, evaluateFreshness, checkEtfDataSourceGap, evaluateYahooTwReturnConsistency, checkFundHoldingsLag, nthTwBusinessDayOfMonth, checkStockTechnicalSevereLag, checkStockTechnicalMarketFailureStreak, type QueryFn } from "../checks.ts";
 
 function test(name: string, fn: () => Promise<void> | void) {
   const p = Promise.resolve().then(fn);
@@ -255,6 +255,24 @@ function test(name: string, fn: () => Promise<void> | void) {
     assert.equal(r.thresholdTradingDays, 10);
     assert.equal(r.byCountrySample[0]?.country, "CN");
     assert.equal(r.laggingSample[0]?.sessionsBehind, 85);
+  });
+
+  test("checkStockTechnicalMarketFailureStreak: 連續2次都FAILED的市場才列出，只FAILED1次或不足2筆紀錄都不算", async () => {
+    const callsByMarket: Record<string, number> = {};
+    const query: QueryFn = async (sql, params) => {
+      const market = (params[0] as string).replace("STOCK_TECHNICAL_DAILY_GLOBAL_", "");
+      callsByMarket[market] = (callsByMarket[market] ?? 0) + 1;
+      if (market === "CN") return [{ status: "FAILED", error: "DB connection refused" }, { status: "FAILED", error: "DB connection refused" }];
+      if (market === "JP") return [{ status: "COMPLETED", error: null }, { status: "FAILED", error: "timeout" }]; // 最近一次成功，不算
+      if (market === "KR") return [{ status: "FAILED", error: "timeout" }]; // 只有1筆紀錄，不足2筆
+      return [{ status: "COMPLETED", error: null }, { status: "COMPLETED", error: null }];
+    };
+    const r = await checkStockTechnicalMarketFailureStreak(query, ["US", "CN", "JP", "KR"], 2);
+    assert.equal(r.minConsecutiveRuns, 2);
+    assert.equal(r.failingMarkets.length, 1);
+    assert.equal(r.failingMarkets[0]?.market, "CN");
+    assert.equal(r.failingMarkets[0]?.lastError, "DB connection refused");
+    assert.equal(r.failingMarkets[0]?.consecutiveFailedRuns, 2);
   });
 
   test("checkFundHoldingsLag: exactly on the deadline day itself still counts as past -- not off-by-one", async () => {
