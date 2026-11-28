@@ -72,6 +72,13 @@ const ETF_PERIOD_COLUMN: Record<string, string> = {
   "1M": "return_1m", "3M": "return_3m", "6M": "return_6m", "1Y": "return_1y", "3Y": "return_3y", "5Y": "return_5y",
 };
 const FUND_PERIOD_COLUMN: Record<string, string> = { "1Y": "return_1y", "3Y": "return_3y", "5Y": "return_5y" };
+// 2026-11-28（ChatGPT最嚴格審查第4項）: 成立未滿一期（例如成立8個月的商品卻出現在「一年」
+// 排行）不該列入——這些常數是內部固定值（不是使用者輸入），直接interpolate進SQL跟這個檔案
+// 其他地方既有的做法一致。inception_date為NULL(查無成立日)時維持顯示，不是「查無資料就當
+// 作太年輕排除」，缺資料跟「確定成立不到這麼久」是兩件不同的事，不能混為一談。
+const PERIOD_MIN_AGE_INTERVAL: Record<string, string> = {
+  "1M": "1 month", "3M": "3 months", "6M": "6 months", "1Y": "1 year", "3Y": "3 years", "5Y": "5 years",
+};
 // 1M/3M/6M/YTD have no flat funds.return_* column, but real values exist per-fund in
 // fund_risk_metrics (latest as_of_date per fund) — a separate, smaller (702-fund) real dataset,
 // not a fabricated fallback.
@@ -112,6 +119,10 @@ export async function GET(request: Request) {
     if (rankingType === "PERFORMANCE") {
       const column = ETF_PERIOD_COLUMN[period];
       if (!column) return unsupported(assetType, rankingType, page, limit, "UNSUPPORTED_PERIOD");
+      const minAgeInterval = PERIOD_MIN_AGE_INTERVAL[period];
+      const minAgeClause = minAgeInterval
+        ? `AND (etfs.inception_date IS NULL OR etfs.inception_date <= now() - interval '${minAgeInterval}')`
+        : "";
       // 2026-11-06 TestFlight build 1 回報項目 19: 排行中心原本直接讀 etfs.return_1y 等六個直寫
       // 欄位——這些欄位跟 etf_performances（lib/etf-returns-sync 真正逐日寫入、以 date 為準的來源
       // 表）是兩份分開維護的拷貝，同一輪排程內等到 writeEtfsRankingColumnsBatch 才會同步，VERIFIED
@@ -132,7 +143,7 @@ export async function GET(request: Request) {
            SELECT etfs.id, etfs.code, etfs.name, etfs.exchange, latest_perf.${column} AS value,
                   etfs.latest_price, etfs.price_updated_at, latest_perf.date AS perf_date
              FROM etfs JOIN latest_perf ON latest_perf.etf_id = etfs.id
-            WHERE etfs.is_active = true AND latest_perf.${column} IS NOT NULL AND etfs.name ~ $3 ${categoryClause} ${CORE_ETF_FILTER_SQL}
+            WHERE etfs.is_active = true AND latest_perf.${column} IS NOT NULL AND etfs.name ~ $3 ${categoryClause} ${CORE_ETF_FILTER_SQL} ${minAgeClause}
          ), maxd AS (SELECT MAX(perf_date) AS d FROM eligible)
          SELECT eligible.id, eligible.code, eligible.name, eligible.exchange, eligible.value::text AS value,
                 eligible.latest_price::text, eligible.price_updated_at::text AS price_date, eligible.perf_date::text AS perf_date,
@@ -296,6 +307,10 @@ export async function GET(request: Request) {
     }
     const column = FUND_PERIOD_COLUMN[period];
     if (!column) return unsupported(assetType, rankingType, page, limit, "UNSUPPORTED_PERIOD");
+    const fundMinAgeInterval = PERIOD_MIN_AGE_INTERVAL[period];
+    const fundMinAgeClause = fundMinAgeInterval
+      ? `AND (f.inception_date IS NULL OR f.inception_date <= now() - interval '${fundMinAgeInterval}')`
+      : "";
     // 2026-11-06（使用者核准定案，基金1Y/3Y/5Y數字對不上Yahoo奇摩根因修正）: 跟上面ETF同一類
     // 問題——排行中心原本直接讀 funds.return_1y 等直寫欄位，這份拷貝跟 fund_performances（
     // FUND_RETURNS_SYNC 真正逐日照抄Yahoo奇摩「績效表現」頁的來源表）完全沒有同步機制。VERIFIED
@@ -326,7 +341,7 @@ export async function GET(request: Request) {
            JOIN latest_perf ON latest_perf.fund_id = f.id
            LEFT JOIN fund_share_classes sc ON sc.fund_id = f.id
            LEFT JOIN fund_master fm ON fm.id = sc.master_fund_id
-          WHERE f.is_active = true AND latest_perf.${column} IS NOT NULL AND f.name ~ $3 ${fundCategoryClauseAt(4)} ${CORE_FUND_FILTER_SQL} ${NAV_DISCLOSED_FILTER_SQL}
+          WHERE f.is_active = true AND latest_perf.${column} IS NOT NULL AND f.name ~ $3 ${fundCategoryClauseAt(4)} ${CORE_FUND_FILTER_SQL} ${NAV_DISCLOSED_FILTER_SQL} ${fundMinAgeClause}
        ), reps AS (
          SELECT id, code, name, value, latest_nav AS nav, latest_nav_date AS nav_date, perf_date FROM ranked WHERE rn = 1
        ), maxd AS (SELECT MAX(perf_date) AS d FROM reps)
