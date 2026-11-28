@@ -1,11 +1,9 @@
 // MoneyDJ fund disclosed-holdings fetch + persist.
 //
-// Contract mirror of scripts/data/global-fund/run-fund-moneydj-disclosure.ts. That file is a CLI
-// `main()` with no exported parser/service, so the fetch URL, the big5 + cheerio parse (資料月份 +
-// two-cell "<name> | <weight>%" rows), the `holdings` upsert conflict target
-// (holdings_fund_source_filing_record_key), the `filing_id` / `source_record_id` / `weight_method`
-// shapes, and the pg advisory lock key are reproduced here verbatim. KEEP IN SYNC with that file
-// (and prefer extracting a shared parser next round — TODO_MASTER_FUND_DEDUP is also still open).
+// 2026-11-29（使用者核准，上架前必修，757檔重複列修正）: 這份檔案開頭原本說要跟
+// scripts/data/global-fund/run-fund-moneydj-disclosure.ts「KEEP IN SYNC」，但那支CLI腳本已經不
+// 存在於這個repo（grep整個repo/tw-data-updater都查不到），這條同步規則已經過時——這個檔案現在是
+// MoneyDJ基金揭露寫入的唯一入口，不是兩份要互相同步的程式碼。
 
 import { load } from "cheerio";
 import type { PrismaClient } from "@prisma/client";
@@ -274,9 +272,8 @@ export async function persistMoneydjDisclosure(
              (id, asset_type, fund_id, share_class_id, as_of_date, rank, holding_name, holding_code,
               weight, security_id, source, source_record_id, filing_id, weight_method, country, created_at)
            VALUES (gen_random_uuid(), 'FUND', $1, $2, $3::date, $4, $5, NULL, $6, NULL, $7, $8, $9, $10, $11, CURRENT_TIMESTAMP)
-           ON CONFLICT (fund_id, source, filing_id, source_record_id)
-             WHERE fund_id IS NOT NULL AND source IS NOT NULL AND filing_id IS NOT NULL AND source_record_id IS NOT NULL
-           DO UPDATE SET rank = EXCLUDED.rank, holding_name = EXCLUDED.holding_name,
+           ON CONFLICT (fund_id, source, filing_id, rank) WHERE fund_id IS NOT NULL AND source IS NOT NULL AND filing_id IS NOT NULL
+           DO UPDATE SET holding_name = EXCLUDED.holding_name, source_record_id = EXCLUDED.source_record_id,
                          weight = EXCLUDED.weight, weight_method = EXCLUDED.weight_method, country = EXCLUDED.country`,
           fundId,
           shareClassId,
@@ -285,10 +282,15 @@ export async function persistMoneydjDisclosure(
           holding.name,
           holding.weight,
           MONEYDJ_SOURCE,
-          // 2026-10-25（使用者核准範圍）: 用rawName（清洗前的原始文字）組key，跟修這個功能之前
-          // 既有資料庫裡已經存在的source_record_id格式完全一致——如果改用清洗後的name組key，
-          // 同一個月重新排程時會因為key變了而INSERT新row（跟舊row並存、同一檔股票權重算兩次），
-          // 不是ON CONFLICT覆蓋。holding_name欄位本身還是存清洗後的乾淨名稱。
+          // 2026-11-29（使用者核准，上架前必修，757檔重複列修正）: 原本ON CONFLICT的衝突目標是
+          // (fund_id, source, filing_id, source_record_id)，而source_record_id組進了rawName（清洗前
+          // 原始文字）——MoneyDJ官方頁面上權重打平(tie)的個股，不同次抓取之間排序不穩定，同一個
+          // rank可能對應到不同公司名稱，導致source_record_id跟著變、ON CONFLICT找不到舊列可以
+          // UPDATE，變成另外INSERT一列重複資料（VERIFIED全資料庫範圍：757檔基金受影響）。改成
+          // 衝突目標直接用(fund_id, source, filing_id, rank)這組「頁面揭露順序」本身當唯一鍵
+          // （新的partial unique index，見本輪SQL提案），不管MoneyDJ怎麼重新排序同權重的個股，
+          // 同一個名次永遠對應同一列、UPDATE覆蓋而不是新增。source_record_id欄位保留寫入（改成
+          // EXCLUDED覆蓋），純粹供除錯/追溯用，不再是唯一性判斷的依據。
           `${disclosure.date}:${index + 1}:${holding.rawName}`,
           filingId,
           disclosure.scope,
@@ -347,9 +349,8 @@ export async function persistMoneydjDisclosureBatch(
                (id, asset_type, fund_id, share_class_id, as_of_date, rank, holding_name, holding_code,
                 weight, security_id, source, source_record_id, filing_id, weight_method, country, created_at)
              VALUES (gen_random_uuid(), 'FUND', $1, $2, $3::date, $4, $5, NULL, $6, NULL, $7, $8, $9, $10, $11, CURRENT_TIMESTAMP)
-             ON CONFLICT (fund_id, source, filing_id, source_record_id)
-               WHERE fund_id IS NOT NULL AND source IS NOT NULL AND filing_id IS NOT NULL AND source_record_id IS NOT NULL
-             DO UPDATE SET rank = EXCLUDED.rank, holding_name = EXCLUDED.holding_name,
+             ON CONFLICT (fund_id, source, filing_id, rank) WHERE fund_id IS NOT NULL AND source IS NOT NULL AND filing_id IS NOT NULL
+             DO UPDATE SET holding_name = EXCLUDED.holding_name, source_record_id = EXCLUDED.source_record_id,
                            weight = EXCLUDED.weight, weight_method = EXCLUDED.weight_method, country = EXCLUDED.country`,
             item.fundId,
             item.shareClassId,
@@ -358,8 +359,8 @@ export async function persistMoneydjDisclosureBatch(
             holding.name,
             holding.weight,
             MONEYDJ_SOURCE,
-            // 同單檔版本：key用rawName（清洗前原始文字），跟既有資料庫裡的source_record_id格式
-            // 保持一致，避免同一個月重新排程時INSERT出重複row。
+            // 同單檔版本（見上面persistMoneydjDisclosure的2026-11-29註解）：衝突目標改成
+            // (fund_id, source, filing_id, rank)，不再依賴含rawName的source_record_id判斷唯一性。
             `${item.disclosure.date}:${index + 1}:${holding.rawName}`,
             filingId,
             item.disclosure.scope,
@@ -390,10 +391,15 @@ export async function persistMoneydjDisclosureBatch(
   // 同一個rank在不同次抓取可能對應到不同的公司名稱，導致新舊兩筆都各自INSERT成功、沒有互相
   //覆蓋，COUNT()自然就會大於disclosure.holdings.length。VERIFIED全資料庫範圍：目前有757檔
   // 基金的MONEYDJ_PUBLIC_DISCLOSURE holdings存在同一(fund_id, filing_id, rank)重複列，不是
-  // ACFH105單獨個案。修正鍵結構(改用rank而非rawName當key)屬於既有唯一索引
-  // holdings_fund_source_filing_record_key的設計變更，且既有757檔的重複列需要額外清理
-  // (DELETE)——兩者都屬於CLAUDE.md「寫入/DDL Production資料庫前要先說明影響範圍並取得使用者
-  // 明確核准」的範圍，這裡不自行執行，只回報選項。
+  // ACFH105單獨個案。
+  //
+  // 2026-11-29（使用者核准，上架前必修）: 寫入端的鍵結構已經修正（見上面兩個INSERT的
+  // ON CONFLICT，改用(fund_id, source, filing_id, rank)），但這個新衝突目標需要一個對應的新
+  // unique index才能生效（Postgres的ON CONFLICT必須對到實際存在的unique/exclusion constraint，
+  // 否則會直接丟SQL錯誤）——這個新index、以及既有757檔重複列的備份/清理，都還在審查中的SQL
+  // 提案檔裡，尚未執行。換句話說：**這份程式碼目前的ON CONFLICT子句要等SQL提案核准並執行建立
+  // 新index之後才能正常運作**，部署順序是先跑SQL、再部署這份程式碼，不能反過來（SQL還沒跑就
+  // 部署，MoneyDJ寫入會整批失敗）。
   const results: Array<{ fundId: string; rowsPersisted: number; isNewMonth: boolean; readbackOk: boolean }> = [];
   for (const item of items) {
     const filingId = filingIdByFund.get(item.fundId)!;
