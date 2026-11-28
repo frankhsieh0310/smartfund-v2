@@ -178,7 +178,11 @@ export async function globalSearch(input: { query: string; type?: SearchType; li
   // 服務也是Offline，見review-output/2026-11-18_bond_yield_staleness_report.md），上架前先不
   // 讓使用者從全站搜尋（type=ALL）意外導覽進這批可能是過期資料的資產；單獨指定
   // type=FIXED_INCOME 仍可查（保留給內部/未來機制建好後使用），只排除在「全部類型」聚合裡。
-  const types = type === "ALL" ? SEARCH_ASSET_TYPES.filter((t) => t !== "FIXED_INCOME") : [type];
+  // 2026-11-28（使用者驗收回報）: 期貨合約symbol一律"FUT_"開頭，子字串搜尋時幾乎任何
+  // 單字母/短查詢都會被期貨淹沒（App本身沒有期貨功能/詳情頁，這些結果連點進去都沒地方
+  // 去）。跟上面FIXED_INCOME同一個做法：只排除在「全部類型」聚合裡，單獨指定
+  // type=DERIVATIVES（有需要用到期貨的頁面，例如技術選股/商品反查若之後要擴充）仍可查。
+  const types = type === "ALL" ? SEARCH_ASSET_TYPES.filter((t) => t !== "FIXED_INCOME" && t !== "DERIVATIVES") : [type];
   const stockQuery = ["tsmc", "台灣積體電路"].includes(normalize(query)) ? "2330.TW" : query;
   const settled = await Promise.allSettled(types.map(async (assetType) => ({ assetType, response: await runners[assetType](assetType === "STOCK" ? stockQuery : query) })));
   const failedDomains: SearchAssetType[] = [];

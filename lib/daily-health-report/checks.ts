@@ -1132,9 +1132,18 @@ export type StockTechnicalLagResult = {
 // 彙總會逾時，這個EXISTS寫法是目前唯一已知對這兩張表夠快的查法），只檢查「價格已經有新一天、
 // 技術指標卻還停在舊日期」的個股，不是「從來沒算過」這種新上市情況（那不是新鮮度問題）。只掃TW
 // is_active股票，跟既有stock-technical-daily cron的範圍一致。
+// 2026-11-28（使用者核准，只修監控不改技術指標計算本身）: VERIFIED海外股價管線最新1-3個
+// 交易日常常high/low還是null（close先到，high/low晚個幾天才補齊）——
+// lib/cron/stockTechnicalDaily.ts的computeTechnicalSeries本來就會把缺high/low的那天整天
+// 排除在輸出之外，不是只有那天的ATR/布林通道算不出來，所以技術指標目前「能追到」的終點本來
+// 就是「high/low都齊全的最後一天」，不是「有任何股價（可能只有close）的最後一天」。原本這裡
+// 拿「任何股價」當基準比，等於拿一個技術指標計算邏輯本身就到不了的終點來判斷「落後」，最新
+// 1-3天缺high/low時會把整個市場幾乎所有個股都算成落後——這裡只改監控的比較基準，不改
+// computeTechnicalSeries本身（那項列入上架後待辦）。
 const STOCK_TECHNICAL_LAG_EXISTS_CLAUSE = `
   EXISTS (
     SELECT 1 FROM stock_history h WHERE h.stock_id = s.id
+      AND h.high IS NOT NULL AND h.low IS NOT NULL
       AND h.date > COALESCE((SELECT MAX(t.date) FROM stock_technical t WHERE t.stock_id = s.id), '1900-01-01'::date)
   )`;
 
@@ -1147,7 +1156,7 @@ export async function checkStockTechnicalLag(query: QueryFn, sampleLimit = 10): 
   const sample = laggingCount > 0
     ? await query(
         `SELECT s.ticker,
-                (SELECT MAX(h.date)::text FROM stock_history h WHERE h.stock_id = s.id) AS "priceDate",
+                (SELECT MAX(h.date)::text FROM stock_history h WHERE h.stock_id = s.id AND h.high IS NOT NULL AND h.low IS NOT NULL) AS "priceDate",
                 (SELECT MAX(t.date)::text FROM stock_technical t WHERE t.stock_id = s.id) AS "technicalDate"
            FROM stocks s
           WHERE s.is_active AND s.country = 'TW' AND ${STOCK_TECHNICAL_LAG_EXISTS_CLAUSE}
@@ -1184,8 +1193,13 @@ export type StockTechnicalSevereLagResult = {
 // 不是跟日曆猜」原則一致。掃描範圍是全部active股票（不限country），讓任何市場（包含之後
 // 可能新增的）都在保護範圍內，不是硬寫這次已知的15個市場清單。
 export async function checkStockTechnicalSevereLag(query: QueryFn, thresholdTradingDays = 10, sampleLimit = 10): Promise<StockTechnicalSevereLagResult> {
+  // 2026-11-28（使用者核准，同上STOCK_TECHNICAL_LAG_EXISTS_CLAUSE的原因）: 只算high/low都
+  // 齊全的那幾天，不把「close先到、high/low還沒補齊」的最新1-3天算進落後交易日數——否則海外
+  // 市場最新一天一缺high/low，幾乎全市場個股都會被算成「落後超過10個交易日」，變成每天都
+  // 誤報。只改監控比較基準，不改技術指標計算本身。
   const sessionsBehindClause = `
     (SELECT COUNT(*) FROM stock_history h WHERE h.stock_id = s.id
+       AND h.high IS NOT NULL AND h.low IS NOT NULL
        AND h.date > COALESCE((SELECT MAX(t.date) FROM stock_technical t WHERE t.stock_id = s.id), '1900-01-01'::date))`;
   const countRows = await query(
     `SELECT COUNT(*)::int AS n FROM stocks s WHERE s.is_active AND ${sessionsBehindClause} > $1`,
@@ -1202,7 +1216,7 @@ export async function checkStockTechnicalSevereLag(query: QueryFn, thresholdTrad
   );
   const sample = await query(
     `SELECT s.ticker, s.country,
-            (SELECT MAX(h.date)::text FROM stock_history h WHERE h.stock_id = s.id) AS "priceDate",
+            (SELECT MAX(h.date)::text FROM stock_history h WHERE h.stock_id = s.id AND h.high IS NOT NULL AND h.low IS NOT NULL) AS "priceDate",
             (SELECT MAX(t.date)::text FROM stock_technical t WHERE t.stock_id = s.id) AS "technicalDate",
             ${sessionsBehindClause} AS "sessionsBehind"
        FROM stocks s WHERE s.is_active AND ${sessionsBehindClause} > $1

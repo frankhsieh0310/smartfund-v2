@@ -80,7 +80,39 @@ export async function getStockList(query: ListQuery = {}): Promise<ServiceRespon
   const { page, pageSize, skip } = normalizePagination(query.page, query.pageSize);
   const term = query.query?.trim();
   const where = { isActive: true, ...(term ? { OR: [{ ticker: { contains: term, mode: "insensitive" as const } }, { yahooSymbol: { contains: term, mode: "insensitive" as const } }, { companyName: { contains: term, mode: "insensitive" as const } }, { companyNameZh: { contains: term, mode: "insensitive" as const } }] } : {}) };
-  const [total, rows] = await Promise.all([prisma.stock.count({ where }), prisma.stock.findMany({ where, skip, take: pageSize, orderBy: [{ ticker: "asc" }, { exchange: "asc" }], select: { id: true, ticker: true, yahooSymbol: true, companyName: true, companyNameZh: true, currency: true, exchange: true, country: true, latestClose: true, latestDate: true, updatedAt: true } })]);
+  // 2026-11-28（使用者驗收回報：搜尋單字母美股代號如「F」查不到福特，全是碰巧含"f"子字串的
+  // 其他商品）: 原本ORDER BY只有ticker/exchange字母序，完全沒有「代號完全相符」優先——Ford
+  // 的ticker剛好是純英文字母"F"，但全球有大量數字代號股票（中港韓常見）公司名稱含"f"也符合
+  // 這個子字串條件，數字字典序排在英文字母前面，50筆的pageSize還沒排到"F"就被擠掉了，連後面
+  // searchService.ts自己那層更完整的rank()排序都看不到這筆資料（候選一開始就沒抓進來）。
+  // 改用raw SQL在資料庫這一層就先判斷「代號完全相符」排最前面，不是只靠後面那層救，兩層一起
+  // 才能真正保證Ford這種案例排得到前面。
+  const total = await prisma.stock.count({ where });
+  let rows: Array<{ id: string; ticker: string; yahooSymbol: string; companyName: string; companyNameZh: string | null; currency: string; exchange: string; country: string; latestClose: unknown; latestDate: Date | null; updatedAt: Date }>;
+  if (term) {
+    const raw = await prisma.$queryRawUnsafe<Array<{
+      id: string; ticker: string; yahoo_symbol: string; company_name: string; company_name_zh: string | null;
+      currency: string; exchange: string; country: string; latest_close: string | null; latest_date: Date | null; updated_at: Date;
+    }>>(
+      `SELECT id, ticker, yahoo_symbol, company_name, company_name_zh, currency, exchange, country, latest_close::text, latest_date, updated_at
+         FROM stocks
+        WHERE is_active = true
+          AND (ticker ILIKE '%' || $1 || '%' OR yahoo_symbol ILIKE '%' || $1 || '%' OR company_name ILIKE '%' || $1 || '%' OR company_name_zh ILIKE '%' || $1 || '%')
+        ORDER BY
+          (lower(ticker) = lower($1)) DESC,
+          (lower(yahoo_symbol) = lower($1)) DESC,
+          ticker ASC, exchange ASC
+        LIMIT $2 OFFSET $3`,
+      term, pageSize, skip,
+    );
+    rows = raw.map((r) => ({
+      id: r.id, ticker: r.ticker, yahooSymbol: r.yahoo_symbol, companyName: r.company_name, companyNameZh: r.company_name_zh,
+      currency: r.currency, exchange: r.exchange, country: r.country,
+      latestClose: r.latest_close, latestDate: r.latest_date, updatedAt: r.updated_at,
+    }));
+  } else {
+    rows = await prisma.stock.findMany({ where, skip, take: pageSize, orderBy: [{ ticker: "asc" }, { exchange: "asc" }], select: { id: true, ticker: true, yahooSymbol: true, companyName: true, companyNameZh: true, currency: true, exchange: true, country: true, latestClose: true, latestDate: true, updatedAt: true } });
+  }
   const latest = rows.reduce<Date | null>((value, row) => !value || (row.latestDate && row.latestDate > value) ? row.latestDate : value, null);
   const updated = rows.reduce<Date | null>((value, row) => !value || row.updatedAt > value ? row.updatedAt : value, null);
   const provenance = buildProvenance({ asOfDate: latest, lastUpdated: updated });
