@@ -239,7 +239,7 @@ export async function runMoneydjBatchGrouped(
     fetchOne: (fund: MappedFund) => Promise<{ disclosure: import("@/lib/cloud-ingestion/moneydjFundDisclosure").MoneydjDisclosure } | { nameOnly: { rowsPersisted: number } }>;
     persistBatch: (
       items: Array<{ fund: MappedFund; disclosure: import("@/lib/cloud-ingestion/moneydjFundDisclosure").MoneydjDisclosure }>,
-    ) => Promise<Array<{ fundId: string; rowsPersisted: number; isNewMonth: boolean }>>;
+    ) => Promise<Array<{ fundId: string; rowsPersisted: number; isNewMonth: boolean; readbackOk: boolean }>>;
     onProgress: (lastId: string, counters: { attempted: number; updatedFunds: number; failed: number }) => Promise<void>;
   },
 ): Promise<MoneydjBatchOutcome> {
@@ -274,10 +274,19 @@ export async function runMoneydjBatchGrouped(
       const byFund = new Map(results.map((r) => [r.fundId, r]));
       for (const item of flushedBuffer) {
         const r = byFund.get(item.fund.fundId);
-        if (r) {
+        if (!r) continue;
+        // 2026-11-28（使用者核准修正，見moneydjFundDisclosure.ts同日註解）: persistBatch現在對
+        // 整批每一檔都做完readback驗證、不再在第一檔不符時就throw整批失敗——這裡改成逐檔看
+        // r.readbackOk，只有「這一檔自己」真的不符才算failed，batch裡其他檔正常算成功，不會再
+        // 被同批裡別的基金的readback落差連坐。
+        if (r.readbackOk) {
           rowsPersisted += r.rowsPersisted;
           if (r.isNewMonth) updatedFunds++;
           else alreadyCurrent++;
+        } else {
+          failed++;
+          retryable++; // 跟既有READBACK_FAILED分類一致：暫時性落差，下次排程有機會自我痊癒
+          failures.push({ code: item.fund.moneydjCode, reason: `MONEYDJ_DISCLOSURE_READBACK_FAILED:${item.fund.fundId}` });
         }
       }
     } catch (error) {

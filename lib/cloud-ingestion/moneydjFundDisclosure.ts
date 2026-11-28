@@ -321,7 +321,7 @@ export async function persistMoneydjDisclosure(
 export async function persistMoneydjDisclosureBatch(
   prisma: PrismaClient,
   items: Array<{ fundId: string; shareClassId: string | null; moneydjCode: string; disclosure: MoneydjDisclosure }>,
-): Promise<Array<{ fundId: string; rowsPersisted: number; isNewMonth: boolean }>> {
+): Promise<Array<{ fundId: string; rowsPersisted: number; isNewMonth: boolean; readbackOk: boolean }>> {
   if (items.length === 0) return [];
 
   const priorMaxRows = await prisma.$queryRawUnsafe<Array<{ fund_id: string; max: Date | null }>>(
@@ -371,7 +371,30 @@ export async function persistMoneydjDisclosureBatch(
     { maxWait: 10_000, timeout: 20_000 }, // 2026-10-31（使用者核准，MoneyDJ卡死保護）: 90秒降到20秒
   );
 
-  const results: Array<{ fundId: string; rowsPersisted: number; isNewMonth: boolean }> = [];
+  // 2026-11-28（VERIFIED，使用者核准修正——「一檔readback不符，拖累同批其他檔一起被誤報失敗」）:
+  // 這個迴圈原本一遇到第一檔 rowsPersisted !== disclosure.holdings.length 就立刻throw，整批
+  // (innerBatchSize檔)剩下的檔案完全沒機會做readback驗證。外層route.ts的flush()接住這個例外之後，
+  // 把「整個flushedBuffer」全部計入failed、全部套用同一個錯誤訊息（含那一檔的fundId）——
+  // VERIFIED production: 2026-11-28 10:00:53那次run，sample_failures顯示ACCP42、FLZO9跟
+  // ACFH105三個不同基金代碼，全部共享同一句"MONEYDJ_DISCLOSURE_READBACK_FAILED:
+  // f779ecf2-..."（那個uuid其實就是ACFH105自己的fund_id）——直接查holdings表證實ACCP42、FLZO9
+  // 當次最新一筆filing實際上剛好是10筆、跟disclosure.holdings.length完全吻合，是被ACFH105
+  // 拖累，根本沒有真的解析/寫入失敗。這裡改成逐檔做完整個迴圈的readback驗證（不在第一個不符時
+  // 就中斷/throw），用readbackOk區分「這一檔」是否真的不符，讓呼叫端只對真正不符的那一檔計入
+  // failed，其他檔正常算成功——不影響任何SQL寫入邏輯本身，純粹是「要不要把這個已知落差正確歸因
+  // 到正確的那一檔」的回報邏輯修正。
+  //
+  // ACFH105 readback不符的真正根因另有記錄（VERIFIED: holdings表對同一個(fund_id, filing_id)
+  // 已經累積了12列，而不是預期的10列——因為既有的ON CONFLICT key把「清洗前的原始名稱文字」
+  // (rawName)當成key的一部分，MoneyDJ官方頁面上權重打平(tie)的個股，不同次抓取之間排序不穩定，
+  // 同一個rank在不同次抓取可能對應到不同的公司名稱，導致新舊兩筆都各自INSERT成功、沒有互相
+  //覆蓋，COUNT()自然就會大於disclosure.holdings.length。VERIFIED全資料庫範圍：目前有757檔
+  // 基金的MONEYDJ_PUBLIC_DISCLOSURE holdings存在同一(fund_id, filing_id, rank)重複列，不是
+  // ACFH105單獨個案。修正鍵結構(改用rank而非rawName當key)屬於既有唯一索引
+  // holdings_fund_source_filing_record_key的設計變更，且既有757檔的重複列需要額外清理
+  // (DELETE)——兩者都屬於CLAUDE.md「寫入/DDL Production資料庫前要先說明影響範圍並取得使用者
+  // 明確核准」的範圍，這裡不自行執行，只回報選項。
+  const results: Array<{ fundId: string; rowsPersisted: number; isNewMonth: boolean; readbackOk: boolean }> = [];
   for (const item of items) {
     const filingId = filingIdByFund.get(item.fundId)!;
     const readback = await prisma.$queryRawUnsafe<Array<{ rows: number }>>(
@@ -381,10 +404,10 @@ export async function persistMoneydjDisclosureBatch(
       filingId,
     );
     const rowsPersisted = Number(readback[0]?.rows ?? 0);
-    if (rowsPersisted !== item.disclosure.holdings.length) throw new Error(`MONEYDJ_DISCLOSURE_READBACK_FAILED:${item.fundId}`);
+    const readbackOk = rowsPersisted === item.disclosure.holdings.length;
     const priorMax = priorMaxByFund.get(item.fundId) ?? null;
     const isNewMonth = !priorMax || item.disclosure.date > priorMax;
-    results.push({ fundId: item.fundId, rowsPersisted, isNewMonth });
+    results.push({ fundId: item.fundId, rowsPersisted, isNewMonth, readbackOk });
   }
   return results;
 }

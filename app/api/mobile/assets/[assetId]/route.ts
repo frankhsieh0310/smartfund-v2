@@ -79,6 +79,41 @@ async function derivativeDetail(assetId: string) {
   throw new WebDataError('NOT_FOUND', 'Derivative contract not found.');
 }
 
+// 2026-11-28（使用者核准，上架前必修：走勢圖期間按鈕沒有依商品實際最早資料日期停用）：只對
+// 目前mobile走勢圖實際會用到的5種類型（STOCK/ETF/FUND/INDEX/FX）查「這個商品最早一筆價格/淨值
+// 資料的日期」，用既有的「日期ASC排序取第一筆」取代MIN()聚合——跟各自history查詢同一套
+// where/orderBy慣例，不是新建索引或新查詢路徑。其餘asset type（MACRO/COMMODITY/FIXED_INCOME/
+// DERIVATIVES）暫不提供，回傳null——App端把null解讀為「不知道，不要停用任何按鈕」，不會比
+// 現在的行為更差。查詢失敗（例如identity.id/symbol對不上預期欄位）同樣safe-fallback成null，
+// 不讓這個附加功能影響既有detail API的穩定性。
+async function earliestDataDate(assetType: AssetType, id: string, symbol: string): Promise<string | null> {
+  try {
+    if (assetType === 'STOCK') {
+      const row = await prisma.stockHistory.findFirst({ where: { stockId: id }, orderBy: { date: 'asc' }, select: { date: true } });
+      return row?.date.toISOString().slice(0, 10) ?? null;
+    }
+    if (assetType === 'ETF') {
+      const row = await prisma.etfHistory.findFirst({ where: { etfId: id }, orderBy: { date: 'asc' }, select: { date: true } });
+      return row?.date.toISOString().slice(0, 10) ?? null;
+    }
+    if (assetType === 'FUND') {
+      const row = await prisma.fundHistory.findFirst({ where: { fundId: id }, orderBy: { date: 'asc' }, select: { date: true } });
+      return row?.date.toISOString().slice(0, 10) ?? null;
+    }
+    if (assetType === 'INDEX') {
+      const row = await prisma.globalIndexCandle.findFirst({ where: { indexId: id, interval: '1d' }, orderBy: { timestamp: 'asc' }, select: { timestamp: true } });
+      return row?.timestamp.toISOString().slice(0, 10) ?? null;
+    }
+    if (assetType === 'FX') {
+      const row = await prisma.fxCandle.findFirst({ where: { pairSymbol: symbol, interval: '1d' }, orderBy: { openTime: 'asc' }, select: { openTime: true } });
+      return row?.openTime.toISOString().slice(0, 10) ?? null;
+    }
+  } catch {
+    return null;
+  }
+  return null;
+}
+
 async function resolveDetail(assetId: string, assetType: AssetType, period: Period | null) {
   if (assetType === 'STOCK') return getStockDetail(assetId);
   if (assetType === 'ETF') {
@@ -257,7 +292,13 @@ export async function GET(request: Request, context: RouteContext<'/api/mobile/a
     const period = periodValue && periodValue in PERIOD_DAYS ? periodValue as Period : null;
     const id = decodeURIComponent(assetId);
     const detail = await resolveDetail(id, requestedType, period);
-    if (!period) return Response.json(detail, { headers: { ...corsHeaders, 'Cache-Control': 'private, max-age=30' } });
+    if (!period) {
+      if (detail.data && ['STOCK', 'ETF', 'FUND', 'INDEX', 'FX'].includes(requestedType)) {
+        const earliest = await earliestDataDate(requestedType, detail.data.identity.id, detail.data.identity.symbol);
+        (detail.data as { earliestDataDate?: string | null }).earliestDataDate = earliest;
+      }
+      return Response.json(detail, { headers: { ...corsHeaders, 'Cache-Control': 'private, max-age=30' } });
+    }
     if (requestedType === 'FUND') {
       const fund = await getFundDetail(id, 0, period);
       const points = fund.data!.history.data.map((row) => ({ date: row.date, value: Number(row.nav) })).filter((row) => Number.isFinite(row.value));

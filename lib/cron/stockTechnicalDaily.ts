@@ -90,16 +90,47 @@ function bands(values: number[], end: number): { middle: number | null; upper: n
 
 export type PricePoint = { date: Date; high: number | null; low: number | null; close: number };
 
-/** Computes one TechnicalRow per valid price point (same shape/formulas as
+/** Computes one TechnicalRow per price point (same shape/formulas as
  * run-production-stock-technical.ts's calculate()). Caller decides which trailing subset to keep
- * (e.g. only dates after the stock's current latest stock_technical date). */
+ * (e.g. only dates after the stock's current latest stock_technical date).
+ *
+ * 2026-11-28（使用者核准，上架前必修：海外市場高/低價晚到導致技術指標整天卡住）：原本用
+ * `prices.filter(high!==null && low!==null)` 把缺高低價的那一天整列從輸出中剔除，連只需要
+ * 收盤價的均線/MACD/RSI都被連坐空白，而且後面所有「正常」的日期也因此被永久排除在輸出外
+ * （只要最新幾天缺高低價，整支股票的技術指標就卡在最後一個OHLC齊全的日子，backfill重跑
+ * 幾次都一樣，不是backfill腳本的問題）。改成：收盤價類指標（均線MA/EMA/MACD/RSI/布林通道）
+ * 一律用全部日期的收盤價計算，不因為某天缺高低價而跳過；只有KD、ATR這類需要高低價的指標，
+ * 才在高低價齊全的子序列上計算，缺高低價的那天這兩個指標留空，其餘指標正常算出數值。 */
 export function computeTechnicalSeries(prices: PricePoint[]): TechnicalRow[] {
-  const valid = prices.filter((p) => p.high !== null && p.low !== null);
-  const close = valid.map((p) => p.close), high = valid.map((p) => p.high!), low = valid.map((p) => p.low!);
+  const close = prices.map((p) => p.close);
   const ema12 = ema(close, 12), ema26 = ema(close, 26);
   const macd = close.map((_, i) => (ema12[i] !== null && ema26[i] !== null ? ema12[i]! - ema26[i]! : null));
-  const macdSignal = signal(macd), rsi14 = rsi(close), atr14 = atr(high, low, close), stochastic = kd(high, low, close);
-  return valid.flatMap((price, i) => {
+  const macdSignal = signal(macd), rsi14 = rsi(close);
+
+  // KD/ATR need high+low; both are recursive (today's value depends on yesterday's), so they run
+  // on the sub-sequence of dates that actually have high/low, then get mapped back onto the full
+  // date index. A date missing high/low simply has no KD/ATR entry -- it does not break the
+  // recursion for the dates that DO have high/low once those days resume.
+  const validIdx: number[] = [];
+  const high: number[] = [], low: number[] = [], closeAtValid: number[] = [];
+  prices.forEach((p, i) => {
+    if (p.high !== null && p.low !== null) {
+      validIdx.push(i);
+      high.push(p.high); low.push(p.low); closeAtValid.push(p.close);
+    }
+  });
+  const atrValid = atr(high, low, closeAtValid);
+  const stochasticValid = kd(high, low, closeAtValid);
+  const atr14: Array<number | null> = Array(prices.length).fill(null);
+  const kdK: Array<number | null> = Array(prices.length).fill(null);
+  const kdD: Array<number | null> = Array(prices.length).fill(null);
+  validIdx.forEach((originalIndex, j) => {
+    atr14[originalIndex] = atrValid[j];
+    kdK[originalIndex] = stochasticValid.k[j];
+    kdD[originalIndex] = stochasticValid.d[j];
+  });
+
+  return prices.flatMap((price, i) => {
     if (i < 4) return [];
     const bollinger = bands(close, i);
     return [{
@@ -108,7 +139,7 @@ export function computeTechnicalSeries(prices: PricePoint[]): TechnicalRow[] {
       ma120: finite(sma(close, i, 120)), ma240: finite(sma(close, i, 240)), ema12: finite(ema12[i]), ema26: finite(ema26[i]),
       macd: finite(macd[i]), macdSignal: finite(macdSignal[i]),
       macdHistogram: finite(macd[i] !== null && macdSignal[i] !== null ? macd[i]! - macdSignal[i]! : null),
-      kdK: finite(stochastic.k[i]), kdD: finite(stochastic.d[i]), rsi14: finite(rsi14[i]), atr14: finite(atr14[i]),
+      kdK: finite(kdK[i]), kdD: finite(kdD[i]), rsi14: finite(rsi14[i]), atr14: finite(atr14[i]),
       bollingerUpper: finite(bollinger.upper), bollingerMiddle: finite(bollinger.middle), bollingerLower: finite(bollinger.lower),
     }];
   });
