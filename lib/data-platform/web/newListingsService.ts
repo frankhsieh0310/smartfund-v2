@@ -127,9 +127,15 @@ export async function getNewListingEvents(
       })
     : filtered;
 
+  // 2026-11-28（使用者回報核實：「近期上架」出現「尚未掛牌」商品）：VERIFIED正式環境
+  // product_listing_events裡有milestone_date=NULL的項目（例如「台新臺灣中小主動式ETF基金」
+  // 「兆豐美國黃金礦業ETF基金」）——milestone_date=NULL代表還沒有確定的上市日期（根本還沒
+  // 掛牌），原本的`!e.listed_date`把這些跟「有日期、已經過去」的項目一起丟進recent，近期
+  // 上架因此出現尚未掛牌的商品。改成：沒有milestone_date，一律歸即將上架（不是「不知道所以
+  // 當作最近」，是「不知道，所以不能說已經上市」）；只有真的有日期且日期已經到了，才算recent。
   return {
-    upcoming: sorted.filter((e) => e.listed_date && new Date(e.listed_date) > now),
-    recent: sorted.filter((e) => !e.listed_date || new Date(e.listed_date) <= now),
+    upcoming: sorted.filter((e) => !e.listed_date || new Date(e.listed_date) > now),
+    recent: sorted.filter((e) => e.listed_date && new Date(e.listed_date) <= now),
     window_days: boundedDays,
     generated_at: new Date().toISOString(),
     metricUnavailableCount: sortKey ? filtered.filter((e) => e.metric === null).length : 0,

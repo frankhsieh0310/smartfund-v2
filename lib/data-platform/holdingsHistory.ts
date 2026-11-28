@@ -128,6 +128,7 @@ export function coverageDepthOf(source: string | null): CoverageDepth {
   if (source === "ETF_OFFICIAL_DAILY_SNAPSHOT") return "FULL";
   if (source === "GLOBAL_ETF_HOLDINGS_TOP10") return "TOP_N";
   if (source === "GLOBAL_ETF_HOLDINGS_FULL") return "PARTIAL";
+  if (source === "ETF_TOP_HOLDINGS_PARTIAL_DISCLOSURE") return "TOP_N";
   if (!source) return "UNKNOWN";
   return "UNKNOWN";
 }
@@ -200,6 +201,41 @@ async function fetchGlobalEtfHoldingsFallback(etfId: string): Promise<{ asOfDate
   return { asOfDate: effective_date ?? null, rows: mapped, source: mapped.length <= 10 ? "GLOBAL_ETF_HOLDINGS_TOP10" : "GLOBAL_ETF_HOLDINGS_FULL" };
 }
 
+// 2026-11-28（使用者回報核實：00992B持股分頁顯示「目前尚無持股資料」）：tw-data-updater的
+// lib/etf-holdings-partial.js專門處理「發行人月報只公布前十大債券、沒有完整持股清單」這種情況
+// （例如街口00992B），VERIFIED寫進production的`etf_top_holdings_partial`表（10筆，etf_id對應
+// 這裡的etfs.id）——但那個檔案自己的註解明寫「Do NOT merge rows produced here into
+// etf_holding_snapshots / etf_holdings / holdings」，是刻意分開的第三張表，holdingsHistory.ts
+// 從建立以來就沒有查過這張表，跟先前VERIFIED過的holdings/etf_holdings兩表不互通是同一種問題
+// （見上面fetchGlobalEtfHoldingsFallback的註解），不是巧合，是這條管線目前唯一的落地位置。
+// 只在`holdings`跟`etf_holdings`都沒有資料時才退回這張表（跟etf_holdings fallback同一順序
+// 原則：有更完整來源優先，這張表本質上就是「只有前十大」，排最後）。
+async function fetchTopHoldingsPartialFallback(etfId: string): Promise<{ asOfDate: string | null; rows: HoldingRow[]; source: string; disclosedCoveragePct: number | null } | null> {
+  const rows = await prisma.$queryRawUnsafe<Array<{
+    disclosure_month: string; bond_identifier: string | null; bond_name: string | null; weight_pct: string | null; disclosed_coverage_pct: string | null;
+  }>>(
+    `SELECT disclosure_month::text, bond_identifier, bond_name, weight_pct::text, disclosed_coverage_pct::text
+       FROM etf_top_holdings_partial
+      WHERE etf_id = $1::text
+      ORDER BY disclosure_month DESC, rank ASC`,
+    etfId,
+  );
+  if (!rows.length) return null;
+  const latestMonth = rows[0].disclosure_month;
+  const latestRows = rows.filter((r) => r.disclosure_month === latestMonth);
+  // bond_name is frequently null (the PDF parser only captures the bond identifier string, not a
+  // separate descriptive name, e.g. 00992B's rows) -- HoldingRow.name is typed as a non-null
+  // string and displayHoldingName() on the app side calls string methods on it directly, so a raw
+  // null here would crash the holdings tab at render time, not just display oddly.
+  const mapped: HoldingRow[] = latestRows.map((r) => ({
+    key: r.bond_identifier ?? r.bond_name ?? "",
+    name: r.bond_name ?? r.bond_identifier ?? "（無名稱）", nameZh: null, ticker: r.bond_identifier,
+    weightPct: r.weight_pct == null ? 0 : Number(r.weight_pct), sector: null, country: null,
+  }));
+  const coveragePct = latestRows[0]?.disclosed_coverage_pct == null ? null : Number(latestRows[0].disclosed_coverage_pct);
+  return { asOfDate: latestMonth, rows: mapped, source: "ETF_TOP_HOLDINGS_PARTIAL_DISCLOSURE", disclosedCoveragePct: coveragePct };
+}
+
 // Up to `limit` most recent DISTINCT as_of_date values this product actually has rows for — real
 // dates only, never synthesized. Applies the same official-source preference as fetchSnapshot so the
 // date list matches what fetchSnapshot would actually return rows for at each date.
@@ -222,12 +258,14 @@ export async function listSnapshotDates(productType: ProductType, productId: str
   return rows.map((r) => r.d);
 }
 
-export async function getLatestSnapshot(productType: ProductType, productId: string): Promise<{ asOfDate: string; rows: HoldingRow[]; source: string | null } | null> {
+export async function getLatestSnapshot(productType: ProductType, productId: string): Promise<{ asOfDate: string; rows: HoldingRow[]; source: string | null; disclosedCoveragePct?: number | null } | null> {
   const dates = await listSnapshotDates(productType, productId, 1);
   if (!dates.length) {
     if (productType === "ETF") {
       const fallback = await fetchGlobalEtfHoldingsFallback(productId);
       if (fallback) return { asOfDate: fallback.asOfDate ?? "", rows: fallback.rows, source: fallback.source };
+      const partial = await fetchTopHoldingsPartialFallback(productId);
+      if (partial) return { asOfDate: partial.asOfDate ?? "", rows: partial.rows, source: partial.source, disclosedCoveragePct: partial.disclosedCoveragePct };
     }
     return null;
   }

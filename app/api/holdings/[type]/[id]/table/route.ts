@@ -20,6 +20,9 @@ export async function GET(_req: Request, context: RouteContext<"/api/holdings/[t
     ok: true, productType, productId: id, asOfDate: snapshot.asOfDate, source: snapshot.source,
     coverageDepth, isFullHoldings: coverageDepth === "FULL", holdingCount: snapshot.rows.length,
     incompleteDataWarning: coverageDepth !== "FULL",
+    // 2026-11-28：只有etf_top_holdings_partial這條回退路徑會帶實際數字，其他來源維持undefined
+    // （前端型別本來就是optional，舊行為不變）。
+    disclosedCoveragePct: snapshot.disclosedCoveragePct ?? undefined,
     rows: snapshot.rows.map((r) => ({ key: r.key, name: r.name, nameZh: r.nameZh, ticker: r.ticker, weightPct: r.weightPct, sector: r.sector, country: r.country })),
   }, { headers });
 }
