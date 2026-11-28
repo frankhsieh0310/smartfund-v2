@@ -18,6 +18,14 @@ export const PRICE_YEARLY_TWD = 1190;
 /** Feature keys are stable identifiers used in UI gating checks -- rename carefully, both repos
  * reference the same strings (this file in smartfund-v2, the mirrored list in
  * smartmatch-mobile/src/payments/plans.ts). */
+// 2026-11-28（使用者核准，鯨魚雷達三分頁定案）: 原本"institutional_activity_and_
+// consensus_radar"這一個key混了兩件事——VERIFIED smartmatch-mobile的app/whale-radar.tsx
+// （市場觀點/內部人交易/機構持股三個分頁）完全沒有任何付費檢查，本版就是全部免費開放，跟
+// 這裡原本寫的PAID完全不符；拆成"whale_radar_institutional_and_insider"移到FREE_FEATURES
+// 對齊現況。consensus_radar自己的「免費限5筆、付費看全部」LIMITED分層不是純FREE也不是純
+// PAID，這個檔案是FREE/PAID二元清單本來就沒有LIMITED這一級，不勉強塞進來——那個分層已經
+// 單獨在smartmatch-mobile/src/payments/subscriptionConfig.ts的CONSENSUS_RADAR:'LIMITED'
+// 正確記錄，不是這裡漏掉。
 export const FREE_FEATURES = [
   "search",
   "detail_page",
@@ -27,6 +35,7 @@ export const FREE_FEATURES = [
   "compare",
   "new_listings",
   "investment_calendar",
+  "whale_radar_institutional_and_insider",
 ] as const;
 
 export const PAID_FEATURES = [
@@ -35,7 +44,6 @@ export const PAID_FEATURES = [
   "technical_screener_reverse_lookup",
   "active_etf_holdings_and_changes",
   "alerts",
-  "institutional_activity_and_consensus_radar",
   "saved_multiple_portfolios",
 ] as const;
 

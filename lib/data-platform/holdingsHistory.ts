@@ -210,6 +210,59 @@ async function fetchGlobalEtfHoldingsFallback(etfId: string): Promise<{ asOfDate
 // （見上面fetchGlobalEtfHoldingsFallback的註解），不是巧合，是這條管線目前唯一的落地位置。
 // 只在`holdings`跟`etf_holdings`都沒有資料時才退回這張表（跟etf_holdings fallback同一順序
 // 原則：有更完整來源優先，這張表本質上就是「只有前十大」，排最後）。
+// 2026-11-28（使用者驗收回報：00992B前十大債券顯示原始識別碼「GEO101/404/15/31」看不懂）：
+// lib/etf-holdings-partial.js（tw-data-updater）的註解已經VERIFIED這個格式——Bloomberg式
+// 債券代碼「發行機構代碼＋票面利率(分數表示)＋到期日MM/DD/YY」去掉所有空格直接接在一起：
+// "GEO 10 1/4 04/15/31"（GEO Group，票面利率10又1/4%=10.25%，2031/04/15到期）去空格後變成
+// "GEO" + "10" + "1/4" + "04/15/31" = "GEO101/404/15/31"。只有這一個已知真實範例可以核對，
+// 無法保證對所有債券都成立（例如票面利率是整數、沒有分數部分的情況），所以這裡做保守解析：
+// 每一步都驗證數值落在合理範圍才採用解析結果，驗證不過就回null，呼叫端原樣顯示識別碼，不
+// 強行套用可能誤判的格式。
+function parseBondIdentifier(id: string): { issuerTicker: string; couponPct: number; maturityIso: string } | null {
+  const tickerMatch = id.match(/^([A-Z]+)(.+)$/);
+  if (!tickerMatch) return null;
+  const [, issuerTicker, rest] = tickerMatch;
+  const parts = rest.split("/");
+  if (parts.length < 3) return null;
+  const yy = parts[parts.length - 1];
+  const dd = parts[parts.length - 2];
+  if (!/^\d{2}$/.test(yy) || !/^\d{2}$/.test(dd)) return null;
+  const ddNum = Number(dd);
+  if (ddNum < 1 || ddNum > 31) return null;
+
+  let couponPct: number;
+  let mm: string;
+  if (parts.length === 3) {
+    // 整數票面利率，沒有分數部分：剩一段（coupon數字+月份兩位數接在一起）
+    const seg = parts[0];
+    if (seg.length < 3) return null;
+    mm = seg.slice(-2);
+    const couponDigits = seg.slice(0, -2);
+    if (!/^\d+$/.test(couponDigits)) return null;
+    couponPct = Number(couponDigits);
+  } else if (parts.length === 4) {
+    // 分數票面利率（例如10 1/4%）：第一段=整數部分+分子，第二段=分母+月份兩位數
+    const segA = parts[0], segB = parts[1];
+    if (segB.length < 3 || segA.length < 2) return null;
+    mm = segB.slice(-2);
+    const denomStr = segB.slice(0, -2);
+    const numeratorStr = segA.slice(-1);
+    const wholeStr = segA.slice(0, -1);
+    if (!/^[1-9]$/.test(denomStr) || !/^\d$/.test(numeratorStr) || !/^\d+$/.test(wholeStr)) return null;
+    const denom = Number(denomStr), numerator = Number(numeratorStr);
+    if (numerator >= denom) return null;
+    couponPct = Number(wholeStr) + numerator / denom;
+  } else {
+    return null;
+  }
+  const mmNum = Number(mm);
+  if (!/^\d{2}$/.test(mm) || mmNum < 1 || mmNum > 12) return null;
+  if (couponPct <= 0 || couponPct > 30) return null; // 合理利率範圍，排除明顯誤判
+
+  const maturityIso = `20${yy}-${mm}-${dd}`;
+  return { issuerTicker, couponPct, maturityIso };
+}
+
 async function fetchTopHoldingsPartialFallback(etfId: string): Promise<{ asOfDate: string | null; rows: HoldingRow[]; source: string; disclosedCoveragePct: number | null } | null> {
   const rows = await prisma.$queryRawUnsafe<Array<{
     disclosure_month: string; bond_identifier: string | null; bond_name: string | null; weight_pct: string | null; disclosed_coverage_pct: string | null;
@@ -227,11 +280,18 @@ async function fetchTopHoldingsPartialFallback(etfId: string): Promise<{ asOfDat
   // separate descriptive name, e.g. 00992B's rows) -- HoldingRow.name is typed as a non-null
   // string and displayHoldingName() on the app side calls string methods on it directly, so a raw
   // null here would crash the holdings tab at render time, not just display oddly.
-  const mapped: HoldingRow[] = latestRows.map((r) => ({
-    key: r.bond_identifier ?? r.bond_name ?? "",
-    name: r.bond_name ?? r.bond_identifier ?? "（無名稱）", nameZh: null, ticker: r.bond_identifier,
-    weightPct: r.weight_pct == null ? 0 : Number(r.weight_pct), sector: null, country: null,
-  }));
+  const mapped: HoldingRow[] = latestRows.map((r) => {
+    const parsed = r.bond_identifier ? parseBondIdentifier(r.bond_identifier) : null;
+    const name = r.bond_name
+      ?? (parsed ? `${parsed.issuerTicker} ${parsed.couponPct}% ${parsed.maturityIso.replace(/-/g, "/")}（依識別碼推算，請以官方月報為準）` : null)
+      ?? r.bond_identifier
+      ?? "（無名稱）";
+    return {
+      key: r.bond_identifier ?? r.bond_name ?? "",
+      name, nameZh: null, ticker: r.bond_identifier,
+      weightPct: r.weight_pct == null ? 0 : Number(r.weight_pct), sector: null, country: null,
+    };
+  });
   const coveragePct = latestRows[0]?.disclosed_coverage_pct == null ? null : Number(latestRows[0].disclosed_coverage_pct);
   return { asOfDate: latestMonth, rows: mapped, source: "ETF_TOP_HOLDINGS_PARTIAL_DISCLOSURE", disclosedCoveragePct: coveragePct };
 }
