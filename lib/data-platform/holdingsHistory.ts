@@ -17,6 +17,13 @@ export type HoldingRow = {
   weightPct: number;
   sector: string | null;
   country: string | null;
+  // 2026-11-29（ChatGPT最終審查第6項）: 債券列三行顯示（發行機構/票面利率/到期日）需要結構化
+  // 欄位，不能只靠已經拼成一句話的`name`（App端沒辦法安全地把一整句字串拆回三段）。只有成功從
+  // bond_identifier解析出結構（parseBondIdentifier非null）才會填這三個欄位；bond_name本身就是
+  // 完整名稱、或解析失敗只剩原始代碼可用時，這三個欄位是null——App端用null判斷要不要分三行。
+  bondIssuerTicker?: string | null;
+  bondCouponPct?: number | null;
+  bondMaturityDate?: string | null;
 };
 
 // One snapshot's full row set for a product, honestly reporting which source produced it. `source`
@@ -290,6 +297,12 @@ async function fetchTopHoldingsPartialFallback(etfId: string): Promise<{ asOfDat
       key: r.bond_identifier ?? r.bond_name ?? "",
       name, nameZh: null, ticker: r.bond_identifier,
       weightPct: r.weight_pct == null ? 0 : Number(r.weight_pct), sector: null, country: null,
+      // 只有bond_name本身是null（代表這個名稱是我們從識別碼推算出來的，不是官方給的完整名稱）
+      // 且parsed成功時才填——bond_name非null時代表官方/來源本身就有提供名稱，不應該被我們拆解
+      // 的結構覆蓋過去。
+      bondIssuerTicker: r.bond_name ? null : (parsed?.issuerTicker ?? null),
+      bondCouponPct: r.bond_name ? null : (parsed?.couponPct ?? null),
+      bondMaturityDate: r.bond_name ? null : (parsed?.maturityIso ?? null),
     };
   });
   const coveragePct = latestRows[0]?.disclosed_coverage_pct == null ? null : Number(latestRows[0].disclosed_coverage_pct);

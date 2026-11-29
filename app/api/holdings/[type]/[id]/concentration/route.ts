@@ -41,7 +41,10 @@ export async function GET(_req: Request, context: RouteContext<"/api/holdings/[t
     // 看起來像「這就是前20大集中度」，誤導——改成持股檔數不滿20檔時top20Pct回null，呼叫端
     // formatPct(null)顯示「—」。
     top10Pct: sum(sorted.slice(0, 10)), top20Pct: sorted.length >= 20 ? sum(sorted.slice(0, 20)) : null,
-    largestHolding: sorted[0] ? { key: sorted[0].key, ticker: sorted[0].ticker, name: sorted[0].name, nameZh: sorted[0].nameZh, weightPct: sorted[0].weightPct } : null,
+    largestHolding: sorted[0] ? {
+      key: sorted[0].key, ticker: sorted[0].ticker, name: sorted[0].name, nameZh: sorted[0].nameZh, weightPct: sorted[0].weightPct,
+      bondIssuerTicker: sorted[0].bondIssuerTicker ?? undefined, bondCouponPct: sorted[0].bondCouponPct ?? undefined, bondMaturityDate: sorted[0].bondMaturityDate ?? undefined,
+    } : null,
     sectorConcentration: bucketBy(sorted, "sector"), countryConcentration: bucketBy(sorted, "country"),
   }, { headers });
 }
