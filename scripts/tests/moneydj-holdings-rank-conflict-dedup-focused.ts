@@ -39,11 +39,12 @@ async function main() {
         created_at timestamptz DEFAULT now()
       )
     `);
-    // 這就是本輪在moneydjFundDisclosure.ts加的新unique index（SQL提案裡要正式建立的那個）。
+    // 這就是本輪在moneydjFundDisclosure.ts加的新unique index——2026-11-29使用者審過的
+    // REVIEWED.sql版本改成一般（無WHERE條件）的unique index，不是partial index，這裡跟著改，
+    // 確保測試貼的是真的會被執行的那個索引定義。
     await client.query(`
       CREATE UNIQUE INDEX holdings_fund_source_filing_rank_key_tmp
       ON holdings (fund_id, source, filing_id, rank)
-      WHERE fund_id IS NOT NULL AND source IS NOT NULL AND filing_id IS NOT NULL
     `);
 
     const fundId = "11111111-1111-1111-1111-111111111111";
@@ -55,7 +56,7 @@ async function main() {
         (id, asset_type, fund_id, share_class_id, as_of_date, rank, holding_name, holding_code,
          weight, security_id, source, source_record_id, filing_id, weight_method, country, created_at)
       VALUES (gen_random_uuid(), 'FUND', $1, $2, $3::date, $4, $5, NULL, $6, NULL, $7, $8, $9, $10, $11, CURRENT_TIMESTAMP)
-      ON CONFLICT (fund_id, source, filing_id, rank) WHERE fund_id IS NOT NULL AND source IS NOT NULL AND filing_id IS NOT NULL
+      ON CONFLICT (fund_id, source, filing_id, rank)
       DO UPDATE SET holding_name = EXCLUDED.holding_name, source_record_id = EXCLUDED.source_record_id,
                     weight = EXCLUDED.weight, weight_method = EXCLUDED.weight_method, country = EXCLUDED.country
     `;

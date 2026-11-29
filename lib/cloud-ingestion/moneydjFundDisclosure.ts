@@ -272,7 +272,7 @@ export async function persistMoneydjDisclosure(
              (id, asset_type, fund_id, share_class_id, as_of_date, rank, holding_name, holding_code,
               weight, security_id, source, source_record_id, filing_id, weight_method, country, created_at)
            VALUES (gen_random_uuid(), 'FUND', $1, $2, $3::date, $4, $5, NULL, $6, NULL, $7, $8, $9, $10, $11, CURRENT_TIMESTAMP)
-           ON CONFLICT (fund_id, source, filing_id, rank) WHERE fund_id IS NOT NULL AND source IS NOT NULL AND filing_id IS NOT NULL
+           ON CONFLICT (fund_id, source, filing_id, rank)
            DO UPDATE SET holding_name = EXCLUDED.holding_name, source_record_id = EXCLUDED.source_record_id,
                          weight = EXCLUDED.weight, weight_method = EXCLUDED.weight_method, country = EXCLUDED.country`,
           fundId,
@@ -349,7 +349,7 @@ export async function persistMoneydjDisclosureBatch(
                (id, asset_type, fund_id, share_class_id, as_of_date, rank, holding_name, holding_code,
                 weight, security_id, source, source_record_id, filing_id, weight_method, country, created_at)
              VALUES (gen_random_uuid(), 'FUND', $1, $2, $3::date, $4, $5, NULL, $6, NULL, $7, $8, $9, $10, $11, CURRENT_TIMESTAMP)
-             ON CONFLICT (fund_id, source, filing_id, rank) WHERE fund_id IS NOT NULL AND source IS NOT NULL AND filing_id IS NOT NULL
+             ON CONFLICT (fund_id, source, filing_id, rank)
              DO UPDATE SET holding_name = EXCLUDED.holding_name, source_record_id = EXCLUDED.source_record_id,
                            weight = EXCLUDED.weight, weight_method = EXCLUDED.weight_method, country = EXCLUDED.country`,
             item.fundId,
