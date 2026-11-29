@@ -14,7 +14,16 @@
 import { prisma } from "@/lib/prisma";
 import { getTwoLatestSnapshots, coverageDepthOf } from "@/lib/data-platform/holdingsHistory";
 
-const CACHE_FRESHNESS_MS = 24 * 60 * 60 * 1000;
+// 2026-11-29（使用者核准，上架前必修：這支API每次都要5~6秒）: VERIFIED production——
+// active_etf_daily_changes_cache確實存在且有資料，但computed_at卡在2026-11-27 16:51（週五），
+// 因為背後重算的排程stock-yahoo-hk-profile只在平日(1-5)*/10分鐘跑一次（vercel.json），週末
+// 完全不會執行。原本24小時的新鮮度門檻，過了週五晚上就整個週末判定為「過期」，每一次請求都
+// 退回即時全量計算（每檔主動ETF各自查一次getTwoLatestSnapshots，約20幾檔，才會變成5~6秒）。
+// 這不是資料內容的問題——ETF官方持股快照本來就是以交易日為單位，週末本來就不會有新的揭露，
+// 週五算出來的結果在週末繼續拿來用完全正確，不是顯示「舊資料」。改成4天（涵蓋一般三天連假+
+// 週末），平日排程still每10分鐘重算一次（快取實際年齡通常<10分鐘），只有排程真的斷超過4天
+// （比一般週末/國定連假更長）才會退回即時計算，不會悄悄隱藏真正的排程故障。
+const CACHE_FRESHNESS_MS = 4 * 24 * 60 * 60 * 1000;
 
 export async function computeActiveEtfDailyChanges(codeFilter: string | null) {
   const etfs = await prisma.$queryRawUnsafe<Array<{ id: string; code: string; name: string }>>(
