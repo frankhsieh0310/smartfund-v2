@@ -2,6 +2,7 @@
 // unit-testable with a mock QueryFn, same convention as every other pipeline this session).
 import { lastScheduledOccurrence } from "./scheduleRegistry";
 import { ISO_4217_CURRENCY_CODES } from "../tdcc-currency-map";
+import { KNOWN_UNRESOLVABLE_FUND_IDS } from "../known-fund-exceptions.ts";
 
 export type QueryFn = (sql: string, params: any[]) => Promise<any[]>;
 
@@ -638,9 +639,10 @@ const FROZEN_FUND_STALE_DAYS = 180;
 // 「核心母體覆蓋率」的分母跟每日缺口清單之外，不再每天觸發紅燈——但不是靜默刪除：route.ts
 // 的每週一彙總會再提醒一次目前狀態，真的哪天查到代碼解決了，提醒會自然消失。
 // 只排除這一檔USD級別本身——SGD/其他計價級別如果出現同類問題要另外個案核准，不自動套用。
-export const CORE_UNIVERSE_FUND_KNOWN_EXCEPTION_IDS: ReadonlySet<string> = new Set([
-  "2cd4c4c8-32b7-4cea-8ad0-bb43730e6de5", // 新加坡大華黃金及綜合基金(美元)
-]);
+// 2026-11-29：改從 lib/known-fund-exceptions.ts 這份共用清單讀取——lib/offshore-nav-sync/
+// discoverMapping.ts的每日Yahoo mapping重建也要排除同一批基金（否則手動移除的壞mapping會被
+// discovery重新加回去），兩處共用同一份清單才不會各自維護、顧此失彼。
+export const CORE_UNIVERSE_FUND_KNOWN_EXCEPTION_IDS: ReadonlySet<string> = KNOWN_UNRESOLVABLE_FUND_IDS;
 function knownExceptionExclusionSql(column: string): string {
   const ids = [...CORE_UNIVERSE_FUND_KNOWN_EXCEPTION_IDS];
   if (ids.length === 0) return "";

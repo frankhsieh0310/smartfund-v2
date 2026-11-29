@@ -15,6 +15,7 @@
 // details for evidence, not silently dropped.
 import type { QueryFn } from "./mapping";
 import type { OffshoreMappingEntry } from "./types";
+import { KNOWN_UNRESOLVABLE_FUND_IDS } from "../known-fund-exceptions.ts";
 
 export type UnresolvedOffshoreFund = {
   fundId: string;
@@ -89,7 +90,15 @@ export async function discoverNewMappings(
   // 說明。這裡只是「跳過今天試過的」，不改變任何既有的exact-name比對規則本身。
   const candidates = (await findUnmappedTdccOffshoreFunds(query, mappedIds))
     .filter((c) => !alreadyTriedToday.has(c.fundId))
-    .filter((c) => !PERMANENTLY_EXCLUDED_FROM_DISCOVERY.has(c.fundId));
+    .filter((c) => !PERMANENTLY_EXCLUDED_FROM_DISCOVERY.has(c.fundId))
+    // 2026-11-29（使用者核准，新加坡大華黃金及綜合基金重複被discovery加回根因修正）: 使用者
+    // 手動把這檔基金從Yahoo mapping移除後，下一輪discovery又把它當成「還沒mapping過的候選」
+    // 重新搜尋、寫回去——這份共用清單（lib/known-fund-exceptions.ts）裡是VERIFIED查無任何
+    // 可用代碼/即時來源、已經改由集保官方CSV更新的基金，根本不該進入Yahoo mapping discovery
+    // 的候選池。跟上面PERMANENTLY_EXCLUDED_FROM_DISCOVERY（Yahoo exact match指向錯誤id）是
+    // 不同原因、但同一種「discovery每輪都會把手動移除的壞mapping重新加回去」症狀，用同一個
+    // filter模式處理。
+    .filter((c) => !KNOWN_UNRESOLVABLE_FUND_IDS.has(c.fundId));
   const discovered: OffshoreMappingEntry[] = [];
   const unresolved: UnresolvedOffshoreFund[] = [];
   const attemptedThisRun: string[] = [];
