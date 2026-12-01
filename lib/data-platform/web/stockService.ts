@@ -29,7 +29,7 @@ async function resolveStockId(key: string): Promise<string | null> {
       WHERE id::text = $1 OR lower(yahoo_symbol) = lower($1) OR lower(ticker) = lower($1)
       ORDER BY
         (lower(yahoo_symbol) = lower($1)) DESC,
-        ${hasSuffix ? "0" : "(yahoo_symbol !~ '\\.')"} DESC,
+        ${hasSuffix ? "(1 = 0)" : "(yahoo_symbol !~ '\\.')"} DESC,
         is_active DESC
       LIMIT 1`,
     key,
