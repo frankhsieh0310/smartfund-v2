@@ -158,7 +158,7 @@ export async function GET(request: Request) {
                     source_key, created_at, updated_at, snapshot_id, canonical_filing_id, issuer_name, title_of_class,
                     cusip, share_or_principal_type, put_call, investment_discretion, other_manager, voting_authority_sole,
                     voting_authority_shared, voting_authority_none, source_row_id, portfolio_weight, verification_status, quality_status)
-                 VALUES (gen_random_uuid()::text, $1, $2, NULL, $3::date, $4, $5, 'SEC EDGAR 13F', $6,
+                 VALUES (gen_random_uuid(), $1, $2, NULL, $3::date, $4, $5, 'SEC EDGAR 13F', $6,
                          $7, NOW(), NOW(), $8, $9, $10, $11,
                          $12, $13, $14, $15, $16, $17,
                          $18, $19, $20, $21, 'VERIFIED_OFFICIAL', 'SOURCE_ROW_COMPLETE')`,
