@@ -13,7 +13,7 @@ import { isAuthorizedCron, unauthorizedCron } from "@/lib/cron/authorize";
 import { prisma } from "@/lib/prisma";
 import { beginRun, finishRun, reapStaleRunningRuns, readCheckpoint, writeCheckpoint } from "@/lib/cloud-ingestion/runContext";
 import { check00992BMonthlyReport } from "@/lib/daily-health-report/checkJkoamMonthlyReport";
-import { checkPipelineRunLog, checkMoneydjParseFailures, evaluateFreshness, checkEtfDataSourceGap, evaluateYahooTwReturnConsistency, evaluateFredCommodityConsistency, evaluateTdccDividendConsistency, checkCommodityTechnicalCoverage, checkFundPerformanceCoverage, checkEtfPerformanceCoverage, checkEtfHistoryFreshness, checkFundHistoryFreshness, checkCoreUniverseEtfCoverage, checkCoreUniverseFundCoverage, checkCoreUniverseFundGapDetail, checkCoreUniverseEtfGapDetail, checkCoreUniverseFundKnownExceptionStatus, checkActiveEtfOfficialHoldingsCoverage, checkStockTechnicalLag, checkStockTechnicalSevereLag, checkStockTechnicalMarketFailureStreak, checkFundHoldingsLag, checkLocalScheduleReporting, checkCoreUniverseFundCurrencyFormat, evaluateFundCurrencyOfficialConsistency, type QueryFn, type YahooTwReturnSample, type FredCommoditySample, type FundCurrencyOfficialSample, type TdccDividendSample } from "@/lib/daily-health-report/checks";
+import { checkPipelineRunLog, checkMoneydjParseFailures, evaluateFreshness, checkEtfDataSourceGap, evaluateYahooTwReturnConsistency, evaluateFredCommodityConsistency, evaluateTdccDividendConsistency, checkCommodityTechnicalCoverage, checkFundPerformanceCoverage, checkEtfPerformanceCoverage, checkEtfHistoryFreshness, checkFundHistoryFreshness, checkCoreUniverseEtfCoverage, checkCoreUniverseFundCoverage, checkCoreUniverseFundGapDetail, checkCoreUniverseEtfGapDetail, checkCoreUniverseFundKnownExceptionStatus, checkActiveEtfOfficialHoldingsCoverage, checkStockTechnicalLag, checkStockTechnicalSevereLag, checkStockTechnicalMarketFailureStreak, checkFundHoldingsLag, checkLocalScheduleReporting, checkCoreUniverseFundCurrencyFormat, evaluateFundCurrencyOfficialConsistency, checkAllJobsSustainedLowSuccessRate, type QueryFn, type YahooTwReturnSample, type FredCommoditySample, type FundCurrencyOfficialSample, type TdccDividendSample } from "@/lib/daily-health-report/checks";
 import { fetchTdccOffshoreDividendCsv, SOURCE as TDCC_DIVIDEND_SOURCE } from "@/lib/cron/offshoreDividendTdccSync";
 import { fetchTdccNavCsv, parseTdccNavCsv, parseTdccNavCsvRows, indexByCodeAcrossAgents, type TdccNavRow } from "@/lib/offshore-nav-sync/tdccBatchSource";
 import { mapTdccCurrencyToIso, isValidIsoCurrency } from "@/lib/tdcc-currency-map";
@@ -217,6 +217,12 @@ export async function GET(request: Request) {
   const reapedStaleRuns = await reapStaleRunningRuns(15);
 
   const pipelineHealth = await Promise.all(RUN_LOG_PIPELINES.map((j) => checkPipelineRunLog(query, j)));
+
+  // 2026-12-01（功能與數據完整度總盤點 第7項）: 上面checkPipelineRunLog只檢查RUN_LOG_PIPELINES
+  // 手動清單裡的job，清單外的job不管成功率多低都不會被抓到（例如france-yahoo-daily單次執行
+  // 9661筆只成功69筆、status照樣回報COMPLETED）。這支掃全部job_id、用「持續多次執行失敗率都
+  // 偏高」當異常條件，不是單次意外。
+  const jobSuccessRateAnomalies = await checkAllJobsSustainedLowSuccessRate(query);
 
   // 2026-10-19（使用者核准）: checkPipelineRunLog's benign-error check only ever looks at the first
   // sampled failure per run; this reads the full sample_failures array across the 24h window and
@@ -966,6 +972,14 @@ export async function GET(request: Request) {
     ...pipelineHealth.filter((p) => p.anomaly).map((p) => p.externalBlock
       ? { type: "PIPELINE", category: "EXTERNAL_DELAY" as const, jobId: p.jobId, reasons: p.anomalyReasons, externalBlockReason: p.externalBlock.reason, lastBlockedAt: p.externalBlock.lastBlockedAt, consecutiveDaysBlocked: p.externalBlock.consecutiveDaysBlocked }
       : { type: "PIPELINE", category: SYSTEM_CATEGORY, jobId: p.jobId, reasons: p.anomalyReasons }),
+    // 2026-12-01（功能與數據完整度總盤點 第7項）: 跟上面checkPipelineRunLog是互補、不是取代——
+    // 上面只查RUN_LOG_PIPELINES手動清單裡的job，這裡是全部job_id通用的「持續多次失敗率偏高」
+    // 掃描，兩者可能同時列出同一個job（代表這個job兩邊都確認異常），不去重，讓使用者看到完整
+    // 證據。
+    ...jobSuccessRateAnomalies.map((a) => ({
+      type: "JOB_SUSTAINED_LOW_SUCCESS_RATE", category: SYSTEM_CATEGORY, jobId: a.jobId,
+      windowRuns: a.windowRuns, avgSuccessRatePct: a.avgSuccessRatePct, worstRunSuccessRatePct: a.worstRunSuccessRatePct, lastRunAt: a.lastRunAt,
+    })),
     ...[stockFreshness, domesticFundFreshness, fxMetricsFreshness, moneyMarketFreshness, globalIndexFreshness].filter((f) => f.anomaly).map((f) => ({ type: "FRESHNESS", category: SYSTEM_CATEGORY, label: f.label, reason: f.anomalyReason })),
     ...(etfDataSourceGap.anomaly ? [{ type: "ETF_DATA_SOURCE_GAP", category: SYSTEM_CATEGORY, newCodes: etfDataSourceGap.newCodes }] : []),
     ...(decommissionedJobReactivated ? [{ type: "OUT_OF_SCOPE_JOB_REACTIVATED", category: SYSTEM_CATEGORY, rows: decommissionedRows }] : []),

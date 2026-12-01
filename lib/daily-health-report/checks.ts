@@ -1284,3 +1284,83 @@ export async function checkActiveEtfOfficialHoldingsCoverage(query: QueryFn, sta
     .map((r) => ({ code: r.code, name: r.name, provider: r.provider, lastDataDate: r.last_data_date ?? null }));
   return { checkedCount: rows.length, missingOrStale, anomaly: missingOrStale.length > 0 };
 }
+
+// 2026-12-01（功能與數據完整度總盤點 第7項）: checkPipelineRunLog只檢查RUN_LOG_PIPELINES這份
+// 手動列出的job_id清單，不在清單裡的job不管實際成功率多低（例如france-yahoo-daily單次執行
+// 9661筆裡只成功69筆、status卻照樣回報COMPLETED，因為scheduler的status欄位只代表「有跑完
+// 沒當機」，不代表資料真的抓到），一律不會被health report抓到。這支函式不靠手動清單，直接掃
+// production_scheduler_runs裡全部job_id，用「持續多次執行成功率都偏低」當異常條件（不是單次
+// 意外），避免太敏感：
+//   - 只看attempted筆數夠大的run（太小筆數的run雜訊大，例如只試1、2筆）
+//   - 時間窗內至少要有minRunsInWindow次這種run才開始判斷（剛上線、資料量還很小的job不會誤報）
+//   - 平均成功率低於門檻，且窗內多數（預設60%以上）的run都在門檻以下才算「持續」異常，單次
+//     意外的低成功率不會觸發
+export type JobSuccessRateAnomaly = {
+  jobId: string;
+  windowRuns: number;
+  avgSuccessRatePct: number;
+  worstRunSuccessRatePct: number;
+  lastRunAt: string | null;
+};
+
+export async function checkAllJobsSustainedLowSuccessRate(
+  query: QueryFn,
+  opts: { windowDays?: number; minRunsInWindow?: number; successRateThresholdPct?: number; minAttemptedPerRun?: number } = {},
+): Promise<JobSuccessRateAnomaly[]> {
+  const windowDays = opts.windowDays ?? 7;
+  const minRunsInWindow = opts.minRunsInWindow ?? 3;
+  const successRateThresholdPct = opts.successRateThresholdPct ?? 50;
+  const minAttemptedPerRun = opts.minAttemptedPerRun ?? 5;
+
+  const rows = await query(
+    `SELECT job_id, attempted, failed, started_at
+       FROM production_scheduler_runs
+      WHERE started_at > now() - ($1 || ' days')::interval
+        AND attempted >= $2
+      ORDER BY job_id, started_at DESC`,
+    [windowDays, minAttemptedPerRun],
+  );
+
+  // 2026-12-01修正（第二版）: 原本用completed/attempted當成功率，但很多job的completed語意是
+  // 「真的有新資料寫入」，攤銷到「掃過一輪、剛好今天沒有新資料」這種完全正常的情況（例如
+  // OFFSHORE_NAV_TDCC_SYNC官方今天沒更新、CONSENSUS_LIVE_INGEST大多數候選本來就不會被分類），
+  // 這些completed天生就會偏低，不是故障，用completed/attempted會把一堆健康的job也標記異常。
+  // 真正可靠、跨job語意一致的異常訊號是failed（VERIFIED：france-yahoo-daily failed/attempted
+  // 91.7%、CLOUD_YAHOO_FUNDAMENTALS_REFRESH failed/attempted 100%，兩個都是已知真正故障的
+  // job；OFFSHORE_NAV_TDCC_SYNC、CONSENSUS_LIVE_INGEST這些健康的job failed永遠是0）。改成
+  // failed/attempted（失敗率），而不是completed/attempted（完成率）。
+  const byJob = new Map<string, Array<{ attempted: number; failed: number; startedAt: string }>>();
+  for (const r of rows) {
+    const list = byJob.get(r.job_id) ?? [];
+    list.push({
+      attempted: Number(r.attempted),
+      failed: Number(r.failed),
+      startedAt: r.started_at,
+    });
+    byJob.set(r.job_id, list);
+  }
+
+  const anomalies: JobSuccessRateAnomaly[] = [];
+  for (const [jobId, runsRaw] of byJob) {
+    // 2026-12-01（第三版修正）: VERIFIED有些job（例如ETF_PREMIUM_DISCOUNT_SYNC）的failed欄位
+    // 是跨run累積計數，不是「這次run失敗幾筆」——該job某次run attempted=358、completed=358
+    // （這次run全部成功），但failed卻記錄著5118（遠大於attempted，是歷史累積值），直接拿來算
+    // 失敗率會得出荒謬的負成功率、誤判成異常。failed > attempted本身就是不可信任這個run的
+    // failed欄位的訊號，直接排除這種run，不納入判斷，避免被單一job自己的計數慣例誤導。
+    const runs = runsRaw.filter((r) => r.failed <= r.attempted);
+    if (runs.length < minRunsInWindow) continue;
+    const successRates = runs.map((r) => (r.attempted > 0 ? (1 - r.failed / r.attempted) * 100 : 100));
+    const avg = successRates.reduce((a, b) => a + b, 0) / successRates.length;
+    const belowThresholdCount = successRates.filter((r) => r < successRateThresholdPct).length;
+    if (avg < successRateThresholdPct && belowThresholdCount >= Math.ceil(runs.length * 0.6)) {
+      anomalies.push({
+        jobId,
+        windowRuns: runs.length,
+        avgSuccessRatePct: Math.round(avg * 10) / 10,
+        worstRunSuccessRatePct: Math.round(Math.min(...successRates) * 10) / 10,
+        lastRunAt: runs[0]?.startedAt ?? null,
+      });
+    }
+  }
+  return anomalies.sort((a, b) => a.avgSuccessRatePct - b.avgSuccessRatePct);
+}
