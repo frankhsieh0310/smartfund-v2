@@ -29,6 +29,9 @@
 //     series daily sync (job_id=macro-production-daily，含5檔FRED公債殖利率DGS3MO/DGS2/DGS5/
 //     DGS10/DGS30），搬離已停擺的Railway服務，改走同一套lifecycle checkpoint機制
 //     （2026-12-01，功能與數據完整度總盤點 技術決定第1項）。
+//   ?workflow=global-corporate-actions-sync -> globalCorporateActionsSyncCycle: SEC EDGAR XBRL
+//     除權息/分割資料，搬離已停擺、用本機檔案記checkpoint的舊程式（2026-12-01，功能與數據
+//     完整度總盤點 第10項）。
 
 import { isAuthorizedCron, unauthorizedCron } from "@/lib/cron/authorize";
 import { start } from "workflow/api";
@@ -42,6 +45,7 @@ import { fundEnrichRepairCycle } from "@/app/workflows/fund-enrich-repair-cycle"
 import { etfDistributionBackfillCycle } from "@/app/workflows/etf-distribution-backfill-cycle";
 import { stockDividendBackfillCycle } from "@/app/workflows/stock-dividend-backfill-cycle";
 import { productionMacroDailyCycle } from "@/app/workflows/production-macro-daily-cycle";
+import { globalCorporateActionsSyncCycle } from "@/app/workflows/global-corporate-actions-sync-cycle";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -84,6 +88,12 @@ export async function GET(request: Request) {
   }
   else if (which === "production-macro-daily") {
     run = await start(productionMacroDailyCycle, [{}]);
+  }
+  else if (which === "global-corporate-actions-sync") {
+    const qp = new URL(request.url).searchParams;
+    const batch = qp.get("batch") ? Number(qp.get("batch")) : undefined;
+    const maxSlices = qp.get("maxSlices") ? Number(qp.get("maxSlices")) : undefined;
+    run = await start(globalCorporateActionsSyncCycle, [{ batch, maxSlices }]);
   }
   else run = await start(ingestionCycle, [{}]);
 
