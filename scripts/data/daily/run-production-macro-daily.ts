@@ -51,11 +51,18 @@ async function failure(series: Series, error: unknown): Promise<void> {
   await prisma.$executeRawUnsafe("INSERT INTO production_scheduler_failures (job_id, stock_id, symbol, attempts, last_error, error_type, last_attempted_at, next_retry_at, classification, resolved, resolution_reason) VALUES ($1, $2, $3, 1, $4, 'MACRO_PROVIDER_ERROR', NOW(), NOW() + INTERVAL '15 minutes', 'RETRYABLE_FAILURE', FALSE, NULL) ON CONFLICT (job_id, stock_id) DO UPDATE SET attempts = production_scheduler_failures.attempts + 1, last_error = EXCLUDED.last_error, last_attempted_at = NOW(), next_retry_at = EXCLUDED.next_retry_at, resolved = FALSE", JOB_ID, series.id, `${series.provider}:${series.seriesId}`, message);
 }
 
-async function main(): Promise<void> {
-  if (!force && await completedToday()) { console.log(JSON.stringify({ jobId: JOB_ID, status: "SKIPPED_COMPLETED" })); return; }
-  const owner = `macro-daily:${process.env.RAILWAY_DEPLOYMENT_ID ?? process.pid}`;
-  if (!await acquireLifecycleLock(prisma, JOB_ID, owner)) { console.log(JSON.stringify({ jobId: JOB_ID, status: "SKIPPED_LOCKED" })); return; }
+// 2026-12-01（功能與數據完整度總盤點，技術決定第1項：把這組排程搬出已停擺的Railway服務，
+// 改進Vercel cron體系）: main()原本是不設時間上限、一次跑完全部155個series的本機/Railway長
+// 跑程式。Vercel serverless function有maxDuration限制，所以新增一個可選的 deadlineMs，讓
+// Vercel route那邊可以傳入預算，跑到時間到就提前break（既有的checkpoint/resume機制本來就
+// 支援從中斷點接續，不需要新邏輯），回傳是否整批掃完。本機/手動呼叫 main() 不傳 deadlineMs，
+// 行為跟原本完全一樣（deadline=Infinity，不會提前中斷）。
+async function runMacroDailyOnce(opts: { owner: string; deadlineMs?: number } ): Promise<{ status: string; scanComplete: boolean } | { status: "SKIPPED_COMPLETED" | "SKIPPED_LOCKED" }> {
+  const { owner, deadlineMs = Infinity } = opts;
+  if (!force && await completedToday()) { return { status: "SKIPPED_COMPLETED" }; }
+  if (!await acquireLifecycleLock(prisma, JOB_ID, owner)) { return { status: "SKIPPED_LOCKED" }; }
   let runId = "";
+  const startedAt = Date.now();
   try {
     const adapterIds = new Set(await configuredProviders());
     const unfiltered = await prisma.$queryRawUnsafe<Series[]>("SELECT s.id, s.provider, s.series_id AS \"seriesId\", MAX(v.date) AS \"latestDate\" FROM economic_series s LEFT JOIN economic_values v ON v.series_id = s.id WHERE s.enabled = TRUE GROUP BY s.id, s.provider, s.series_id ORDER BY s.provider, s.series_id");
@@ -69,7 +76,9 @@ async function main(): Promise<void> {
     if (resume?.last_symbol && resumeIndex < 0) throw new Error(`RESUME_SYMBOL_NOT_IN_UNIVERSE:${resume.last_symbol}`);
     if (resume) Object.assign(summary, resume.details ?? { attempted: resume.processed, completed: resume.succeeded, failed: resume.failed });
     const selected = resume ? available.slice(resumeIndex + 1) : available;
+    let budgetStopped = false;
     for (let offset = 0; offset < selected.length; offset += CONCURRENCY) {
+      if (Date.now() - startedAt > deadlineMs) { budgetStopped = true; break; }
       const batch = selected.slice(offset, offset + CONCURRENCY);
       const current = batch[0];
       await writeMacroRuntimeStatus({CURRENT_PHASE:"CONTINUOUS_MAX_DEPTH_AND_RELEASE",CURRENT_LAYER:"Latest",CURRENT_TASK:"Incremental",CURRENT_SERIES:current.seriesId,CURRENT_SOURCE:current.provider,PROCESSED:summary.attempted,TOTAL:available.length,COVERAGE:`${summary.completed}/${available.length} adapter-enabled series processed`,RUN_STATE:"RUNNING",PROCESS_ID:process.pid,CHECKPOINT:`${current.provider}:${current.seriesId}`,NEXT:"Fetch only changed/new eligible periods",LATEST_RELEASE_STATUS:"CHECKING_PROVIDER_ELIGIBILITY",VINTAGE_STATUS:"SOURCE_DEPENDENT",CONTINUING:"YES"});
@@ -90,7 +99,9 @@ async function main(): Promise<void> {
             if (existing) updated++; else inserted++;
           }
           await prisma.$executeRawUnsafe("DELETE FROM production_scheduler_failures WHERE job_id = $1 AND stock_id = $2", JOB_ID, series.id);
-          return { attempted: 1, completed: 1, inserted, updated, success: inserted + updated ? 1 : 0, noUpdate: inserted + updated ? 0 : 1, upToProviderLatest: providerLatest && points.at(-1)?.date && day(points.at(-1)!.date) >= day(providerLatest) ? 1 : 0 };
+          const lastPointDay = points.at(-1)?.date ? day(points.at(-1)!.date) : null;
+          const providerLatestDay = providerLatest ? day(providerLatest) : null;
+          return { attempted: 1, completed: 1, inserted, updated, success: inserted + updated ? 1 : 0, noUpdate: inserted + updated ? 0 : 1, upToProviderLatest: lastPointDay !== null && providerLatestDay !== null && lastPointDay >= providerLatestDay ? 1 : 0 };
         } catch (error) {
           if (noNewData(error)) return { attempted: 1, completed: 1, noUpdate: 1 };
           if (blockedAuth(error)) {
@@ -103,11 +114,27 @@ async function main(): Promise<void> {
       outcomes.forEach((outcome) => Object.entries(outcome).forEach(([key, value]) => { (summary as Record<string, number>)[key] = ((summary as Record<string, number>)[key] ?? 0) + (value ?? 0); }));
       if (summary.attempted % CHECKPOINT_EVERY === 0 || offset + batch.length === selected.length) { const last=batch.at(-1)!;await persistLifecycleCheckpoint(prisma, runId, summary, `${last.provider}:${last.seriesId}`); await heartbeatLifecycleLock(prisma, JOB_ID, owner);await writeMacroRuntimeStatus({CURRENT_PHASE:"CONTINUOUS_MAX_DEPTH_AND_RELEASE",CURRENT_LAYER:"Latest",CURRENT_TASK:"Incremental",CURRENT_SERIES:last.seriesId,CURRENT_SOURCE:last.provider,PROCESSED:summary.attempted,TOTAL:available.length,COVERAGE:`${summary.completed}/${available.length} adapter-enabled series processed; ${pending.length} provider constrained`,RUN_STATE:"RUNNING",PROCESS_ID:process.pid,LAST_PROGRESS:`Series ${summary.completed}/${available.length} processed; observations +${summary.inserted}; revised/upserted ${summary.updated}; current ${summary.upToProviderLatest}`,CHECKPOINT:`${last.provider}:${last.seriesId}`,NEXT:"Continue next bounded series batch",LATEST_RELEASE_STATUS:"INCREMENTAL_BATCH_COMPLETE",VINTAGE_STATUS:"SOURCE_DEPENDENT",CONTINUING:"YES",progressChanged:true}); }
     }
+    if (budgetStopped) {
+      // 時間預算到了但還沒掃完全部series——不呼叫completeLifecycleRun（run留在IN_PROGRESS），
+      // 讓下一次呼叫的loadLifecycleResumeCheckpoint()自然從剛剛持久化的checkpoint接續，不需要
+      // 新的續跑邏輯。這裡只回傳現況，不算失敗也不算完成。
+      return { status: "BUDGET_STOPPED", scanComplete: false };
+    }
     const validation = { status: summary.attempted === available.length && summary.attempted === summary.completed + summary.failed ? "PASS" : "FAIL", universe: all.length, adapterUniverse: available.length, providerPending: pending.map((series) => ({ provider: series.provider, seriesId: series.seriesId })), freshness: { policy: "PROVIDER_LATEST_AVAILABLE", upToProviderLatest: summary.upToProviderLatest }, source: "OFFICIAL_PROVIDER_ADAPTERS", summaryType: "DAILY_SUMMARY" };
     await completeLifecycleRun(prisma, runId, summary, null, validation);
-    console.log(JSON.stringify({ jobId: JOB_ID, status: validation.status, ...summary, providerPending: pending.length }, null, 2));
+    return { status: validation.status, scanComplete: true };
   } catch (error) { if (runId) await failLifecycleRun(prisma, runId, error); throw error; }
   finally { await releaseLifecycleLock(prisma, JOB_ID, owner); }
 }
 
-main().catch((error: unknown) => { console.error(error); process.exitCode = 1; }).finally(async () => prisma.$disconnect());
+async function main(): Promise<void> {
+  const owner = `macro-daily:${process.env.RAILWAY_DEPLOYMENT_ID ?? process.pid}`;
+  const result = await runMacroDailyOnce({ owner });
+  console.log(JSON.stringify({ jobId: JOB_ID, ...result }, null, 2));
+}
+
+export { runMacroDailyOnce, JOB_ID };
+
+if (process.argv[1] && process.argv[1].endsWith("run-production-macro-daily.ts")) {
+  main().catch((error: unknown) => { console.error(error); process.exitCode = 1; }).finally(async () => prisma.$disconnect());
+}

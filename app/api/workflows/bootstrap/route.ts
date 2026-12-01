@@ -25,6 +25,10 @@
 //   ?workflow=yahoo-stock-dividend-backfill -> stockDividendBackfillCycle: same pattern as the ETF
 //     distribution backfill above, but for individual stocks (job_id=YAHOO_STOCK_DIVIDEND_BACKFILL),
 //     writing to the new stock_distribution_events table (2026-12-01, 功能與數據完整度總盤點 B6).
+//   ?workflow=production-macro-daily -> productionMacroDailyCycle: FRED/ECB/IMF/OECD/World Bank macro
+//     series daily sync (job_id=macro-production-daily，含5檔FRED公債殖利率DGS3MO/DGS2/DGS5/
+//     DGS10/DGS30），搬離已停擺的Railway服務，改走同一套lifecycle checkpoint機制
+//     （2026-12-01，功能與數據完整度總盤點 技術決定第1項）。
 
 import { isAuthorizedCron, unauthorizedCron } from "@/lib/cron/authorize";
 import { start } from "workflow/api";
@@ -37,6 +41,7 @@ import { fundFullSweepCycle } from "@/app/workflows/fund-full-sweep-cycle";
 import { fundEnrichRepairCycle } from "@/app/workflows/fund-enrich-repair-cycle";
 import { etfDistributionBackfillCycle } from "@/app/workflows/etf-distribution-backfill-cycle";
 import { stockDividendBackfillCycle } from "@/app/workflows/stock-dividend-backfill-cycle";
+import { productionMacroDailyCycle } from "@/app/workflows/production-macro-daily-cycle";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -76,6 +81,9 @@ export async function GET(request: Request) {
     const batch = qp.get("batch") ? Number(qp.get("batch")) : undefined;
     const maxSlices = qp.get("maxSlices") ? Number(qp.get("maxSlices")) : undefined;
     run = await start(stockDividendBackfillCycle, [{ batch, maxSlices }]);
+  }
+  else if (which === "production-macro-daily") {
+    run = await start(productionMacroDailyCycle, [{}]);
   }
   else run = await start(ingestionCycle, [{}]);
 

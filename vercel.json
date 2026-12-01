@@ -65,6 +65,10 @@
       "schedule": "0 6 * * 0"
     },
     {
+      "path": "/api/workflows/bootstrap?workflow=production-macro-daily",
+      "schedule": "0 11 * * *"
+    },
+    {
       "path": "/api/cron/yahoo-tw-dividend-yield",
       "schedule": "45 3 * * *"
     },
