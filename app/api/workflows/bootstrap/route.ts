@@ -22,6 +22,9 @@
 //   ?workflow=yahoo-etf-distribution-backfill -> etfDistributionBackfillCycle: loops the bounded
 //     dividend-only backfill endpoint (job_id=YAHOO_ETF_DISTRIBUTION_BACKFILL) for ETFs the full sweep
 //     already priced but never captured distribution history for. Independent of the full sweep.
+//   ?workflow=yahoo-stock-dividend-backfill -> stockDividendBackfillCycle: same pattern as the ETF
+//     distribution backfill above, but for individual stocks (job_id=YAHOO_STOCK_DIVIDEND_BACKFILL),
+//     writing to the new stock_distribution_events table (2026-12-01, 功能與數據完整度總盤點 B6).
 
 import { isAuthorizedCron, unauthorizedCron } from "@/lib/cron/authorize";
 import { start } from "workflow/api";
@@ -33,6 +36,7 @@ import { etfEnrichRepairCycle } from "@/app/workflows/etf-enrich-repair-cycle";
 import { fundFullSweepCycle } from "@/app/workflows/fund-full-sweep-cycle";
 import { fundEnrichRepairCycle } from "@/app/workflows/fund-enrich-repair-cycle";
 import { etfDistributionBackfillCycle } from "@/app/workflows/etf-distribution-backfill-cycle";
+import { stockDividendBackfillCycle } from "@/app/workflows/stock-dividend-backfill-cycle";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -66,6 +70,12 @@ export async function GET(request: Request) {
     const batch = qp.get("batch") ? Number(qp.get("batch")) : undefined;
     const maxSlices = qp.get("maxSlices") ? Number(qp.get("maxSlices")) : undefined;
     run = await start(etfDistributionBackfillCycle, [{ batch, maxSlices }]);
+  }
+  else if (which === "yahoo-stock-dividend-backfill") {
+    const qp = new URL(request.url).searchParams;
+    const batch = qp.get("batch") ? Number(qp.get("batch")) : undefined;
+    const maxSlices = qp.get("maxSlices") ? Number(qp.get("maxSlices")) : undefined;
+    run = await start(stockDividendBackfillCycle, [{ batch, maxSlices }]);
   }
   else run = await start(ingestionCycle, [{}]);
 
