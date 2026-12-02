@@ -17,6 +17,9 @@ export type TechnicalRow = {
   ema12: number | null; ema26: number | null; macd: number | null; macdSignal: number | null; macdHistogram: number | null;
   kdK: number | null; kdD: number | null; rsi14: number | null; atr14: number | null;
   bollingerUpper: number | null; bollingerMiddle: number | null; bollingerLower: number | null;
+  // 2026-12-01（功能與數據完整度總盤點 第11項）: 成交量子分類——Volume MA、OBV。兩者都只需要
+  // stock_history既有的volume欄位，不需要新資料來源。
+  volumeMa20: number | null; obv: number | null;
 };
 
 const finite = (value: number | null): number | null => (value !== null && Number.isFinite(value) ? Number(value.toFixed(8)) : null);
@@ -88,7 +91,7 @@ function bands(values: number[], end: number): { middle: number | null; upper: n
   return { middle, upper: middle + 2 * deviation, lower: middle - 2 * deviation };
 }
 
-export type PricePoint = { date: Date; high: number | null; low: number | null; close: number };
+export type PricePoint = { date: Date; high: number | null; low: number | null; close: number; volume: number | null };
 
 /** Computes one TechnicalRow per price point (same shape/formulas as
  * run-production-stock-technical.ts's calculate()). Caller decides which trailing subset to keep
@@ -106,6 +109,31 @@ export function computeTechnicalSeries(prices: PricePoint[]): TechnicalRow[] {
   const ema12 = ema(close, 12), ema26 = ema(close, 26);
   const macd = close.map((_, i) => (ema12[i] !== null && ema26[i] !== null ? ema12[i]! - ema26[i]! : null));
   const macdSignal = signal(macd), rsi14 = rsi(close);
+
+  // 2026-12-01（功能與數據完整度總盤點 第11項，成交量子分類）: Volume MA20是單純的volume SMA，
+  // 跟收盤價類指標一樣不因缺高低價而跳過。OBV（On-Balance Volume）是遞迴的：今天比昨天漲就加
+  // 今天成交量、跌就減、平盤不變，第一天沒有「昨天」可比較、定為0起算（業界慣例，從哪天開始
+  // 算不影響後續的「漲跌方向」判讀，只影響絕對水位）。volume是null的那天（資料來源沒有成交量
+  // 欄位，不是0股成交）两個指標都留空，不假裝是0成交量。
+  const volume = prices.map((p) => p.volume);
+  const volumeMa20 = close.map((_, i) => {
+    if (i + 1 < 20) return null;
+    const window = volume.slice(i - 19, i + 1);
+    if (window.some((v) => v === null)) return null;
+    return window.reduce((sum, v) => sum! + v!, 0)! / 20;
+  });
+  const obv: Array<number | null> = [];
+  let obvRunning = 0;
+  let lastValidCloseIdx: number | null = null; // 上一個「有成交量資料」那天的收盤價索引，跳過中間缺量的天數直接比較，不假裝那幾天平盤
+  for (let i = 0; i < prices.length; i++) {
+    if (volume[i] === null) { obv.push(null); continue; }
+    if (lastValidCloseIdx !== null) {
+      if (close[i] > close[lastValidCloseIdx]) obvRunning += volume[i]!;
+      else if (close[i] < close[lastValidCloseIdx]) obvRunning -= volume[i]!;
+    }
+    obv.push(obvRunning);
+    lastValidCloseIdx = i;
+  }
 
   // KD/ATR need high+low; both are recursive (today's value depends on yesterday's), so they run
   // on the sub-sequence of dates that actually have high/low, then get mapped back onto the full
@@ -141,6 +169,7 @@ export function computeTechnicalSeries(prices: PricePoint[]): TechnicalRow[] {
       macdHistogram: finite(macd[i] !== null && macdSignal[i] !== null ? macd[i]! - macdSignal[i]! : null),
       kdK: finite(kdK[i]), kdD: finite(kdD[i]), rsi14: finite(rsi14[i]), atr14: finite(atr14[i]),
       bollingerUpper: finite(bollinger.upper), bollingerMiddle: finite(bollinger.middle), bollingerLower: finite(bollinger.lower),
+      volumeMa20: finite(volumeMa20[i]), obv: finite(obv[i]),
     }];
   });
 }
@@ -227,11 +256,11 @@ export async function findStaleGlobalStocks(market: string, limit: number, after
  * that has zero prior technical rows reached via this path, which shouldn't normally happen since
  * that's the backfill script's job, but handled safely regardless). */
 export async function refreshStockTechnical(stockId: string, sinceDate: string | null, writeEnabled: boolean): Promise<{ rowsComputed: number; rowsWritten: number }> {
-  const history = await prisma.$queryRawUnsafe<{ date: Date; high: string | null; low: string | null; close: string }[]>(
-    `SELECT date, high::text, low::text, close::text FROM stock_history WHERE stock_id = $1 ORDER BY date ASC`,
+  const history = await prisma.$queryRawUnsafe<{ date: Date; high: string | null; low: string | null; close: string; volume: string | null }[]>(
+    `SELECT date, high::text, low::text, close::text, volume::text FROM stock_history WHERE stock_id = $1 ORDER BY date ASC`,
     stockId,
   );
-  const prices: PricePoint[] = history.map((h) => ({ date: h.date, high: h.high !== null ? Number(h.high) : null, low: h.low !== null ? Number(h.low) : null, close: Number(h.close) }));
+  const prices: PricePoint[] = history.map((h) => ({ date: h.date, high: h.high !== null ? Number(h.high) : null, low: h.low !== null ? Number(h.low) : null, close: Number(h.close), volume: h.volume !== null ? Number(h.volume) : null }));
   const allRows = computeTechnicalSeries(prices);
   const newRows = sinceDate ? allRows.filter((r) => r.date > sinceDate) : allRows;
   if (!writeEnabled || newRows.length === 0) return { rowsComputed: allRows.length, rowsWritten: 0 };
@@ -239,10 +268,10 @@ export async function refreshStockTechnical(stockId: string, sinceDate: string |
   for (let offset = 0; offset < newRows.length; offset += 2000) {
     const chunk = newRows.slice(offset, offset + 2000).map((r) => ({ ...r, id: crypto.randomUUID() }));
     await prisma.$executeRawUnsafe(
-      `INSERT INTO stock_technical (id,stock_id,date,ma5,ma20,ma60,ma120,ma240,ema12,ema26,macd,macd_signal,macd_histogram,kd_k,kd_d,rsi14,atr14,bollinger_upper,bollinger_middle,bollinger_lower)
-       SELECT value->>'id',$1,(value->>'date')::date,NULLIF(value->>'ma5','')::numeric,NULLIF(value->>'ma20','')::numeric,NULLIF(value->>'ma60','')::numeric,NULLIF(value->>'ma120','')::numeric,NULLIF(value->>'ma240','')::numeric,NULLIF(value->>'ema12','')::numeric,NULLIF(value->>'ema26','')::numeric,NULLIF(value->>'macd','')::numeric,NULLIF(value->>'macdSignal','')::numeric,NULLIF(value->>'macdHistogram','')::numeric,NULLIF(value->>'kdK','')::numeric,NULLIF(value->>'kdD','')::numeric,NULLIF(value->>'rsi14','')::numeric,NULLIF(value->>'atr14','')::numeric,NULLIF(value->>'bollingerUpper','')::numeric,NULLIF(value->>'bollingerMiddle','')::numeric,NULLIF(value->>'bollingerLower','')::numeric
+      `INSERT INTO stock_technical (id,stock_id,date,ma5,ma20,ma60,ma120,ma240,ema12,ema26,macd,macd_signal,macd_histogram,kd_k,kd_d,rsi14,atr14,bollinger_upper,bollinger_middle,bollinger_lower,volume_ma20,obv)
+       SELECT value->>'id',$1,(value->>'date')::date,NULLIF(value->>'ma5','')::numeric,NULLIF(value->>'ma20','')::numeric,NULLIF(value->>'ma60','')::numeric,NULLIF(value->>'ma120','')::numeric,NULLIF(value->>'ma240','')::numeric,NULLIF(value->>'ema12','')::numeric,NULLIF(value->>'ema26','')::numeric,NULLIF(value->>'macd','')::numeric,NULLIF(value->>'macdSignal','')::numeric,NULLIF(value->>'macdHistogram','')::numeric,NULLIF(value->>'kdK','')::numeric,NULLIF(value->>'kdD','')::numeric,NULLIF(value->>'rsi14','')::numeric,NULLIF(value->>'atr14','')::numeric,NULLIF(value->>'bollingerUpper','')::numeric,NULLIF(value->>'bollingerMiddle','')::numeric,NULLIF(value->>'bollingerLower','')::numeric,NULLIF(value->>'volumeMa20','')::numeric,NULLIF(value->>'obv','')::numeric
          FROM jsonb_array_elements($2::jsonb) value
-       ON CONFLICT (stock_id,date) DO UPDATE SET ma5=EXCLUDED.ma5,ma20=EXCLUDED.ma20,ma60=EXCLUDED.ma60,ma120=EXCLUDED.ma120,ma240=EXCLUDED.ma240,ema12=EXCLUDED.ema12,ema26=EXCLUDED.ema26,macd=EXCLUDED.macd,macd_signal=EXCLUDED.macd_signal,macd_histogram=EXCLUDED.macd_histogram,kd_k=EXCLUDED.kd_k,kd_d=EXCLUDED.kd_d,rsi14=EXCLUDED.rsi14,atr14=EXCLUDED.atr14,bollinger_upper=EXCLUDED.bollinger_upper,bollinger_middle=EXCLUDED.bollinger_middle,bollinger_lower=EXCLUDED.bollinger_lower`,
+       ON CONFLICT (stock_id,date) DO UPDATE SET ma5=EXCLUDED.ma5,ma20=EXCLUDED.ma20,ma60=EXCLUDED.ma60,ma120=EXCLUDED.ma120,ma240=EXCLUDED.ma240,ema12=EXCLUDED.ema12,ema26=EXCLUDED.ema26,macd=EXCLUDED.macd,macd_signal=EXCLUDED.macd_signal,macd_histogram=EXCLUDED.macd_histogram,kd_k=EXCLUDED.kd_k,kd_d=EXCLUDED.kd_d,rsi14=EXCLUDED.rsi14,atr14=EXCLUDED.atr14,bollinger_upper=EXCLUDED.bollinger_upper,bollinger_middle=EXCLUDED.bollinger_middle,bollinger_lower=EXCLUDED.bollinger_lower,volume_ma20=EXCLUDED.volume_ma20,obv=EXCLUDED.obv`,
       stockId, JSON.stringify(chunk),
     );
   }

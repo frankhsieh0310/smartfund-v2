@@ -69,7 +69,7 @@ export async function GET(request: Request) {
       c.yahooSymbol,
     );
     if (!history.length) return null;
-    const prices: PricePoint[] = history.map((h) => ({ date: h.date, close: Number(h.close), high: h.high !== null ? Number(h.high) : null, low: h.low !== null ? Number(h.low) : null }));
+    const prices: PricePoint[] = history.map((h) => ({ date: h.date, close: Number(h.close), high: h.high !== null ? Number(h.high) : null, low: h.low !== null ? Number(h.low) : null, volume: null }));
     const series = computeTechnicalSeries(prices);
     const latest = series.at(-1);
     if (!latest) return null;

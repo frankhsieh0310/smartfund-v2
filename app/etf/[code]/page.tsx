@@ -59,7 +59,7 @@ export default async function EtfDetailPage({ params }: { params: Promise<{ code
       // volume（VERIFIED SVIX 近三日資料），所以用既有的 computeTechnicalSeries()（跟
       // stock_technical 排程算法完全相同的公式，lib/cron/stockTechnicalDaily.ts）就地計算，不需要
       // 新建資料表或排程——CLAUDE.md 明確允許「技術指標本身的計算公式」這個例外。
-      const pricePoints: PricePoint[] = ascHistory.map((row) => ({ date: row.date, high: row.high != null ? Number(row.high) : null, low: row.low != null ? Number(row.low) : null, close: row.close != null ? Number(row.close) : Number(row.price) })).filter((p) => Number.isFinite(p.close));
+      const pricePoints: PricePoint[] = ascHistory.map((row) => ({ date: row.date, high: row.high != null ? Number(row.high) : null, low: row.low != null ? Number(row.low) : null, close: row.close != null ? Number(row.close) : Number(row.price), volume: row.volume != null ? Number(row.volume) : null })).filter((p) => Number.isFinite(p.close));
       const technicalByDate = new Map(computeTechnicalSeries(pricePoints).map((row) => [row.date, row]));
       const allHistory: HistoryPoint[] = ascHistory.map((row) => {
         const dateKey = row.date.toISOString().slice(0, 10);

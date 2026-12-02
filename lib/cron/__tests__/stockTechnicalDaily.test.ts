@@ -36,8 +36,8 @@ function test(name: string, fn: () => Promise<void> | void) {
   // 直接檢查修正後的行為，不碰DB——跟正式資料的比對改用 scratch_verify_technical_fix.mjs
   // （已用台股3檔+美股3檔跑過，TW完全0差異、US只有從「第一個缺高低價的日期」開始因為該日收盤
   // 價被納入均線/EMA/RSI/布林通道窗口才改變，符合預期，不是回歸）。
-  function makePrice(dateStr: string, close: number, high: number | null, low: number | null): PricePoint {
-    return { date: new Date(dateStr), close, high, low };
+  function makePrice(dateStr: string, close: number, high: number | null, low: number | null, volume: number | null = 1000): PricePoint {
+    return { date: new Date(dateStr), close, high, low, volume };
   }
 
   test("computeTechnicalSeries: 缺高低價的那天，收盤價類指標照常算出數值，KD/ATR留空", () => {
@@ -71,5 +71,41 @@ function test(name: string, fn: () => Promise<void> | void) {
     for (const row of rows) {
       assert.notEqual(row.ma5, null);
     }
+  });
+
+  // 2026-12-01（功能與數據完整度總盤點 第11項，成交量子分類）
+  test("computeTechnicalSeries: Volume MA20、OBV用手算驗證幾個簡單案例", () => {
+    const dates = Array.from({ length: 25 }, (_, i) => `2026-03-${String(i + 1).padStart(2, "0")}`);
+    // 收盤價：前20天固定100（平盤，OBV不動），接著21~25天依序101,102,101,103,103（漲/漲/跌/漲/平）
+    const closes = [...Array(20).fill(100), 101, 102, 101, 103, 103];
+    const volumes = Array(25).fill(1000); // 固定量，方便手算 volume_ma20 = 1000
+    const prices: PricePoint[] = dates.map((d, i) => makePrice(d, closes[i], closes[i] + 1, closes[i] - 1, volumes[i]));
+    const rows = computeTechnicalSeries(prices);
+    const byDate = new Map(rows.map((r) => [r.date, r]));
+
+    // 第20天（index 19）才滿20天窗口，volume固定1000，volume_ma20應該剛好是1000
+    assert.equal(byDate.get(dates[19])!.volumeMa20, 1000);
+    // 前19天（index<19）不足20天窗口，volume_ma20應該是null
+    assert.equal(byDate.get(dates[10])!.volumeMa20, null);
+
+    // OBV手算：前20天平盤，obv維持0。第21天(index20)漲(100->101)：obv=+1000。
+    // 第22天(index21)漲(101->102)：obv=+2000。第23天(index22)跌(102->101)：obv=+1000。
+    // 第24天(index23)漲(101->103)：obv=+2000。第25天(index24)平盤(103->103)：obv維持+2000。
+    assert.equal(byDate.get(dates[19])!.obv, 0, "前20天平盤，OBV應該是0");
+    assert.equal(byDate.get(dates[20])!.obv, 1000);
+    assert.equal(byDate.get(dates[21])!.obv, 2000);
+    assert.equal(byDate.get(dates[22])!.obv, 1000);
+    assert.equal(byDate.get(dates[23])!.obv, 2000);
+    assert.equal(byDate.get(dates[24])!.obv, 2000, "平盤那天OBV不應該變動");
+  });
+
+  test("computeTechnicalSeries: volume缺值的天數，volume_ma20/obv留空，不當成0成交量", () => {
+    const dates = Array.from({ length: 10 }, (_, i) => `2026-04-${String(i + 1).padStart(2, "0")}`);
+    const prices: PricePoint[] = dates.map((d, i) => makePrice(d, 50 + i, 51 + i, 49 + i, i === 5 ? null : 1000));
+    const rows = computeTechnicalSeries(prices);
+    const byDate = new Map(rows.map((r) => [r.date, r]));
+    assert.equal(byDate.get(dates[5])!.obv, null, "缺volume那天OBV應該留空，不是假裝平盤或0");
+    // 隔一天volume恢復，OBV要能正確跟「上一個有volume資料的那天」比價格，不會被缺值的那天打斷
+    assert.notEqual(byDate.get(dates[6])!.obv, null);
   });
 })();
