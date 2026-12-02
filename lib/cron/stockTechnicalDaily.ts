@@ -93,6 +93,137 @@ function bands(values: number[], end: number): { middle: number | null; upper: n
 
 export type PricePoint = { date: Date; high: number | null; low: number | null; close: number; volume: number | null };
 
+export type MarketStructureRow = {
+  hh: boolean; hl: boolean; lh: boolean; ll: boolean;
+  bos: boolean; choch: boolean; breakout: boolean; breakdown: boolean;
+  label: string | null;
+};
+
+// 2026-12-02（功能與數據完整度總盤點 第7項）: 「市場結構」子分類——用fractal swing-point
+// 演算法（業界常見定義，不是自創規則）偵測擺動高/低點：第i天的high，若比左右各fractalWindow天
+// 的high都高，才算一個「確認的」擺動高點（低點同理、用low）；confirmation天數內的資料還不足
+// 時先留空，不假裝已經確認。確認出新的擺動高點時，跟「上一個擺動高點」比較高/低分出HH/LH；
+// 擺動低點比較分出HL/LL。BOS（結構延續）＝價格收盤突破最近一個擺動高點（原本是多頭結構，即
+// 最近一組擺動高低點是HH+HL）或跌破最近一個擺動低點（原本是空頭結構，LH+LL）；
+// CHoCH（結構反轉）＝價格往跟原本結構相反的方向突破（多頭結構卻跌破最近擺動低點，或空頭結構
+// 卻突破最近擺動高點）。Breakout/Breakdown用獨立、較簡單的20日收盤價通道突破定義（跟BOS/CHoCH
+// 是不同概念，不是同一套邏輯）。"False Breakout"故意不實作——判定「這次突破後來又假了」需要
+// 事後回看、沒有公認單一演算法，為了不猜，這次不做（已知缺口）。
+export function computeMarketStructure(prices: PricePoint[], fractalWindow = 3): MarketStructureRow[] {
+  const n = prices.length;
+  const high = prices.map((p) => p.high ?? p.close);
+  const low = prices.map((p) => p.low ?? p.close);
+  const close = prices.map((p) => p.close);
+
+  type Swing = { index: number; kind: "HIGH" | "LOW"; value: number };
+  const swings: Swing[] = [];
+  for (let i = fractalWindow; i < n - fractalWindow; i += 1) {
+    const windowHigh = high.slice(i - fractalWindow, i + fractalWindow + 1);
+    if (high[i] === Math.max(...windowHigh) && windowHigh.filter((v) => v === high[i]).length === 1) {
+      swings.push({ index: i, kind: "HIGH", value: high[i]! });
+    }
+    const windowLow = low.slice(i - fractalWindow, i + fractalWindow + 1);
+    if (low[i] === Math.min(...windowLow) && windowLow.filter((v) => v === low[i]).length === 1) {
+      swings.push({ index: i, kind: "LOW", value: low[i]! });
+    }
+  }
+  swings.sort((a, b) => a.index - b.index);
+
+  const out: MarketStructureRow[] = prices.map(() => ({
+    hh: false, hl: false, lh: false, ll: false, bos: false, choch: false, breakout: false, breakdown: false, label: null,
+  }));
+
+  // 逐日正向掃描：遇到確認的擺動高點/低點就跟「上一個同類型擺動點」比較分出HH/LH或HL/LL，
+  // 同時更新「目前結構偏向」——偏向只在高點和低點都已經各自出現第二次比較（也就是這次比較的
+  // 結果）時才會翻轉，不是只看單邊就猜多空：HH或HL任一出現時偏向傾向BULL（除非剛被LL判定成
+  // BEAR且這次只是HH單邊訊號，維持BEAR直到低點那邊也翻回來）；LH或LL出現時同理傾向BEAR。
+  // BOS＝價格延續同方向突破最近一個擺動極值；CHoCH＝價格往反方向突破，同時代表偏向翻轉。
+  let runningHigh: Swing | null = null;
+  let runningLow: Swing | null = null;
+  let runningBias: "BULL" | "BEAR" | null = null;
+  let lastLabel: string | null = null;
+  const swingAt = new Map<number, Swing>();
+  for (const s of swings) swingAt.set(s.index, s);
+
+  for (let i = 0; i < n; i += 1) {
+    const s = swingAt.get(i);
+    if (s) {
+      if (s.kind === "HIGH") {
+        if (runningHigh) {
+          const isHH = s.value > runningHigh.value;
+          out[i]![isHH ? "hh" : "lh"] = true;
+          out[i]!.label = isHH ? "HH" : "LH";
+          runningBias = isHH ? "BULL" : "BEAR";
+        }
+        runningHigh = s;
+      } else {
+        if (runningLow) {
+          const isHL = s.value > runningLow.value;
+          out[i]![isHL ? "hl" : "ll"] = true;
+          out[i]!.label = isHL ? "HL" : "LL";
+          runningBias = isHL ? "BULL" : "BEAR";
+        }
+        runningLow = s;
+      }
+      if (out[i]!.label) lastLabel = out[i]!.label;
+    }
+    if (runningBias === "BULL" && runningHigh && close[i] > runningHigh.value && i > runningHigh.index) {
+      out[i]!.bos = true; lastLabel = "BOS";
+    } else if (runningBias === "BEAR" && runningLow && close[i] < runningLow.value && i > runningLow.index) {
+      out[i]!.bos = true; lastLabel = "BOS";
+    } else if (runningBias === "BULL" && runningLow && close[i] < runningLow.value && i > runningLow.index) {
+      out[i]!.choch = true; lastLabel = "CHoCH"; runningBias = "BEAR";
+    } else if (runningBias === "BEAR" && runningHigh && close[i] > runningHigh.value && i > runningHigh.index) {
+      out[i]!.choch = true; lastLabel = "CHoCH"; runningBias = "BULL";
+    }
+    const channelLen = 20;
+    if (i + 1 >= channelLen) {
+      const windowClose = close.slice(i - channelLen + 1, i);
+      if (windowClose.length === channelLen - 1) {
+        if (close[i] > Math.max(...windowClose)) { out[i]!.breakout = true; lastLabel = "Breakout"; }
+        else if (close[i] < Math.min(...windowClose)) { out[i]!.breakdown = true; lastLabel = "Breakdown"; }
+      }
+    }
+    if (!out[i]!.label) out[i]!.label = lastLabel;
+  }
+  return out;
+}
+
+export type RelativeStrengthRow = { rsLine: number | null; relReturn20d: number | null; relReturn60d: number | null };
+
+// 2026-12-02（功能與數據完整度總盤點 第7項）: 「相對強弱」子分類——rsLine是股價/對應指數的
+// 比值，用兩邊都有資料的第一天正規化成100為基準，方便畫成一條線看相對高低；relReturnNd是
+// 「股票N個交易日累積報酬」減「指數N個交易日累積報酬」的百分點差（正值代表跑贏大盤）。
+// benchmarkCloseByDate用的是外部已經驗證過新鮮（global_index_candles，不是4個月沒更新的
+// index_history）的指數收盤價，依日期字串(YYYY-MM-DD)對齊；指數缺那天資料就留空，不假設
+// 前一天的值。「相對產業表現」(跟同產業股票比較)這次沒做——需要先定義同產業股票清單的範圍，
+// 列入待使用者決定的選項，不是這個函式的職責。
+export function computeRelativeStrength(prices: PricePoint[], benchmarkCloseByDate: Map<string, number>): RelativeStrengthRow[] {
+  const dateKey = (d: Date) => d.toISOString().slice(0, 10);
+  const close = prices.map((p) => p.close);
+  let baseRatio: number | null = null;
+  const aligned: Array<number | null> = prices.map((p, i) => {
+    const b = benchmarkCloseByDate.get(dateKey(p.date));
+    if (b === undefined || b === 0) return null;
+    const ratio = close[i] / b;
+    if (baseRatio === null) baseRatio = ratio;
+    return (ratio / baseRatio) * 100;
+  });
+  return prices.map((p, i) => {
+    const rsLine = aligned[i] !== null ? finite(aligned[i]) : null;
+    const relReturn = (n: number): number | null => {
+      if (i < n) return null;
+      const prevClose = close[i - n], prevB = benchmarkCloseByDate.get(dateKey(prices[i - n]!.date));
+      const curB = benchmarkCloseByDate.get(dateKey(p.date));
+      if (prevB === undefined || curB === undefined || prevB === 0 || prevClose === 0) return null;
+      const stockReturn = (close[i] - prevClose) / prevClose;
+      const benchReturn = (curB - prevB) / prevB;
+      return finite((stockReturn - benchReturn) * 100);
+    };
+    return { rsLine, relReturn20d: relReturn(20), relReturn60d: relReturn(60) };
+  });
+}
+
 /** Computes one TechnicalRow per price point (same shape/formulas as
  * run-production-stock-technical.ts's calculate()). Caller decides which trailing subset to keep
  * (e.g. only dates after the stock's current latest stock_technical date).
@@ -251,6 +382,25 @@ export async function findStaleGlobalStocks(market: string, limit: number, after
   return findStaleStocksByCountry([...countries], limit, afterTicker);
 }
 
+// 2026-12-02（功能與數據完整度總盤點 第7項）: country→global_index_candles的index_id對應，
+// 只收「已經VERIFIED資料新鮮（最近幾天內）」的指數，不是舊的、4個月沒更新的index_history/
+// market_indexes表。沒列在這裡的市場（例如沒有對應常用大盤指數、或指數資料本身有缺口的）相對
+// 強弱就留空，不硬湊一個不合適的benchmark。
+const RELATIVE_STRENGTH_BENCHMARK_BY_COUNTRY: Readonly<Record<string, string>> = {
+  TW: "taiwan-weighted", US: "sp-500", JP: "nikkei-225", KR: "kospi", HK: "hang-seng",
+  CN: "shanghai-composite", AU: "asx-200", SG: "straits-times", SE: "omx-stockholm-30",
+  ES: "ibex-35", IT: "ftse-mib", DE: "dax", GB: "ftse-100", FR: "cac-40", NL: "aex",
+  CH: "smi", CA: "tsx-composite",
+};
+
+async function fetchBenchmarkCloseByDate(indexId: string): Promise<Map<string, number>> {
+  const rows = await prisma.$queryRawUnsafe<{ timestamp: Date; close: string }[]>(
+    `SELECT timestamp, close::text FROM global_index_candles WHERE index_id = $1 AND interval = '1d' ORDER BY timestamp ASC`,
+    indexId,
+  );
+  return new Map(rows.map((r) => [r.timestamp.toISOString().slice(0, 10), Number(r.close)]));
+}
+
 /** Fetches enough trailing price history (240+ bars for MA240) to recompute correctly, then
  * upserts only the rows strictly after `sinceDate` (null = upsert everything, used for a stock
  * that has zero prior technical rows reached via this path, which shouldn't normally happen since
@@ -262,16 +412,28 @@ export async function refreshStockTechnical(stockId: string, sinceDate: string |
   );
   const prices: PricePoint[] = history.map((h) => ({ date: h.date, high: h.high !== null ? Number(h.high) : null, low: h.low !== null ? Number(h.low) : null, close: Number(h.close), volume: h.volume !== null ? Number(h.volume) : null }));
   const allRows = computeTechnicalSeries(prices);
-  const newRows = sinceDate ? allRows.filter((r) => r.date > sinceDate) : allRows;
+  const marketStructureRows = computeMarketStructure(prices);
+
+  const [stockRow] = await prisma.$queryRawUnsafe<{ country: string | null }[]>(`SELECT country FROM stocks WHERE id = $1`, stockId);
+  const benchmarkIndexId = stockRow?.country ? RELATIVE_STRENGTH_BENCHMARK_BY_COUNTRY[stockRow.country] : undefined;
+  const benchmarkCloseByDate = benchmarkIndexId ? await fetchBenchmarkCloseByDate(benchmarkIndexId) : new Map<string, number>();
+  const relativeStrengthRows = computeRelativeStrength(prices, benchmarkCloseByDate);
+
+  const combined = allRows.map((row, i) => ({
+    ...row,
+    marketStructure: JSON.stringify({ ...marketStructureRows[i], }),
+    relativeStrength: benchmarkIndexId ? JSON.stringify({ benchmarkIndexId, ...relativeStrengthRows[i] }) : null,
+  }));
+  const newRows = sinceDate ? combined.filter((r) => r.date > sinceDate) : combined;
   if (!writeEnabled || newRows.length === 0) return { rowsComputed: allRows.length, rowsWritten: 0 };
 
   for (let offset = 0; offset < newRows.length; offset += 2000) {
     const chunk = newRows.slice(offset, offset + 2000).map((r) => ({ ...r, id: crypto.randomUUID() }));
     await prisma.$executeRawUnsafe(
-      `INSERT INTO stock_technical (id,stock_id,date,ma5,ma20,ma60,ma120,ma240,ema12,ema26,macd,macd_signal,macd_histogram,kd_k,kd_d,rsi14,atr14,bollinger_upper,bollinger_middle,bollinger_lower,volume_ma20,obv)
-       SELECT value->>'id',$1,(value->>'date')::date,NULLIF(value->>'ma5','')::numeric,NULLIF(value->>'ma20','')::numeric,NULLIF(value->>'ma60','')::numeric,NULLIF(value->>'ma120','')::numeric,NULLIF(value->>'ma240','')::numeric,NULLIF(value->>'ema12','')::numeric,NULLIF(value->>'ema26','')::numeric,NULLIF(value->>'macd','')::numeric,NULLIF(value->>'macdSignal','')::numeric,NULLIF(value->>'macdHistogram','')::numeric,NULLIF(value->>'kdK','')::numeric,NULLIF(value->>'kdD','')::numeric,NULLIF(value->>'rsi14','')::numeric,NULLIF(value->>'atr14','')::numeric,NULLIF(value->>'bollingerUpper','')::numeric,NULLIF(value->>'bollingerMiddle','')::numeric,NULLIF(value->>'bollingerLower','')::numeric,NULLIF(value->>'volumeMa20','')::numeric,NULLIF(value->>'obv','')::numeric
+      `INSERT INTO stock_technical (id,stock_id,date,ma5,ma20,ma60,ma120,ma240,ema12,ema26,macd,macd_signal,macd_histogram,kd_k,kd_d,rsi14,atr14,bollinger_upper,bollinger_middle,bollinger_lower,volume_ma20,obv,market_structure,relative_strength)
+       SELECT value->>'id',$1,(value->>'date')::date,NULLIF(value->>'ma5','')::numeric,NULLIF(value->>'ma20','')::numeric,NULLIF(value->>'ma60','')::numeric,NULLIF(value->>'ma120','')::numeric,NULLIF(value->>'ma240','')::numeric,NULLIF(value->>'ema12','')::numeric,NULLIF(value->>'ema26','')::numeric,NULLIF(value->>'macd','')::numeric,NULLIF(value->>'macdSignal','')::numeric,NULLIF(value->>'macdHistogram','')::numeric,NULLIF(value->>'kdK','')::numeric,NULLIF(value->>'kdD','')::numeric,NULLIF(value->>'rsi14','')::numeric,NULLIF(value->>'atr14','')::numeric,NULLIF(value->>'bollingerUpper','')::numeric,NULLIF(value->>'bollingerMiddle','')::numeric,NULLIF(value->>'bollingerLower','')::numeric,NULLIF(value->>'volumeMa20','')::numeric,NULLIF(value->>'obv','')::numeric,(value->>'marketStructure')::jsonb,(value->>'relativeStrength')::jsonb
          FROM jsonb_array_elements($2::jsonb) value
-       ON CONFLICT (stock_id,date) DO UPDATE SET ma5=EXCLUDED.ma5,ma20=EXCLUDED.ma20,ma60=EXCLUDED.ma60,ma120=EXCLUDED.ma120,ma240=EXCLUDED.ma240,ema12=EXCLUDED.ema12,ema26=EXCLUDED.ema26,macd=EXCLUDED.macd,macd_signal=EXCLUDED.macd_signal,macd_histogram=EXCLUDED.macd_histogram,kd_k=EXCLUDED.kd_k,kd_d=EXCLUDED.kd_d,rsi14=EXCLUDED.rsi14,atr14=EXCLUDED.atr14,bollinger_upper=EXCLUDED.bollinger_upper,bollinger_middle=EXCLUDED.bollinger_middle,bollinger_lower=EXCLUDED.bollinger_lower,volume_ma20=EXCLUDED.volume_ma20,obv=EXCLUDED.obv`,
+       ON CONFLICT (stock_id,date) DO UPDATE SET ma5=EXCLUDED.ma5,ma20=EXCLUDED.ma20,ma60=EXCLUDED.ma60,ma120=EXCLUDED.ma120,ma240=EXCLUDED.ma240,ema12=EXCLUDED.ema12,ema26=EXCLUDED.ema26,macd=EXCLUDED.macd,macd_signal=EXCLUDED.macd_signal,macd_histogram=EXCLUDED.macd_histogram,kd_k=EXCLUDED.kd_k,kd_d=EXCLUDED.kd_d,rsi14=EXCLUDED.rsi14,atr14=EXCLUDED.atr14,bollinger_upper=EXCLUDED.bollinger_upper,bollinger_middle=EXCLUDED.bollinger_middle,bollinger_lower=EXCLUDED.bollinger_lower,volume_ma20=EXCLUDED.volume_ma20,obv=EXCLUDED.obv,market_structure=EXCLUDED.market_structure,relative_strength=EXCLUDED.relative_strength`,
       stockId, JSON.stringify(chunk),
     );
   }

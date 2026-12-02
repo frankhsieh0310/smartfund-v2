@@ -268,7 +268,7 @@ export async function getStockDetail(symbol: string): Promise<ServiceResponse<{ 
   const resolvedId = await resolveStockId(key);
   if (!resolvedId) throw new WebDataError("NOT_FOUND", "Stock not found.");
   const [row, hkProfileRows] = await Promise.all([
-    prisma.stock.findFirstOrThrow({ where: { id: resolvedId }, select: { id: true, ticker: true, yahooSymbol: true, companyName: true, companyNameZh: true, currency: true, exchange: true, country: true, latestClose: true, latestDate: true, updatedAt: true, sector: true, industry: true, financialFacts: { orderBy: [{ periodEnd: "desc" }, { publicationDate: "desc" }], take: 200, select: { metric: true, value: true, unit: true, currency: true, periodEnd: true, fiscalPeriod: true } }, versionedAnalytics: { orderBy: [{ asOf: "desc" }, { timeframe: "asc" }, { metricKey: "asc" }], take: 160, select: { asOf: true, timeframe: true, metricKey: true, window: true, value: true, stateValue: true } }, history: { orderBy: { date: "desc" }, take: 2, select: { date: true, close: true, volume: true, source: true, sourceSymbol: true, updatedAt: true, importedAt: true } }, technical: { orderBy: { date: "desc" }, take: 1, select: { date: true, ma5: true, ma20: true, ma60: true, ma120: true, ma240: true, ema12: true, ema26: true, macd: true, macdSignal: true, macdHistogram: true, kdK: true, kdD: true, rsi14: true, atr14: true, bollingerUpper: true, bollingerMiddle: true, bollingerLower: true, volumeMa20: true, obv: true } } } }),
+    prisma.stock.findFirstOrThrow({ where: { id: resolvedId }, select: { id: true, ticker: true, yahooSymbol: true, companyName: true, companyNameZh: true, currency: true, exchange: true, country: true, latestClose: true, latestDate: true, updatedAt: true, sector: true, industry: true, financialFacts: { orderBy: [{ periodEnd: "desc" }, { publicationDate: "desc" }], take: 200, select: { metric: true, value: true, unit: true, currency: true, periodEnd: true, fiscalPeriod: true } }, versionedAnalytics: { orderBy: [{ asOf: "desc" }, { timeframe: "asc" }, { metricKey: "asc" }], take: 160, select: { asOf: true, timeframe: true, metricKey: true, window: true, value: true, stateValue: true } }, history: { orderBy: { date: "desc" }, take: 2, select: { date: true, close: true, volume: true, source: true, sourceSymbol: true, updatedAt: true, importedAt: true } }, technical: { orderBy: { date: "desc" }, take: 1, select: { date: true, ma5: true, ma20: true, ma60: true, ma120: true, ma240: true, ema12: true, ema26: true, macd: true, macdSignal: true, macdHistogram: true, kdK: true, kdD: true, rsi14: true, atr14: true, bollingerUpper: true, bollingerMiddle: true, bollingerLower: true, volumeMa20: true, obv: true, marketStructure: true, relativeStrength: true } } } }),
     // 2026-11-12: 52週區間/市值serve時自算（見下方computeSelfRange），不再從這張表讀；這裡只
     // 剩公司簡介（美股CMoney/台股MOPS）跟流通在外股數（美股CMoney/台股官方開放資料，自算市值用）。
     // 畫面顯示用的日期直接附在數值文字裡，抓不到就是undefined，經過下面metric()過濾後自然
@@ -329,6 +329,35 @@ export async function getStockDetail(symbol: string): Promise<ServiceResponse<{ 
     { key: "atr14", label: "ATR（14）", value: numberOrNull(technical?.atr14) }, { key: "bollingerUpper", label: "布林通道上緣", value: numberOrNull(technical?.bollingerUpper) }, { key: "bollingerMiddle", label: "布林通道中線", value: numberOrNull(technical?.bollingerMiddle) }, { key: "bollingerLower", label: "布林通道下緣", value: numberOrNull(technical?.bollingerLower) },
     // 2026-12-01（功能與數據完整度總盤點 第11項，成交量子分類）
     { key: "volumeMa20", label: "成交量20日均量", value: numberOrNull(technical?.volumeMa20) }, { key: "obv", label: "OBV（能量潮）", value: numberOrNull(technical?.obv) },
+    // 2026-12-02（功能與數據完整度總盤點 第7項，市場結構/相對強弱子分類）: marketStructure是
+    // 最近一次確認事件的carry-forward標籤（跟其他指標"目前最新一筆非null值就算可用"同一套
+    // 慣例），hh/hl/lh/ll/bos/choch/breakout/breakdown八個各自只在「目前最新狀態正好是這個
+    // 事件」時才有值，用於選單逐一點亮對應項目——不是每天都八個同時為true。"False Breakout"
+    // 故意不輸出任何metric，選單維持無資料（已知、刻意的缺口，不是bug）。
+    ...(() => {
+      const ms = technical?.marketStructure as { hh?: boolean; hl?: boolean; lh?: boolean; ll?: boolean; bos?: boolean; choch?: boolean; breakout?: boolean; breakdown?: boolean; label?: string | null } | null | undefined;
+      const label = ms?.label ?? null;
+      return [
+        { key: "marketStructure", label: "市場結構", value: label },
+        { key: "hh", label: "HH", value: label === "HH" ? "true" : null },
+        { key: "hl", label: "HL", value: label === "HL" ? "true" : null },
+        { key: "lh", label: "LH", value: label === "LH" ? "true" : null },
+        { key: "ll", label: "LL", value: label === "LL" ? "true" : null },
+        { key: "bos", label: "BOS", value: label === "BOS" ? "true" : null },
+        { key: "choch", label: "CHoCH", value: label === "CHoCH" ? "true" : null },
+        { key: "breakout", label: "Breakout", value: label === "Breakout" ? "true" : null },
+        { key: "breakdown", label: "Breakdown", value: label === "Breakdown" ? "true" : null },
+      ];
+    })(),
+    ...(() => {
+      const rs = technical?.relativeStrength as { benchmarkIndexId?: string; rsLine?: number | null; relReturn20d?: number | null; relReturn60d?: number | null } | null | undefined;
+      return [
+        { key: "relativeStrength", label: "相對強弱（20日對大盤超額報酬）", value: numberOrNull(rs?.relReturn20d) },
+        { key: "relStrengthLine", label: "相對強弱線", value: numberOrNull(rs?.rsLine) },
+        { key: "relReturn20d", label: "相對基準報酬（20日）", value: numberOrNull(rs?.relReturn20d) },
+        { key: "relReturn60d", label: "相對基準報酬（60日）", value: numberOrNull(rs?.relReturn60d) },
+      ];
+    })(),
     // 2026-11-08（使用者回報第34輪第8點第二次指正）: volume這裡存的本來就是雅虎每日K線candle
     // 自己的volume欄位（不是meta.regularMarketVolume那個含盤後/零股的欄位），VERIFIED：雅虎API
     // 的candle volume跟雅虎奇摩網站上的成交量基準一致（已確認2330.TW 11/6候選值結算後為

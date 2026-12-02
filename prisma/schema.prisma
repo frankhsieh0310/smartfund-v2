@@ -3483,6 +3483,10 @@ model StockTechnical {
   // 歷史下數值可能遠大於其他指標，用較寬的precision避免溢位。
   volumeMa20      Decimal? @map("volume_ma20") @db.Decimal(20, 4)
   obv             Decimal? @map("obv") @db.Decimal(24, 4)
+  // 2026-12-02（功能與數據完整度總盤點 第7項，市場結構/相對強弱子分類）: jsonb，見
+  // lib/cron/stockTechnicalDaily.ts的computeMarketStructure()/computeRelativeStrength()。
+  marketStructure   Json? @map("market_structure")
+  relativeStrength  Json? @map("relative_strength")
   createdAt       DateTime @default(now()) @map("created_at")
   stock           Stock    @relation(fields: [stockId], references: [id], onDelete: Cascade)
 
