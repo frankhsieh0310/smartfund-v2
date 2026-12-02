@@ -3479,6 +3479,10 @@ model StockTechnical {
   bollingerUpper  Decimal? @map("bollinger_upper") @db.Decimal(16, 4)
   bollingerMiddle Decimal? @map("bollinger_middle") @db.Decimal(16, 4)
   bollingerLower  Decimal? @map("bollinger_lower") @db.Decimal(16, 4)
+  // 2026-12-01（功能與數據完整度總盤點 第11項，成交量子分類）: OBV是逐日累加的成交量，長期
+  // 歷史下數值可能遠大於其他指標，用較寬的precision避免溢位。
+  volumeMa20      Decimal? @map("volume_ma20") @db.Decimal(20, 4)
+  obv             Decimal? @map("obv") @db.Decimal(24, 4)
   createdAt       DateTime @default(now()) @map("created_at")
   stock           Stock    @relation(fields: [stockId], references: [id], onDelete: Cascade)
 
