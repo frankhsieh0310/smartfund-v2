@@ -305,20 +305,35 @@ export function computeTechnicalSeries(prices: PricePoint[]): TechnicalRow[] {
   });
 }
 
-export type StaleStock = { id: string; ticker: string; latestTechnicalDate: string | null };
+export type StaleStock = { id: string; ticker: string; latestTechnicalDate: string | null; needsColumnBackfill: boolean };
 
-/** Stocks whose stock_history has a date newer than their stock_technical -- i.e. genuinely
- * behind, not just "never computed" (that's the other script's job). `countries` scopes the
- * market (e.g. ['TW'] or ['US']) -- kept as a parameter instead of two near-duplicate functions
- * so TW and US share one query/index path. */
+// 2026-12-02（VERIFIED，修正bug，不是改規則）: 原本只用「stock_history日期是否超過stock_
+// technical最新日期」判斷要不要重算，2330.TW這類早就追上最新日期的股票因此永遠不會被選中、
+// 永遠沒有機會重算——這天的stock_technical列本來就已經寫過了，新增volume_ma20/obv/market_
+// structure/relative_strength這幾個欄位那次，等於只有「剛好那天股價有更新」的股票才會連帶把
+// 新欄位補上，其餘早就追上進度的股票這幾個欄位永遠是NULL，不會自己好。改成额外多選「已經追上
+// 進度，但最新一列的market_structure還是NULL」的股票（market_structure是目前最新一批加的欄位，
+// 拿來當「這列有沒有用新程式重算過」的判斷依據），讓它們也有機會被選中重算。
 async function findStaleStocksByCountry(countries: string[], limit: number, afterTicker: string | null): Promise<StaleStock[]> {
   return prisma.$queryRawUnsafe<StaleStock[]>(
-    `SELECT s.id, s.ticker, (SELECT MAX(t.date)::text FROM stock_technical t WHERE t.stock_id = s.id) AS "latestTechnicalDate"
+    `SELECT s.id, s.ticker,
+            (SELECT MAX(t.date)::text FROM stock_technical t WHERE t.stock_id = s.id) AS "latestTechnicalDate",
+            NOT EXISTS (
+              SELECT 1 FROM stock_history h WHERE h.stock_id = s.id
+                AND h.date > COALESCE((SELECT MAX(t.date) FROM stock_technical t WHERE t.stock_id = s.id), '1900-01-01'::date)
+            ) AS "needsColumnBackfill"
        FROM stocks s
       WHERE s.is_active AND s.country = ANY($3::text[]) AND s.ticker > $2
-        AND EXISTS (
-          SELECT 1 FROM stock_history h WHERE h.stock_id = s.id
-            AND h.date > COALESCE((SELECT MAX(t.date) FROM stock_technical t WHERE t.stock_id = s.id), '1900-01-01'::date)
+        AND (
+          EXISTS (
+            SELECT 1 FROM stock_history h WHERE h.stock_id = s.id
+              AND h.date > COALESCE((SELECT MAX(t.date) FROM stock_technical t WHERE t.stock_id = s.id), '1900-01-01'::date)
+          )
+          OR EXISTS (
+            SELECT 1 FROM stock_technical t WHERE t.stock_id = s.id
+              AND t.date = (SELECT MAX(t2.date) FROM stock_technical t2 WHERE t2.stock_id = s.id)
+              AND t.market_structure IS NULL
+          )
         )
       ORDER BY s.ticker ASC
       LIMIT $1`,
@@ -447,8 +462,13 @@ async function fetchBenchmarkCloseByDate(indexId: string): Promise<Map<string, n
 /** Fetches enough trailing price history (240+ bars for MA240) to recompute correctly, then
  * upserts only the rows strictly after `sinceDate` (null = upsert everything, used for a stock
  * that has zero prior technical rows reached via this path, which shouldn't normally happen since
- * that's the backfill script's job, but handled safely regardless). */
-export async function refreshStockTechnical(stockId: string, sinceDate: string | null, writeEnabled: boolean): Promise<{ rowsComputed: number; rowsWritten: number }> {
+ * that's the backfill script's job, but handled safely regardless).
+ *
+ * `includeLatestExisting`（2026-12-02新增，配合findStaleStocksByCountry的needsColumnBackfill）:
+ * 當這支股票是「日期已經追上、但最新一列缺新欄位」被選中時，sinceDate等於latestTechnicalDate，
+ * 嚴格大於會把那唯一需要重算的一列排除在外——這個旗標讓篩選改成「大於等於」，只多重算最後一列，
+ * 不會整段歷史重寫。 */
+export async function refreshStockTechnical(stockId: string, sinceDate: string | null, writeEnabled: boolean, includeLatestExisting = false): Promise<{ rowsComputed: number; rowsWritten: number }> {
   const history = await prisma.$queryRawUnsafe<{ date: Date; high: string | null; low: string | null; close: string; volume: string | null }[]>(
     `SELECT date, high::text, low::text, close::text, volume::text FROM stock_history WHERE stock_id = $1 ORDER BY date ASC`,
     stockId,
@@ -477,7 +497,7 @@ export async function refreshStockTechnical(stockId: string, sinceDate: string |
         })
       : null,
   }));
-  const newRows = sinceDate ? combined.filter((r) => r.date > sinceDate) : combined;
+  const newRows = sinceDate ? combined.filter((r) => (includeLatestExisting ? r.date >= sinceDate : r.date > sinceDate)) : combined;
   if (!writeEnabled || newRows.length === 0) return { rowsComputed: allRows.length, rowsWritten: 0 };
 
   for (let offset = 0; offset < newRows.length; offset += 2000) {

@@ -137,7 +137,7 @@ export async function GET(request: Request) {
       for (const s of stale) {
         totalChecked++;
         try {
-          const r = await refreshStockTechnical(s.id, s.latestTechnicalDate, writeEnabled);
+          const r = await refreshStockTechnical(s.id, s.latestTechnicalDate, writeEnabled, s.needsColumnBackfill);
           totalStale += r.rowsComputed > 0 ? 1 : 0;
           totalWritten += r.rowsWritten;
         } catch (e) {
