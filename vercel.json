@@ -73,6 +73,10 @@
       "schedule": "30 12 * * *"
     },
     {
+      "path": "/api/cron/government-yield-sync",
+      "schedule": "0 13 * * *"
+    },
+    {
       "path": "/api/cron/yahoo-tw-dividend-yield",
       "schedule": "45 3 * * *"
     },
