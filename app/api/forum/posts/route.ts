@@ -4,6 +4,7 @@
 import { prisma } from "@/lib/prisma";
 import { getAccountForRequest } from "@/lib/auth/userService";
 import { assertNoProfanity } from "@/lib/forum/profanityFilter";
+import { activeForumSuspension } from "@/lib/forum/admin";
 
 const corsHeaders = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "GET, POST, OPTIONS", "Access-Control-Allow-Headers": "Content-Type, Authorization" };
 export function OPTIONS() { return new Response(null, { status: 204, headers: corsHeaders }); }
@@ -63,6 +64,15 @@ export async function GET(request: Request) {
 export async function POST(request: Request) {
   try {
     const user = await account(request);
+
+    // 2026-12-01（功能與數據完整度總盤點 第13項，討論區停權）: 擋在發文前，不是事後下架——
+    // 跟TOS_NOT_ACCEPTED同一個錯誤碼風格，前端可以直接比對字串顯示對應訊息。
+    const suspension = await activeForumSuspension(user.id);
+    // 2026-12-01：用423（Locked，不是403）——App端ApiError只帶status code，不帶後端JSON body的
+    // error.message文字（見src/forum/service.ts reasonFromError的既有註解），跟TOS_NOT_ACCEPTED
+    // 共用403會讓前端分不出來、誤顯示成「請同意條款」而不是「已被停權」。
+    if (suspension) return fail(`ACCOUNT_SUSPENDED:${suspension.reason}${suspension.suspendedUntil ? `:${suspension.suspendedUntil}` : ""}`, 423);
+
     const input = (await request.json().catch(() => ({}))) as Record<string, unknown>;
     const title = typeof input.title === "string" ? input.title.trim().slice(0, 100) : "";
     const body = typeof input.body === "string" ? input.body.trim().slice(0, 5000) : "";

@@ -1,6 +1,7 @@
 import { prisma } from "@/lib/prisma";
 import { getAccountForRequest } from "@/lib/auth/userService";
 import { assertNoProfanity } from "@/lib/forum/profanityFilter";
+import { activeForumSuspension } from "@/lib/forum/admin";
 
 const corsHeaders = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "POST, OPTIONS", "Access-Control-Allow-Headers": "Content-Type, Authorization" };
 export function OPTIONS() { return new Response(null, { status: 204, headers: corsHeaders }); }
@@ -15,6 +16,11 @@ export async function POST(request: Request, context: RouteContext<"/api/forum/p
 
     const tosRows = await prisma.$queryRawUnsafe<Array<{ user_id: string }>>(`SELECT user_id FROM forum_tos_acceptances WHERE user_id = $1`, account.id);
     if (tosRows.length === 0) return fail("TOS_NOT_ACCEPTED", 403);
+
+    // 2026-12-01（功能與數據完整度總盤點 第13項，討論區停權）
+    const suspension = await activeForumSuspension(account.id);
+    // 423（Locked）不是403，理由同app/api/forum/posts/route.ts同一處註解。
+    if (suspension) return fail(`ACCOUNT_SUSPENDED:${suspension.reason}${suspension.suspendedUntil ? `:${suspension.suspendedUntil}` : ""}`, 423);
 
     const posts = await prisma.$queryRawUnsafe<Array<{ id: string }>>(`SELECT id FROM forum_posts WHERE id = $1::uuid AND deleted_at IS NULL`, id);
     if (!posts.length) return fail("Post not found.", 404);
