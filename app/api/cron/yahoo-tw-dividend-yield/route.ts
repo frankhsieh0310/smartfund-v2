@@ -52,13 +52,19 @@ export async function GET(request: Request) {
       try {
         const result = await fetchYahooTwCashDividendYield(e.symbol);
         if (!result) { noData++; continue; }
+        // 2026-12-02 VERIFIED（修正bug，不是改規則，查Vercel production runtime log找到的實際
+        // 錯誤）：原本用.toFixed(6)把數字變成字串再傳給$executeRawUnsafe，production環境下
+        // Postgres回報"column dividend_yield is of type numeric but expression is of type text"
+        // ——這才是這支排程連續多天0筆updated的真正原因，跟429/403封鎖完全無關。改成直接傳數字、
+        // SQL端加::numeric顯式轉型。
         await prisma.$executeRawUnsafe(
-          `UPDATE etfs SET dividend_yield = $2, updated_at = NOW() WHERE id = $1`,
-          e.id, (result.yieldPct / 100).toFixed(6),
+          `UPDATE etfs SET dividend_yield = $2::numeric, updated_at = NOW() WHERE id = $1`,
+          e.id, result.yieldPct / 100,
         );
         updated++;
       } catch (err) {
         if (err instanceof YahooTwDividendRateLimitedError) { rateLimited = { httpStatus: err.httpStatus }; break; }
+        console.error(`[yahoo-tw-dividend-yield] failed for ${e.symbol}:`, err instanceof Error ? err.message : String(err));
         failed++;
       }
       await sleep(pace);

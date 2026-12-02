@@ -350,12 +350,15 @@ export async function getStockDetail(symbol: string): Promise<ServiceResponse<{ 
       ];
     })(),
     ...(() => {
-      const rs = technical?.relativeStrength as { benchmarkIndexId?: string; rsLine?: number | null; relReturn20d?: number | null; relReturn60d?: number | null } | null | undefined;
+      const rs = technical?.relativeStrength as { benchmarkIndexId?: string; rsLine?: number | null; relReturn20d?: number | null; relReturn60d?: number | null; industryRelReturn20d?: number | null } | null | undefined;
       return [
         { key: "relativeStrength", label: "相對強弱（20日對大盤超額報酬）", value: numberOrNull(rs?.relReturn20d) },
         { key: "relStrengthLine", label: "相對強弱線", value: numberOrNull(rs?.rsLine) },
         { key: "relReturn20d", label: "相對基準報酬（20日）", value: numberOrNull(rs?.relReturn20d) },
         { key: "relReturn60d", label: "相對基準報酬（60日）", value: numberOrNull(rs?.relReturn60d) },
+        // 2026-12-02（使用者第2項技術決定）: 同市場、同產業（stocks.industry）股票的20日報酬平均
+        // 相比——同業不含自己少於5檔時後端就不會算，這裡維持null、不湊數顯示。
+        { key: "industryRelReturn20d", label: "相對產業表現（20日）", value: numberOrNull(rs?.industryRelReturn20d) },
       ];
     })(),
     // 2026-11-08（使用者回報第34輪第8點第二次指正）: volume這裡存的本來就是雅虎每日K線candle

@@ -127,7 +127,14 @@ export async function runNomuraProspectusFeeSync(deadlineMs: number = Date.now()
         written++;
       }
     } catch (e) {
-      failed.push({ fundName, error: e instanceof Error ? e.message : String(e) });
+      // 2026-12-02（使用者指示：不要再全部歸成failed，要在程式裡記錄實際錯誤訊息）：原本只把
+      // 錯誤塞進failed陣列回傳在HTTP response裡，production_scheduler_runs的details只存
+      // failedCount(數字)，Vercel runtime log完全沒有任何輸出——這支排程連續多天written=0，
+      // 卻連一行log都查不到真正原因。補上console.error，下一次排程跑完就能從Vercel Function
+      // Logs直接看到每一筆的實際錯誤訊息。
+      const msg = e instanceof Error ? e.message : String(e);
+      console.error(`[fund-prospectus-fee-sync] failed for "${fundName}":`, msg);
+      failed.push({ fundName, error: msg });
     }
   }
 

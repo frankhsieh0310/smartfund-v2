@@ -393,6 +393,49 @@ const RELATIVE_STRENGTH_BENCHMARK_BY_COUNTRY: Readonly<Record<string, string>> =
   CH: "smi", CA: "tsx-composite",
 };
 
+// 2026-12-02（使用者第2項技術決定）: 「相對產業表現」——用資料庫既有的industry欄位（sector幾乎
+// 沒有填值，70,378檔活躍股票裡只有2檔有sector、1,965檔有industry，不能用sector當分組依據），
+// 同市場(country)、同產業(industry)的其他股票當同業組。同業（不含自己）少於5檔就留空，不湊數、
+// 不猜。只對「目前最新一天」算一次（跟其他技術指標不同，這裡故意不是整段歷史都算——
+// stockService.ts/mobile detail頁本來就只讀最新一筆technical row，整段歷史算只是浪費，每天
+// 對每檔股票多查一次同業群組的成本已經足夠；如果以後有「歷史相對產業表現走勢圖」的需求再展開
+// 成整段歷史）。
+export async function computeIndustryRelativeReturn(
+  stockId: string, country: string | null, industry: string | null, asOfDate: string, lookbackDays: number, ownClose: number,
+): Promise<number | null> {
+  if (!country || !industry) return null;
+  const peers = await prisma.$queryRawUnsafe<{ id: string }[]>(
+    `SELECT id FROM stocks WHERE country = $1 AND industry = $2 AND is_active = true AND id <> $3`,
+    country, industry, stockId,
+  );
+  if (peers.length < 5) return null;
+  const peerIds = peers.map((p) => p.id);
+
+  const [ownPast] = await prisma.$queryRawUnsafe<{ close: string }[]>(
+    `SELECT close::text FROM stock_history WHERE stock_id = $1 AND date <= $2::date ORDER BY date DESC OFFSET $3 LIMIT 1`,
+    stockId, asOfDate, lookbackDays,
+  );
+  if (!ownPast) return null;
+  const ownReturn = (ownClose - Number(ownPast.close)) / Number(ownPast.close);
+
+  const peerReturns: number[] = [];
+  for (const peerId of peerIds) {
+    const rows = await prisma.$queryRawUnsafe<{ close: string }[]>(
+      `SELECT close::text FROM stock_history WHERE stock_id = $1 AND date <= $2::date ORDER BY date DESC LIMIT 1`,
+      peerId, asOfDate,
+    );
+    const [peerPast] = await prisma.$queryRawUnsafe<{ close: string }[]>(
+      `SELECT close::text FROM stock_history WHERE stock_id = $1 AND date <= $2::date ORDER BY date DESC OFFSET $3 LIMIT 1`,
+      peerId, asOfDate, lookbackDays,
+    );
+    if (!rows[0] || !peerPast || Number(peerPast.close) === 0) continue;
+    peerReturns.push((Number(rows[0].close) - Number(peerPast.close)) / Number(peerPast.close));
+  }
+  if (peerReturns.length < 5) return null; // 有效樣本（排除缺資料的同業）還是要至少5檔才算
+  const avgPeerReturn = peerReturns.reduce((a, b) => a + b, 0) / peerReturns.length;
+  return finite((ownReturn - avgPeerReturn) * 100);
+}
+
 async function fetchBenchmarkCloseByDate(indexId: string): Promise<Map<string, number>> {
   const rows = await prisma.$queryRawUnsafe<{ timestamp: Date; close: string }[]>(
     `SELECT timestamp, close::text FROM global_index_candles WHERE index_id = $1 AND interval = '1d' ORDER BY timestamp ASC`,
@@ -414,15 +457,25 @@ export async function refreshStockTechnical(stockId: string, sinceDate: string |
   const allRows = computeTechnicalSeries(prices);
   const marketStructureRows = computeMarketStructure(prices);
 
-  const [stockRow] = await prisma.$queryRawUnsafe<{ country: string | null }[]>(`SELECT country FROM stocks WHERE id = $1`, stockId);
+  const [stockRow] = await prisma.$queryRawUnsafe<{ country: string | null; industry: string | null }[]>(`SELECT country, industry FROM stocks WHERE id = $1`, stockId);
   const benchmarkIndexId = stockRow?.country ? RELATIVE_STRENGTH_BENCHMARK_BY_COUNTRY[stockRow.country] : undefined;
   const benchmarkCloseByDate = benchmarkIndexId ? await fetchBenchmarkCloseByDate(benchmarkIndexId) : new Map<string, number>();
   const relativeStrengthRows = computeRelativeStrength(prices, benchmarkCloseByDate);
 
+  const lastIndex = prices.length - 1;
+  const industryRelReturn20d = lastIndex >= 0
+    ? await computeIndustryRelativeReturn(stockId, stockRow?.country ?? null, stockRow?.industry ?? null, prices[lastIndex]!.date.toISOString().slice(0, 10), 20, prices[lastIndex]!.close)
+    : null;
+
   const combined = allRows.map((row, i) => ({
     ...row,
     marketStructure: JSON.stringify({ ...marketStructureRows[i], }),
-    relativeStrength: benchmarkIndexId ? JSON.stringify({ benchmarkIndexId, ...relativeStrengthRows[i] }) : null,
+    relativeStrength: (benchmarkIndexId || (i === lastIndex && industryRelReturn20d !== null))
+      ? JSON.stringify({
+          ...(benchmarkIndexId ? { benchmarkIndexId, ...relativeStrengthRows[i] } : {}),
+          ...(i === lastIndex && industryRelReturn20d !== null ? { industryRelReturn20d } : {}),
+        })
+      : null,
   }));
   const newRows = sinceDate ? combined.filter((r) => r.date > sinceDate) : combined;
   if (!writeEnabled || newRows.length === 0) return { rowsComputed: allRows.length, rowsWritten: 0 };
