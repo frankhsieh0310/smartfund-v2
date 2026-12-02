@@ -6,7 +6,6 @@
 // （不一致時列為異常，不是拿來自己選一個當正確答案），不是這次的主要讀取來源。
 import { prisma } from "@/lib/prisma";
 import { fetchQuoteSummary, rawNum, newRateStats, type RateStats } from "@/lib/yahoo/productSession";
-import { findCoreUniverseHeldStockIds } from "@/lib/cron/coreUniverseHeldStocks";
 
 const MODULES = ["summaryDetail", "financialData", "defaultKeyStatistics"];
 
@@ -68,25 +67,26 @@ async function hasStaleTwUsToday(): Promise<boolean> {
   return rows[0]?.exists ?? false;
 }
 
+// 2026-12-02（使用者第3項技術決定）: TW/US同步完當天額度後，原本只擴充到「核心母體ETF/基金
+// 實際持有」的海外股票——但個股詳情頁（反查/搜尋查到的任何股票）本益比/ROE等欄位是全市場都
+// 會顯示的，不是只服務選股反查。擴大成「TW/US做完當天的，就輪到全部其他活躍股票」，不是只挑
+// 核心母體持有的那一小部分，仍然維持「先台股美股、才輪到其他市場」的優先順序，仍然受同一套
+// 每輪額度限制（呼叫端的429/403就停，不換IP/header繞過），不是新增來源、只是擴大既有Yahoo
+// fundamentals同步的候選範圍。findCoreUniverseHeldStockIds()不再用在這裡（原本只是權衡額度
+// 用的窄範圍，現在直接服務全市場）。
 export async function findStaleFundamentalStocks(limit: number, afterTicker: string | null): Promise<StaleFundamentalStock[]> {
   const twUsNotDoneYet = await hasStaleTwUsToday();
-  // VERIFIED根因(2026-10-28, CLOUD_YAHOO_FUNDAMENTALS_REFRESH每輪都失敗): twUsNotDoneYet=true
-  // 時原本的SQL文字完全不含$4，但呼叫端還是傳了4個參數——Postgres沒辦法從SQL裡任何地方推斷
-  // $4的型別，直接丟42P18「could not determine data type of parameter $4」。改成SQL文字固定都
-  // 引用$4::text[]，twUsNotDoneYet=true時傳空陣列（ANY(ARRAY[])本來就不會多比對到任何東西，
-  // 等於沒有這個條件，邏輯不變）。
-  const heldStockIds = twUsNotDoneYet ? [] : await findCoreUniverseHeldStockIds();
   return prisma.$queryRawUnsafe<StaleFundamentalStock[]>(
     `SELECT s.id, s.ticker, s.yahoo_symbol AS "yahooSymbol", s.currency
        FROM stocks s
-      WHERE s.is_active AND (s.country IN ('TW', 'US') OR s.id = ANY($4::text[])) AND s.ticker > $2
+      WHERE s.is_active AND (s.country IN ('TW', 'US') OR $4::boolean) AND s.ticker > $2
         AND NOT EXISTS (
           SELECT 1 FROM stock_financial_facts f
            WHERE f.stock_id = s.id AND f.metric = $3 AND f.period_end = CURRENT_DATE
         )
       ORDER BY s.ticker ASC
       LIMIT $1`,
-    limit, afterTicker ?? "", SYNCED_MARKER_METRIC, heldStockIds,
+    limit, afterTicker ?? "", SYNCED_MARKER_METRIC, !twUsNotDoneYet,
   );
 }
 
