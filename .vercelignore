@@ -1,13 +1,13 @@
 .git
 .next
 node_modules
-artifacts
-debug
-review-output
-runtime
-runtime-status
-runtime-status - 複製
-tmp
+/artifacts
+/debug
+/review-output
+/runtime
+/runtime-status
+/runtime-status - 複製
+/tmp
 *.docx
 *.pdf
 *.xlsx
