@@ -6,7 +6,11 @@ import { beginRun, finishRun } from "@/lib/cloud-ingestion/runContext";
 import { syncJapanGovernmentYield, syncEuroAreaGovernmentYield } from "@/lib/cron/governmentYieldSync";
 
 export const runtime = "nodejs";
-export const maxDuration = 60;
+// 2026-12-02 VERIFIED（修正bug，不是改規則）：原本60秒遠遠不夠——日本單次fetch最多45秒
+// timeout，歐元區10個天期逐一fetch、每個最多45秒timeout+400ms間隔，最糟情況遠超過60秒。
+// 今天第一次真正上線那次就卡在IN_PROGRESS超過27分鐘沒結束（被Vercel平台硬殺掉、沒機會呼叫
+// finishRun收尾，留下孤兒紀錄），跟其他這個規模的cron一致改成280秒。
+export const maxDuration = 280;
 export const dynamic = "force-dynamic";
 
 const JOB = "CLOUD_GOVERNMENT_YIELD_SYNC";
