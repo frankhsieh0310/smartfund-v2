@@ -72,6 +72,52 @@ function lastDayOfMonth(dataMonth: string): string {
 const CHECKPOINT_BOUND: BoundedDbOptions = { maxWaitMs: 5_000, statementTimeoutMs: 10_000, timeoutMs: 15_000 };
 const REQUEST_SPACING_MS = 2_500; // 請求之間的間隔
 
+// 2026-12-02（VERIFIED bug fix，不是新規則）：CROSS_FUND_CONTAMINATION防呆原本只排除同一個
+// sourceId自己的m.fundIds，但多級別基金的「不同級別」在issuerFundMappings.ts裡是不同的
+// sourceId、各自map到不同的fund.id——同一個issuer的其他「兄弟級別」寫過的持股本來就該跟現在
+// 這個級別完全一樣（同一個基金、同一份持股，只是計價幣別/配息方式不同），卻被誤判成「別的、
+// 不相關的基金」而擋下。國泰投信191檔基金裡有31組多級別基金家族（例如"國泰國泰基金"7個級
+// 別），這是Cathay這支排程幾乎每次都CROSS_FUND_CONTAMINATION失敗的根因。
+// 修法：排除名單從「這個sourceId自己的fundIds」擴大成「基金名稱去掉結尾揭露文字跟最後一個
+// "-"之後的級別代號後相同」的所有fund.id（即同一基金家族的所有級別）。VERIFIED：原本想用
+// funds.company篩同一家投信再分組，但國泰投信的「I」機構級別（例如"國泰國泰基金-新台幣I"）
+// company欄位是空字串、不是"國泰投信"，company篩選法會漏掉這些級別，所以改成直接用issuer自己
+// mappings裡已知的基金家族基底名稱去全funds表比對，不依賴company欄位。
+export function familyBaseName(name: string): string {
+  const noDisclosure = name.replace(/\([^)]*\)\s*$/, "");
+  const idx = noDisclosure.lastIndexOf("-");
+  return (idx > 0 ? noDisclosure.slice(0, idx) : noDisclosure).trim();
+}
+
+async function buildFamilySiblingMap(mappings: IssuerFundMapping[]): Promise<Map<string, string[]>> {
+  const allFundIds = [...new Set(mappings.flatMap((m) => m.fundIds))];
+  const result = new Map<string, string[]>();
+  if (allFundIds.length === 0) return result;
+  const ownRows = await prisma.$queryRawUnsafe<{ id: string; name: string }[]>(
+    `SELECT id, name FROM funds WHERE id = ANY($1::text[])`,
+    allFundIds,
+  );
+  const knownBases = [...new Set(ownRows.map((r) => familyBaseName(r.name)))];
+  if (knownBases.length === 0) return result;
+  // 用「去掉結尾揭露文字+最後一個"-"之後的級別代號」後的基底名稱，去funds表找出所有同家族的
+  // fund.id——用SQL表達式重算一次同一套regexp_replace邏輯，確保跟JS端familyBaseName()結果一致。
+  const familyFunds = await prisma.$queryRawUnsafe<{ id: string; name: string }[]>(
+    `SELECT id, name FROM funds
+     WHERE regexp_replace(regexp_replace(name, '\\([^)]*\\)\\s*$', ''), '-[^-]*$', '') = ANY($1::text[])`,
+    knownBases,
+  );
+  const byBase = new Map<string, string[]>();
+  for (const f of familyFunds) {
+    const base = familyBaseName(f.name);
+    if (!byBase.has(base)) byBase.set(base, []);
+    byBase.get(base)!.push(f.id);
+  }
+  for (const f of familyFunds) {
+    result.set(f.id, byBase.get(familyBaseName(f.name))!);
+  }
+  return result;
+}
+
 function todayTaipeiKey(): string {
   return new Date(Date.now() + 8 * 60 * 60 * 1000).toISOString().slice(0, 10);
 }
@@ -144,6 +190,7 @@ export async function runIssuerMonthlyHoldings(
   const failedDetail: Array<{ sourceId: string; error: string }> = [];
   let lastSuccessSourceId: string | null = effectiveCheckpoint?.lastSymbol ?? null;
   let index = Math.max(startIndex, 0);
+  const familySiblingMap = await buildFamilySiblingMap(mappings);
 
   for (; index < mappings.length; index++) {
     if (Date.now() >= deadlineAt) break;
@@ -188,10 +235,11 @@ export async function runIssuerMonthlyHoldings(
       // 資料很可能被誤標到別的基金了，不寫入、記錄下來，不讓錯誤資料進holdings表。
       let contaminated = false;
       if (!alreadyHasThisMonth && writeEnabled) {
+        const excludeFundIds = [...new Set([...m.fundIds, ...m.fundIds.flatMap((id) => familySiblingMap.get(id) ?? [])])];
         const otherFundsRows = await prisma.$queryRawUnsafe<{ fund_id: string; holding_name: string; weight: string }[]>(
           `SELECT fund_id, holding_name, weight::text FROM holdings
            WHERE source = $1 AND as_of_date = $2::date AND asset_type = 'FUND' AND fund_id <> ALL($3::text[])`,
-          source, asOfDate, m.fundIds,
+          source, asOfDate, excludeFundIds,
         );
         const otherBatches = new Map<string, FundBatch>();
         for (const r of otherFundsRows) {
