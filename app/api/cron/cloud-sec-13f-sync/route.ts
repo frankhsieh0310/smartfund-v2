@@ -120,7 +120,7 @@ export async function GET(request: Request) {
             if (priorEffective) {
               // 不刪除舊資料列——只把舊版本標記成「不再是目前顯示版本」，保留成歷史紀錄。
               await tx.$executeRawUnsafe(
-                `UPDATE institutional_filings SET effective_version = false, status = 'SUPERSEDED', updated_at = NOW() WHERE id = $1`,
+                `UPDATE institutional_filings SET effective_version = false, status = 'SUPERSEDED', updated_at = NOW() WHERE id = $1::uuid`,
                 priorEffective.id,
               );
             }
@@ -131,7 +131,7 @@ export async function GET(request: Request) {
                   verification_status, parser_name, parser_version, information_table_url, source_row_count, parsed_row_count,
                   written_row_count, mapped_security_count, unmapped_security_count, reported_portfolio_value, provenance_status,
                   quality_status, created_at, updated_at)
-               VALUES ($1, $2, '13F_HR', 'US_13F', $3::date, $4::date, $5,
+               VALUES ($1::uuid, $2, '13F_HR', 'US_13F', $3::date, $4::date, $5,
                        $6, $10, $11, true, 'FILED', 'SEC EDGAR', NOW(),
                        'VERIFIED_OFFICIAL', 'sec-13f-information-table', '2.0.0', $7, $8, $8,
                        $8, 0, $8, $9, 'COMPLETE',
@@ -143,7 +143,7 @@ export async function GET(request: Request) {
               `INSERT INTO institutional_portfolio_snapshots
                  (id, institution_id, filing_id, reporting_period_end, position_count, reported_portfolio_value, source,
                   source_url, retrieved_at, verification_status, quality_status, freshness_status, created_at)
-               VALUES ($1, $2, $3, $4::date, $5, $6, 'SEC EDGAR 13F', $7, NOW(), 'VERIFIED_OFFICIAL', 'FULL_ROW_COUNT_MATCH', 'CURRENT_FILED', NOW())`,
+               VALUES ($1::uuid, $2, $3::uuid, $4::date, $5, $6, 'SEC EDGAR 13F', $7, NOW(), 'VERIFIED_OFFICIAL', 'FULL_ROW_COUNT_MATCH', 'CURRENT_FILED', NOW())`,
               snapshotId, institution.id, filingId, periodEnd, rows.length, reportedPortfolioValue, infoTableUrl,
             );
             for (let i = 0; i < rows.length; i++) {
@@ -159,7 +159,7 @@ export async function GET(request: Request) {
                     cusip, share_or_principal_type, put_call, investment_discretion, other_manager, voting_authority_sole,
                     voting_authority_shared, voting_authority_none, source_row_id, portfolio_weight, verification_status, quality_status)
                  VALUES (gen_random_uuid(), $1, $2, NULL, $3::date, $4, $5, 'SEC EDGAR 13F', $6,
-                         $7, NOW(), NOW(), $8, $9, $10, $11,
+                         $7, NOW(), NOW(), $8::uuid, $9::uuid, $10, $11,
                          $12, $13, $14, $15, $16, $17,
                          $18, $19, $20, $21, 'VERIFIED_OFFICIAL', 'SOURCE_ROW_COMPLETE')`,
                 institution.id, institution.displayName, periodEnd, row.shares, valueUsd, filing.accessionNumber,
@@ -174,7 +174,7 @@ export async function GET(request: Request) {
               if (row.cusip) {
                 await tx.$executeRawUnsafe(
                   `INSERT INTO institutional_security_mapping_queue (id, holding_id, cusip, issuer_name, title_of_class, status, created_at, updated_at)
-                   SELECT gen_random_uuid()::text, h.id, $1, $2, $3, 'NO_SECURITY_RECORD', NOW(), NOW()
+                   SELECT gen_random_uuid(), h.id, $1, $2, $3, 'NO_SECURITY_RECORD', NOW(), NOW()
                    FROM institutional_holdings h WHERE h.filing_id = $4 AND h.source_row_id = $5
                    ON CONFLICT DO NOTHING`,
                   row.cusip, row.nameOfIssuer, row.titleOfClass, filing.accessionNumber, String(i),
