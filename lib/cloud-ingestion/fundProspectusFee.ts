@@ -117,22 +117,40 @@ function rocToIso(roc: string): string | null {
   return `${year}-${String(m[2]).padStart(2, "0")}-${String(m[3]).padStart(2, "0")}`;
 }
 
+// 2026-12-02（VERIFIED，查Vercel production log找到的真正原因）: production連續多天written=0、
+// 全部failed，實際原因是Vercel Runtime Timeout Error（整支route的300秒硬上限用完），不是429/403
+// 封鎖。本地直接測試這支解析函式單筆能在15~20秒內成功，但getDocument()+逐頁getTextContent()這段
+// 完全沒有自己的時間上限——serverless環境缺少pdfjs預期的standardFontDataUrl資源，遇到有嵌入字型
+// 的PDF就會進入明顯變慢的字型載入fallback路徑（本地測試時也看到過"Ensure that the
+// standardFontDataUrl API parameter is provided"這個警告，只是本地夠快沒有察覺）。這裡：
+// (1) 用disableFontFace跳過字型載入（反正只需要文字內容、不需要畫出字型），
+// (2) 額外包一層60秒上限，單筆PDF解析卡住就直接失敗、記錄下來，不會拖垮整支route剩下的額度。
+const PDF_PARSE_TIMEOUT_MS = 60_000;
+
 export async function extractNomuraProspectusFee(filename: string, fundNameForLog: string): Promise<ProspectusFeeResult> {
   const pdfUrl = await resolveDownloadUrl(filename);
   const res = await fetchWithTimeout(pdfUrl, undefined, 30_000);
   const buf = new Uint8Array(await res.arrayBuffer());
   const pdfjsLib = await import("pdfjs-dist/legacy/build/pdf.mjs");
-  const doc = await pdfjsLib.getDocument({ data: buf }).promise;
 
-  // 2026-11-03 VERIFIED：每頁文字之間插入一個換行，不然表格剛好跨頁時，上一頁結尾文字會直接
-  // 黏到下一頁開頭的頁首文字（例如"...超過部份之野村投信 | 野村鴻運證券投資信託基金 15項目
-  // 計算方式或金額經理費按..."），把頁首/頁尾雜訊混進擷取的費率原文。
-  let fullText = "";
-  for (let p = 1; p <= Math.min(30, doc.numPages); p++) {
-    const page = await doc.getPage(p);
-    const content = await page.getTextContent();
-    fullText += "\n" + content.items.map((i: any) => i.str).join("") + "\n";
-  }
+  const parsePromise = (async () => {
+    const doc = await pdfjsLib.getDocument({ data: buf, disableFontFace: true, useSystemFonts: false }).promise;
+    // 2026-11-03 VERIFIED：每頁文字之間插入一個換行，不然表格剛好跨頁時，上一頁結尾文字會直接
+    // 黏到下一頁開頭的頁首文字（例如"...超過部份之野村投信 | 野村鴻運證券投資信託基金 15項目
+    // 計算方式或金額經理費按..."），把頁首/頁尾雜訊混進擷取的費率原文。
+    let fullText = "";
+    for (let p = 1; p <= Math.min(30, doc.numPages); p++) {
+      const page = await doc.getPage(p);
+      const content = await page.getTextContent();
+      fullText += "\n" + content.items.map((i: any) => i.str).join("") + "\n";
+    }
+    return fullText;
+  })();
+  const timeoutPromise = new Promise<never>((_, reject) =>
+    setTimeout(() => reject(new Error(`PDF_PARSE_TIMEOUT:${filename}`)), PDF_PARSE_TIMEOUT_MS),
+  );
+  const fullTextRaw = await Promise.race([parsePromise, timeoutPromise]);
+  let fullText = fullTextRaw;
   // 每頁頁首都是"野村投信 | <基金全名> <頁碼>"或"<頁碼> <基金全名>| 野村投信"，夾在換頁處會
   // 污染正好跨頁的費率段落，統一清掉。
   fullText = fullText.replace(/野村投信\s*\|\s*[^\n]*?證券投資信託基金\s*\d+/g, "\n").replace(/\d+\s*[^\n]*?證券投資信託基金\s*\|\s*野村投信/g, "\n");
