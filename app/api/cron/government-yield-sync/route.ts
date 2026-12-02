@@ -3,7 +3,7 @@
 // loop，不像ETF/Fund那種上萬筆的backfill），一次呼叫內跑完。
 import { isAuthorizedCron, unauthorizedCron } from "@/lib/cron/authorize";
 import { beginRun, finishRun } from "@/lib/cloud-ingestion/runContext";
-import { syncJapanGovernmentYield, syncEuroAreaGovernmentYield } from "@/lib/cron/governmentYieldSync";
+import { syncJapanGovernmentYield, syncEuroAreaGovernmentYield, syncGermanyGovernmentYield } from "@/lib/cron/governmentYieldSync";
 
 export const runtime = "nodejs";
 // 2026-12-02 VERIFIED（修正bug，不是改規則）：原本60秒遠遠不夠——日本單次fetch最多45秒
@@ -36,8 +36,14 @@ export async function GET(request: Request) {
     results.euroArea = { error: (e as Error).message };
     failed++;
   }
+  try {
+    results.germany = await syncGermanyGovernmentYield();
+  } catch (e) {
+    results.germany = { error: (e as Error).message };
+    failed++;
+  }
 
-  const attempted = 2;
+  const attempted = 3;
   const completed = attempted - failed;
   await finishRun(runId, JOB, "OFFICIAL_CENTRAL_BANK", started, {
     status: failed === 0 ? "COMPLETED" : failed === attempted ? "FAILED" : "PARTIAL",

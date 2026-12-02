@@ -16,6 +16,7 @@
 // EA_ZERO_COUPON_SPOT_SVENSSON等），維持歷史資料的連續性，不是另外開一條新的curve_code。
 import { createHash } from "node:crypto";
 import { prisma } from "@/lib/prisma";
+import * as XLSX from "xlsx";
 
 export function stableUuid(namespace: string, key: string): string {
   const hex = createHash("sha256").update(`${namespace}:${key}`).digest("hex").slice(0, 32).split("");
@@ -126,4 +127,98 @@ export async function syncEuroAreaGovernmentYield(): Promise<{ sinceDate: string
   }
   const { curvesWritten, pointsWritten } = await upsertCurveAndPoints(EA_CURVE_CODE, "EA", "EUR", "ZERO_COUPON_SPOT_SVENSSON", EA_SOURCE, byDate);
   return { sinceDate, curvesWritten, pointsWritten, tenorsFetched, tenorsFailed };
+}
+
+// ---- 德國（DE_PAR_BENCHMARK_BUND，4個代表性天期：2Y/5Y/10Y/30Y）----
+// 2026-12-02 VERIFIED（這次新查到，不是猜）：
+//   1. 德國聯邦財政局（Deutsche Finanzagentur）官方「Einzelaufstellung」清單
+//      （下載連結是官方download-center頁面裡的固定檔名einzelaufstellung_en.xlsx，不是猜的URL）
+//      列出所有流通中的德國公債，含ISIN／票面利率／發行日／到期日／各期末流通餘額——用這份
+//      官方清單挑出「每個天期分類裡最近發行、目前仍有流通餘額」的那一檔，就是市場慣例定義的
+//      「目前基準券」，不是自己猜哪一檔。
+//   2. 挑出ISIN之後，用Bundesbank SDMX API的BBSSY資料集查這檔券的「殖利率」序列——這裡原本
+//      用錯item code（KCP=淨價，不是殖利率；REN=殖利率才對，數字對得上現實中10年期德債
+//      殖利率應該在3%上下這個常識範圍，KCP查出來是97~98這種明顯是「價格」不是「利率」的數字，
+//      兩個都實測驗證過差異）。
+//   3. 天期分類用Bundesbank官方證券分類代碼：A610=2年期(Schatz)、A620=5年期(Bobl)、
+//      A630=10年期(Bund)、A640=30年期(Bund)。
+const DE_FINANZAGENTUR_LIST_URL = "https://www.deutsche-finanzagentur.de/fileadmin/user_upload/Institutionelle-investoren/berichtswesen/einzelaufstellung_en.xlsx";
+const DE_TENOR_SECURITY_CLASS: Array<[string, string, string]> = [
+  ["2Y", "A610", "Federal Treasury notes"],
+  ["5Y", "A620", "Federal notes"],
+  ["10Y", "A630", "10-year Federal bonds"],
+  ["30Y", "A640", "30-year Federal bonds"],
+];
+const DE_CURVE_CODE = "DE_PAR_BENCHMARK_BUND";
+const DE_SOURCE = "GERMANY_FINANZAGENTUR_BUNDESBANK_BBSSY";
+
+type DeSecurityRow = { type: string; isin: string; issuanceDate: string; outstandingLatest: number | null };
+
+function parseFinanzagenturSecurities(buf: ArrayBuffer): DeSecurityRow[] {
+  const wb = XLSX.read(buf, { type: "buffer" });
+  const sheet = wb.Sheets[wb.SheetNames[0]];
+  const grid: unknown[][] = XLSX.utils.sheet_to_json(sheet, { header: 1, raw: true });
+  // 每個天期分類的第一列，TYPE欄(A)跟ISIN欄(B)同一列都有值；該分類之後的列只有B(ISIN)有值，
+  // 直到出現"Subtotal"列結束這個分類——跟官方檔案本身的排版邏輯一致，不是自創規則。
+  const rows: DeSecurityRow[] = [];
+  let currentType: string | null = null;
+  for (const r of grid) {
+    const [a, b, , d, , , , , i] = r as unknown[];
+    if (typeof a === "string" && a.trim()) currentType = a.trim();
+    if (typeof b === "string" && /^DE[0-9A-Z]{10}$/.test(b)) {
+      const issuanceDate = typeof d === "string" ? d : null;
+      const outstanding = typeof i === "number" ? i : null;
+      if (currentType && issuanceDate) rows.push({ type: currentType, isin: b, issuanceDate, outstandingLatest: outstanding });
+    }
+  }
+  return rows;
+}
+
+async function fetchIsinYield(isin: string, securityClass: string, sinceDate: string | null): Promise<Array<{ observationDate: string; value: number }>> {
+  const url = `https://api.statistiken.bundesbank.de/rest/data/BBSSY/D.REN.EUR.${securityClass}.${isin}.A?startPeriod=${sinceDate ?? "2026-08-01"}`;
+  const res = await fetch(url, { headers: { Accept: "application/xml", "User-Agent": "SmartFund Government Yield/1.0" }, signal: AbortSignal.timeout(45_000) });
+  if (res.status === 401 || res.status === 403 || res.status === 429) throw new Error(`BUNDESBANK_RATE_LIMITED_${res.status}`);
+  if (!res.ok) throw new Error(`BUNDESBANK_HTTP_${res.status}`);
+  const xml = await res.text();
+  const out: Array<{ observationDate: string; value: number }> = [];
+  for (const m of xml.matchAll(/<generic:ObsDimension value="(\d{4}-\d{2}-\d{2})"\s*\/?>(?:<\/generic:ObsDimension>)?<generic:ObsValue value="([\d.]+)"/g)) {
+    const [, observationDate, valueStr] = m;
+    const value = Number(valueStr);
+    if (Number.isFinite(value) && (!sinceDate || observationDate > sinceDate)) out.push({ observationDate, value });
+  }
+  return out;
+}
+
+export async function syncGermanyGovernmentYield(): Promise<{ sinceDate: string | null; curvesWritten: number; pointsWritten: number; tenorsFetched: number; tenorsFailed: number; benchmarkIsins: Record<string, string> }> {
+  const sinceDate = await latestObservationDate(DE_CURVE_CODE, DE_SOURCE);
+
+  const listRes = await fetch(DE_FINANZAGENTUR_LIST_URL, { headers: { "User-Agent": "SmartFund Government Yield/1.0" }, signal: AbortSignal.timeout(45_000) });
+  if (listRes.status === 401 || listRes.status === 403 || listRes.status === 429) throw new Error(`DE_FINANZAGENTUR_RATE_LIMITED_${listRes.status}`);
+  if (!listRes.ok) throw new Error(`DE_FINANZAGENTUR_HTTP_${listRes.status}`);
+  const securities = parseFinanzagenturSecurities(await listRes.arrayBuffer());
+
+  const byDate = new Map<string, YieldObservation[]>();
+  let tenorsFetched = 0, tenorsFailed = 0;
+  const benchmarkIsins: Record<string, string> = {};
+  for (const [tenor, securityClass, typeLabel] of DE_TENOR_SECURITY_CLASS) {
+    const candidates = securities.filter((s) => s.type === typeLabel && (s.outstandingLatest ?? 0) > 0);
+    candidates.sort((a, b) => (a.issuanceDate < b.issuanceDate ? 1 : -1));
+    const benchmark = candidates[0];
+    if (!benchmark) { tenorsFailed++; continue; }
+    benchmarkIsins[tenor] = benchmark.isin;
+    try {
+      const points = await fetchIsinYield(benchmark.isin, securityClass, sinceDate);
+      for (const p of points) {
+        const list = byDate.get(p.observationDate) ?? [];
+        list.push({ tenor, observationDate: p.observationDate, value: p.value });
+        byDate.set(p.observationDate, list);
+      }
+      tenorsFetched++;
+    } catch {
+      tenorsFailed++;
+    }
+    await new Promise((r) => setTimeout(r, 400)); // 禮貌間隔，4個天期依序抓
+  }
+  const { curvesWritten, pointsWritten } = await upsertCurveAndPoints(DE_CURVE_CODE, "DE", "EUR", "PAR_BENCHMARK", DE_SOURCE, byDate);
+  return { sinceDate, curvesWritten, pointsWritten, tenorsFetched, tenorsFailed, benchmarkIsins };
 }
