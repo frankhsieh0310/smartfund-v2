@@ -28,7 +28,18 @@ const nextConfig: NextConfig = {
     // 轉譯（new Worker(new URL("./x.ts", import.meta.url))對server route不支援，建置會直接
     // 失敗），改用outputFileTracingIncludes把這支檔案原封不動帶進sitca-nav-sync這支route的
     // function bundle，執行時用process.cwd()算絕對路徑交給new Worker()。
-    "/api/cron/sitca-nav-sync": ["./lib/cloud-ingestion/fundProspectusFeeWorker.mjs"],
+    // 2026-12-03 VERIFIED（今晚排程實測log）：拿掉main thread那邊的死碼pdfjs-dist import後，
+    // worker.mjs自己的`import("pdfjs-dist/legacy/build/pdf.mjs")`報"Setting up fake worker
+    // failed: Cannot find module '.../pdf.worker.mjs'"——pdfjs-dist在Node環境一律會另外動態
+    // import它自己同目錄下的pdf.worker.mjs（即使邏輯上不需要真的開一條worker執行緒，這是pdfjs
+    // 內部架構，不是我們能關掉的選項），但Vercel的檔案追蹤（nft）只認得到worker.mjs這支檔案
+    // 本身靜態寫出來的"pdfjs-dist/legacy/build/pdf.mjs"這個路徑、不會連帶追蹤pdf.mjs內部動態
+    // 組出來的workerSrc路徑，所以pdf.worker.mjs沒被一起打包進deploy。明確把整個
+    // pdfjs-dist/legacy/build目錄都帶進去，不只帶pdf.mjs一個檔案。
+    "/api/cron/sitca-nav-sync": [
+      "./lib/cloud-ingestion/fundProspectusFeeWorker.mjs",
+      "./node_modules/pdfjs-dist/legacy/build/**",
+    ],
   },
 };
 
