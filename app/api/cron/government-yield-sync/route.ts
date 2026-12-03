@@ -3,7 +3,7 @@
 // loop，不像ETF/Fund那種上萬筆的backfill），一次呼叫內跑完。
 import { isAuthorizedCron, unauthorizedCron } from "@/lib/cron/authorize";
 import { beginRun, finishRun } from "@/lib/cloud-ingestion/runContext";
-import { syncJapanGovernmentYield, syncEuroAreaGovernmentYield, syncGermanyGovernmentYield } from "@/lib/cron/governmentYieldSync";
+import { syncJapanGovernmentYield, syncEuroAreaGovernmentYield, syncGermanyGovernmentYield, syncIrsConvergenceYield } from "@/lib/cron/governmentYieldSync";
 
 export const runtime = "nodejs";
 // 2026-12-02 VERIFIED（修正bug，不是改規則）：原本60秒遠遠不夠——日本單次fetch最多45秒
@@ -42,8 +42,20 @@ export async function GET(request: Request) {
     results.germany = { error: (e as Error).message };
     failed++;
   }
+  // 2026-12-03使用者決定：法/義/西改用ECB IRS月頻率10年期趨同標準利率（見
+  // lib/cron/governmentYieldSync.ts的syncIrsConvergenceYield註解）；3個國家用正式單一序列
+  // 查詢依序呼叫，不是列舉，禮貌間隔跟德國那段一致。
+  for (const country of ["FR", "IT", "ES"] as const) {
+    try {
+      results[`irs${country}`] = await syncIrsConvergenceYield(country);
+    } catch (e) {
+      results[`irs${country}`] = { error: (e as Error).message };
+      failed++;
+    }
+    await new Promise((r) => setTimeout(r, 400));
+  }
 
-  const attempted = 3;
+  const attempted = 6;
   const completed = attempted - failed;
   await finishRun(runId, JOB, "OFFICIAL_CENTRAL_BANK", started, {
     status: failed === 0 ? "COMPLETED" : failed === attempted ? "FAILED" : "PARTIAL",

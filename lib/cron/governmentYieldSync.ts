@@ -222,3 +222,77 @@ export async function syncGermanyGovernmentYield(): Promise<{ sinceDate: string 
   const { curvesWritten, pointsWritten } = await upsertCurveAndPoints(DE_CURVE_CODE, "DE", "EUR", "PAR_BENCHMARK", DE_SOURCE, byDate);
   return { sinceDate, curvesWritten, pointsWritten, tenorsFetched, tenorsFailed, benchmarkIsins };
 }
+
+// ---- 法國/義大利/西班牙（2026-12-03使用者決定：改用ECB IRS「趨同標準長期利率」10年期月資料，
+// 不用萬用字元列舉）----
+//
+// 背景（上一輪已查證、使用者已看過的結論）：ECB的YC dataflow（歐元區整體殖利率曲線，已接上的
+// EA那條）這個instrument組合下只有歐元區整體(U2)，沒有法/義/西個別國家序列；IRS dataflow
+// 有個別國家的序列，但只有月頻率，不是每日——使用者已核准改用這個月頻率序列（不要求每日），
+// 要求：(1)每個國家都用正式的、完整指定好所有維度的單一序列查詢（不要用"."萬用字元列舉去找
+// 序列，上一輪列舉查詢觸發過ECB WAF安全擋下），(2)回補完整歷史，(3)App畫面要清楚標示「每月
+// 更新」，不可呈現成每日。
+//
+// 序列key固定格式：IRS.M.<國別>.L.L40.CI.0000.EUR.N.Z
+//   M=月頻率、L=Long-term、L40=10年期、CI=Debt security issued、0000=無特定部門、EUR=歐元計價、
+//   N=New business coverage、Z=無特定對手部門。這個key組合已經用curl單獨測過FR/IT/ES三國，各自
+//   拿到HTTP 200的真實資料（FR回溯到2020年都有、IT/ES最新一期分別4.68%/4.066%，數字合理）。
+// curve_type故意標成"PAR_CONVERGENCE_10Y_MONTHLY"（不是跟日、德那幾條一樣的日頻率curve_type
+// 字串），讓資料庫層面就能跟每日資料分開辨識，之後畫面要顯示時能依curve_type判斷要不要加
+// 「每月更新」標籤——目前整個App/手機版都還沒有任何畫面在顯示yield_curves這張表的資料（日本/
+// 歐元區/德國這幾條也是），這點已經在報告裡另外說明，不是這次漏做。
+const IRS_CURVE_CODE_BY_COUNTRY: Readonly<Record<string, string>> = {
+  FR: "FR_PAR_CONVERGENCE_10Y_MONTHLY",
+  IT: "IT_PAR_CONVERGENCE_10Y_MONTHLY",
+  ES: "ES_PAR_CONVERGENCE_10Y_MONTHLY",
+};
+const IRS_SOURCE = "ECB_IRS_CONVERGENCE_10Y_MONTHLY";
+const IRS_CURVE_TYPE = "PAR_CONVERGENCE_10Y_MONTHLY";
+
+async function fetchIrsConvergenceYield(countryCode: string, sinceYearMonth: string | null): Promise<Array<{ observationDate: string; value: number }>> {
+  // 正式、完整指定維度的單一序列查詢，不含任何"."萬用字元列舉。
+  const key = `M.${countryCode}.L.L40.CI.0000.EUR.N.Z`;
+  const startPeriod = sinceYearMonth ?? "1999-01";
+  const url = `https://data-api.ecb.europa.eu/service/data/IRS/${key}?format=csvdata&startPeriod=${startPeriod}`;
+  const res = await fetch(url, { headers: { Accept: "text/csv", "User-Agent": "SmartFund Government Yield/1.0" }, signal: AbortSignal.timeout(45_000) });
+  if (res.status === 401 || res.status === 403 || res.status === 429) throw new Error(`ECB_IRS_RATE_LIMITED_${res.status}`);
+  if (!res.ok) throw new Error(`ECB_IRS_HTTP_${res.status}`);
+  const csv = await res.text();
+  const lines = csv.trim().split("\n");
+  if (lines.length < 2) return [];
+  const header = lines[0].split(",");
+  const periodIdx = header.indexOf("TIME_PERIOD");
+  const valueIdx = header.indexOf("OBS_VALUE");
+  const out: Array<{ observationDate: string; value: number }> = [];
+  for (const line of lines.slice(1)) {
+    const cols = line.split(",");
+    const yearMonth = cols[periodIdx]; // "YYYY-MM"
+    const value = Number(cols[valueIdx]);
+    if (!yearMonth || !Number.isFinite(value)) continue;
+    // ECB月資料的TIME_PERIOD是"YYYY-MM"，沒有實際的「日」——統一記成該月最後一天，跟
+    // yield_curves.curve_date(date型別)相容，同時在語意上代表「這個月的觀測值」。
+    const [y, m] = yearMonth.split("-").map(Number);
+    const lastDay = new Date(y, m, 0).getDate();
+    const observationDate = `${yearMonth}-${String(lastDay).padStart(2, "0")}`;
+    if (sinceYearMonth && yearMonth <= sinceYearMonth) continue;
+    out.push({ observationDate, value });
+  }
+  return out;
+}
+
+export async function syncIrsConvergenceYield(countryCode: "FR" | "IT" | "ES"): Promise<{ sinceDate: string | null; curvesWritten: number; pointsWritten: number }> {
+  const curveCode = IRS_CURVE_CODE_BY_COUNTRY[countryCode];
+  const sinceDate = await latestObservationDate(curveCode, IRS_SOURCE);
+  // latestObservationDate回傳的是完整日期(YYYY-MM-DD，我們自己存的「該月最後一天」)，ECB的
+  // startPeriod參數對月頻率資料要用"YYYY-MM"格式，取月份部分即可。
+  const sinceYearMonth = sinceDate ? sinceDate.slice(0, 7) : null;
+  const points = await fetchIrsConvergenceYield(countryCode, sinceYearMonth);
+  const byDate = new Map<string, YieldObservation[]>();
+  for (const p of points) {
+    const list = byDate.get(p.observationDate) ?? [];
+    list.push({ tenor: "10Y", observationDate: p.observationDate, value: p.value });
+    byDate.set(p.observationDate, list);
+  }
+  const { curvesWritten, pointsWritten } = await upsertCurveAndPoints(curveCode, countryCode, "EUR", IRS_CURVE_TYPE, IRS_SOURCE, byDate);
+  return { sinceDate, curvesWritten, pointsWritten };
+}
