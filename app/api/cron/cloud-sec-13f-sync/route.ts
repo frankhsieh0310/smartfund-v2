@@ -116,6 +116,10 @@ export async function GET(request: Request) {
         if (writeEnabled) {
           const filingId = randomUUID();
           const snapshotId = randomUUID();
+          // 2026-12-03 VERIFIED（今晚排程實測log）: Prisma互動式transaction預設timeout是5000ms，
+          // 這個transaction裡每一筆holding都是一次INSERT（有些institution一次申報幾百筆持股），
+          // 10個institution超過5000ms被Prisma自己判定"Transaction already closed"中止——不是
+          // uuid/text型別問題（那個已經修過），是單純transaction時間預算不夠，拉長到30秒。
           await prisma.$transaction(async (tx) => {
             if (priorEffective) {
               // 不刪除舊資料列——只把舊版本標記成「不再是目前顯示版本」，保留成歷史紀錄。
@@ -181,7 +185,7 @@ export async function GET(request: Request) {
                 );
               }
             }
-          });
+          }, { timeout: 30_000 });
         }
         if (isAmendmentOfExisting) amendmentsApplied++; else newFilings++;
       } catch (error) {
