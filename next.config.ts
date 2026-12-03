@@ -24,6 +24,11 @@ const nextConfig: NextConfig = {
     "/api/cron/etf-official-holdings": ["./node_modules/@sparticuz/chromium/bin/**"],
     "/api/cron/etf-official-holdings-canary": ["./node_modules/@sparticuz/chromium/bin/**"],
     "/api/cron/daily-health-report": ["./node_modules/@sparticuz/chromium/bin/**"],
+    // 2026-12-03：FUND_PROSPECTUS_FEE_SYNC的worker_threads worker是純JS、不經過Turbopack
+    // 轉譯（new Worker(new URL("./x.ts", import.meta.url))對server route不支援，建置會直接
+    // 失敗），改用outputFileTracingIncludes把這支檔案原封不動帶進sitca-nav-sync這支route的
+    // function bundle，執行時用process.cwd()算絕對路徑交給new Worker()。
+    "/api/cron/sitca-nav-sync": ["./lib/cloud-ingestion/fundProspectusFeeWorker.mjs"],
   },
 };
 

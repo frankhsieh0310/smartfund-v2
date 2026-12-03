@@ -14,7 +14,8 @@
 // 非superseded share class的對應欄位。
 import { prisma } from "@/lib/prisma";
 import { readCheckpoint, writeCheckpoint } from "@/lib/cloud-ingestion/runContext";
-import { extractNomuraProspectusFee, listNomuraFilings } from "@/lib/cloud-ingestion/fundProspectusFee";
+import { listNomuraFilings } from "@/lib/cloud-ingestion/fundProspectusFee";
+import { extractNomuraProspectusFeeInWorker } from "@/lib/cloud-ingestion/fundProspectusFeeWorkerClient";
 
 export function isFundProspectusFeeWriteEnabled(): boolean {
   return process.env.FUND_PROSPECTUS_FEE_WRITE?.trim() === "on";
@@ -110,16 +111,12 @@ export async function runNomuraProspectusFeeSync(deadlineMs: number = Date.now()
     matched++;
 
     try {
-      // 2026-12-02（VERIFIED，第二次修正）：上一輪只在extractNomuraProspectusFee內部的PDF
-      // 解析段包了一層60秒timeout，結果production還是整支route卡滿300秒硬上限、連
-      // console.error都沒印出來——代表卡住的不是（或不只是）那一段，可能是resolveDownloadUrl
-      // 或fetch之後讀取回應body這幾步其中之一真的掛住、沒有正確被AbortController中止。這裡在
-      // 呼叫端再包一層獨立的60秒上限，不管是哪一步卡住，這一筆最多佔用60秒就會被判定失敗、
-      // 繼續下一筆，不會再拖垮整支route。
-      const result = await Promise.race([
-        extractNomuraProspectusFee(filing.filename, fundName),
-        new Promise<never>((_, reject) => setTimeout(() => reject(new Error(`FUND_ITEM_TIMEOUT:${fundName}`)), 60_000)),
-      ]);
+      // 2026-12-03（使用者指示，第三次修正）：前兩輪都在主執行緒用Promise.race包60秒timeout，
+      // production實測兩次都還是整支route卡滿300秒硬上限、連console.error都沒印出來——如果卡住
+      // 的根因是pdfjs同步解析把event loop整個佔住，同一條執行緒裡的計時器callback根本排不上，
+      // race等於沒接上。改成丟進獨立worker_threads執行緒，逾時用worker.terminate()從外部強制
+      // 砍掉，即使對方完全同步阻塞中也能中止，不會再拖垮整支route剩下的時間。
+      const result = await extractNomuraProspectusFeeInWorker(filing.filename, fundName, 60_000);
       dryRunRows.push({
         fundName, matchedFundIds, mgmtFeeText: result.mgmtFeeText, custodianFeeText: result.custodianFeeText,
         inceptionDate: result.inceptionDate, sourceUrl: result.sourceUrl,
