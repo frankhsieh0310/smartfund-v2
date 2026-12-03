@@ -110,7 +110,16 @@ export async function runNomuraProspectusFeeSync(deadlineMs: number = Date.now()
     matched++;
 
     try {
-      const result = await extractNomuraProspectusFee(filing.filename, fundName);
+      // 2026-12-02（VERIFIED，第二次修正）：上一輪只在extractNomuraProspectusFee內部的PDF
+      // 解析段包了一層60秒timeout，結果production還是整支route卡滿300秒硬上限、連
+      // console.error都沒印出來——代表卡住的不是（或不只是）那一段，可能是resolveDownloadUrl
+      // 或fetch之後讀取回應body這幾步其中之一真的掛住、沒有正確被AbortController中止。這裡在
+      // 呼叫端再包一層獨立的60秒上限，不管是哪一步卡住，這一筆最多佔用60秒就會被判定失敗、
+      // 繼續下一筆，不會再拖垮整支route。
+      const result = await Promise.race([
+        extractNomuraProspectusFee(filing.filename, fundName),
+        new Promise<never>((_, reject) => setTimeout(() => reject(new Error(`FUND_ITEM_TIMEOUT:${fundName}`)), 60_000)),
+      ]);
       dryRunRows.push({
         fundName, matchedFundIds, mgmtFeeText: result.mgmtFeeText, custodianFeeText: result.custodianFeeText,
         inceptionDate: result.inceptionDate, sourceUrl: result.sourceUrl,
