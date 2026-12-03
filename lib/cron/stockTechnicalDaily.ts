@@ -318,9 +318,22 @@ async function findStaleStocksByCountry(countries: string[], limit: number, afte
   return prisma.$queryRawUnsafe<StaleStock[]>(
     `SELECT s.id, s.ticker,
             (SELECT MAX(t.date)::text FROM stock_technical t WHERE t.stock_id = s.id) AS "latestTechnicalDate",
-            NOT EXISTS (
-              SELECT 1 FROM stock_history h WHERE h.stock_id = s.id
-                AND h.date > COALESCE((SELECT MAX(t.date) FROM stock_technical t WHERE t.stock_id = s.id), '1900-01-01'::date)
+            (
+              EXISTS (
+                SELECT 1 FROM stock_technical t WHERE t.stock_id = s.id
+                  AND t.date = (SELECT MAX(t2.date) FROM stock_technical t2 WHERE t2.stock_id = s.id)
+                  AND (
+                    t.market_structure IS NULL
+                    -- 2026-12-03 VERIFIED（今晚排程實測log）：相對產業表現(industryRelReturn20d)
+                    -- 這1,963檔有industry分類的股票，今天的最新一列全部漏掉這個欄位（只缺這一個，
+                    -- market_structure/relative_strength其他欄位都正常有值）——直接重新呼叫同一套
+                    -- 計算函式(computeIndustryRelativeReturn)驗證過數字算得出來、不是函式本身壞掉，
+                    -- 原因還沒查到確切根因，但既有的market_structure IS NULL這個canary抓不到這批
+                    -- （因為market_structure本身不是NULL），額外多一個canary：有industry分類、
+                    -- 但relative_strength裡沒有industryRelReturn20d這個key，一樣算成需要backfill。
+                    OR (s.industry IS NOT NULL AND NOT (COALESCE(t.relative_strength, '{}'::jsonb) ? 'industryRelReturn20d'))
+                  )
+              )
             ) AS "needsColumnBackfill"
        FROM stocks s
       WHERE s.is_active AND s.country = ANY($3::text[]) AND s.ticker > $2
@@ -332,7 +345,10 @@ async function findStaleStocksByCountry(countries: string[], limit: number, afte
           OR EXISTS (
             SELECT 1 FROM stock_technical t WHERE t.stock_id = s.id
               AND t.date = (SELECT MAX(t2.date) FROM stock_technical t2 WHERE t2.stock_id = s.id)
-              AND t.market_structure IS NULL
+              AND (
+                t.market_structure IS NULL
+                OR (s.industry IS NOT NULL AND NOT (COALESCE(t.relative_strength, '{}'::jsonb) ? 'industryRelReturn20d'))
+              )
           )
         )
       ORDER BY s.ticker ASC
