@@ -1,0 +1,82 @@
+// 2026-12-03（使用者指示）: 公債殖利率顯示頁——設計稿等ChatGPT提供、頁面名稱等使用者決定，
+// 這次只準備後端讀取介面，不做畫面。資料來源是lib/cron/governmentYieldSync.ts寫的
+// yield_curves/yield_curve_points（日本/歐元區/德國/英國/美國既有，法/義/西本輪新增）。
+//
+// 頻率標記：curve_type字串含"MONTHLY"的（目前只有法/義/西的PAR_CONVERGENCE_10Y_MONTHLY）
+// 標成monthly，其餘標成daily——不是用抓取排程週期推算，是直接看寫入時的curve_type本身，
+// 這樣就算之後curve_type命名規則變了，這裡也不會因為自己另外維護一份判斷清單而跟寫入端脫節。
+import { prisma } from "../../prisma.ts";
+
+export type YieldFrequency = "daily" | "monthly";
+
+export type GovernmentYieldCurveSummary = {
+  curveCode: string;
+  country: string;
+  currency: string;
+  curveType: string;
+  source: string;
+  frequency: YieldFrequency;
+  latestDate: string | null;
+};
+
+export type GovernmentYieldPoint = { tenor: string; yield: number };
+
+export type GovernmentYieldHistoryPoint = { date: string; yield: number };
+
+function inferFrequency(curveType: string): YieldFrequency {
+  return curveType.toUpperCase().includes("MONTHLY") ? "monthly" : "daily";
+}
+
+/** 列出目前資料庫裡有資料的每一條公債殖利率曲線（國家+curve_code），含最新觀測日期。 */
+export async function listGovernmentYieldCurves(): Promise<GovernmentYieldCurveSummary[]> {
+  const rows = await prisma.$queryRawUnsafe<Array<{
+    curve_code: string; country: string; currency: string; curve_type: string; source: string; latest_date: Date | null;
+  }>>(
+    `SELECT curve_code, country, currency, curve_type, source, MAX(curve_date) AS latest_date
+       FROM yield_curves
+      GROUP BY curve_code, country, currency, curve_type, source
+      ORDER BY country, curve_code`,
+  );
+  return rows.map((r) => ({
+    curveCode: r.curve_code,
+    country: r.country,
+    currency: r.currency,
+    curveType: r.curve_type,
+    source: r.source,
+    frequency: inferFrequency(r.curve_type),
+    latestDate: r.latest_date ? r.latest_date.toISOString().slice(0, 10) : null,
+  }));
+}
+
+/** 單一curve_code目前最新一天、各天期的殖利率（例如德國最新一天的2Y/5Y/10Y/30Y）。 */
+export async function getLatestYieldsByCurve(curveCode: string): Promise<{ date: string | null; points: GovernmentYieldPoint[] }> {
+  const latest = await prisma.$queryRawUnsafe<Array<{ curve_date: Date }>>(
+    `SELECT curve_date FROM yield_curves WHERE curve_code = $1 ORDER BY curve_date DESC LIMIT 1`,
+    curveCode,
+  );
+  if (!latest.length) return { date: null, points: [] };
+  const date = latest[0].curve_date.toISOString().slice(0, 10);
+  const points = await prisma.$queryRawUnsafe<Array<{ tenor: string; yield: string }>>(
+    `SELECT p.tenor, p.yield::text AS yield
+       FROM yield_curve_points p
+       JOIN yield_curves c ON c.id = p.curve_id
+      WHERE c.curve_code = $1 AND c.curve_date = $2::date
+      ORDER BY p.tenor_days NULLS LAST, p.tenor_months NULLS LAST, p.tenor`,
+    curveCode, date,
+  );
+  return { date, points: points.map((p) => ({ tenor: p.tenor, yield: Number(p.yield) })) };
+}
+
+/** 單一curve_code、單一天期的歷史走勢（例如德國10Y過去N天/月的序列）。sinceDate為null時回傳全部。 */
+export async function getYieldHistory(curveCode: string, tenor: string, sinceDate: string | null = null): Promise<GovernmentYieldHistoryPoint[]> {
+  const rows = await prisma.$queryRawUnsafe<Array<{ observation_date: Date; yield: string }>>(
+    `SELECT p.observation_date, p.yield::text AS yield
+       FROM yield_curve_points p
+       JOIN yield_curves c ON c.id = p.curve_id
+      WHERE c.curve_code = $1 AND p.tenor = $2
+        AND ($3::date IS NULL OR p.observation_date >= $3::date)
+      ORDER BY p.observation_date ASC`,
+    curveCode, tenor, sinceDate,
+  );
+  return rows.map((r) => ({ date: r.observation_date.toISOString().slice(0, 10), yield: Number(r.yield) }));
+}
