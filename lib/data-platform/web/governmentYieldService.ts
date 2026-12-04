@@ -145,3 +145,45 @@ export async function getUsTreasuryHistory(tenor: string, sinceDate: string | nu
 export function computeSpreadBp(longYield: number, shortYield: number): number {
   return Math.round((longYield - shortYield) * 100);
 }
+
+/** 指定curve_code在「小於等於targetDate」裡最接近的那個curve_date，當天每個天期的殖利率
+ * （殖利率曲線比較：跟歷史曲線比較時用，例如「1個月前」的完整曲線）。找不到資料時回傳null，
+ * 不補造。 */
+export async function getYieldCurveAtOrBefore(curveCode: string, targetDate: string): Promise<{ date: string; points: GovernmentYieldPoint[] } | null> {
+  const curve = await prisma.$queryRawUnsafe<Array<{ curve_date: Date }>>(
+    `SELECT curve_date FROM yield_curves WHERE curve_code = $1 AND curve_date <= $2::date ORDER BY curve_date DESC LIMIT 1`,
+    curveCode, targetDate,
+  );
+  if (!curve.length) return null;
+  const date = curve[0].curve_date.toISOString().slice(0, 10);
+  const points = await prisma.$queryRawUnsafe<Array<{ tenor: string; yield: string }>>(
+    `SELECT p.tenor, p.yield::text AS yield FROM yield_curve_points p
+       JOIN yield_curves c ON c.id = p.curve_id
+      WHERE c.curve_code = $1 AND c.curve_date = $2::date
+      ORDER BY p.tenor_days NULLS LAST, p.tenor_months NULLS LAST, p.tenor`,
+    curveCode, date,
+  );
+  return { date, points: points.map((p) => ({ tenor: p.tenor, yield: Number(p.yield) })) };
+}
+
+/** 美國公債：指定日期（或之前最近一筆）的完整天期曲線——跟yield_curves系統分開存放，另外寫
+ * 一支對稱的版本，呼叫端不需要關心底層是哪張表。 */
+export async function getUsTreasuryCurveAtOrBefore(targetDate: string): Promise<{ date: string; points: GovernmentYieldPoint[] } | null> {
+  const dateRow = await prisma.$queryRawUnsafe<Array<{ date: Date }>>(
+    `SELECT v.date FROM economic_values v JOIN economic_series s ON s.id = v.series_id
+      WHERE s.series_id = $1 AND v.date <= $2::date ORDER BY v.date DESC LIMIT 1`,
+    US_TREASURY_TENORS["10Y"], targetDate,
+  );
+  if (!dateRow.length) return null;
+  const date = dateRow[0].date.toISOString().slice(0, 10);
+  const points: GovernmentYieldPoint[] = [];
+  for (const [tenor, seriesId] of Object.entries(US_TREASURY_TENORS)) {
+    const rows = await prisma.$queryRawUnsafe<Array<{ value: string }>>(
+      `SELECT v.value::text AS value FROM economic_values v JOIN economic_series s ON s.id = v.series_id
+        WHERE s.series_id = $1 AND v.date = $2::date`,
+      seriesId, date,
+    );
+    if (rows.length) points.push({ tenor, yield: Number(rows[0].value) });
+  }
+  return { date, points };
+}
