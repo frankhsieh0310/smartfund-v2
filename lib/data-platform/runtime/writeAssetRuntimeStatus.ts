@@ -78,8 +78,15 @@ type StatusUpdate = Omit<AssetRuntimeStatus, "HEARTBEAT_AT" | "LAST_PROGRESS_AT"
   progressChanged?: boolean;
 };
 
+// 2026-12-04 VERIFIED（查production_scheduler_runs.error找到的真正原因）: macro-production-daily
+// 連續執行都FAILED，錯誤是"ENOENT: no such file or directory, mkdir '/var/task/runtime-status'"
+// ——process.cwd()在Vercel serverless function裡解析到/var/task，這個目錄是唯讀的，只有/tmp
+// 可以寫。這支檔案本來就只是給人看的進度狀態檔（不影響實際資料抓取/寫入邏輯本身），本機/Railway
+// 用process.cwd()維持原行為，偵測到Vercel環境時改寫到/tmp（Lambda容器唯一可寫的地方）。
+const RUNTIME_STATUS_DIR = process.env.VERCEL ? "/tmp/runtime-status" : resolve(process.cwd(), "runtime-status");
+
 export async function writeAssetRuntimeStatus(update: StatusUpdate): Promise<void> {
-  const file = resolve(process.cwd(), "runtime-status", `${update.ASSET.toLowerCase().replaceAll("_", "-")}.json`);
+  const file = resolve(RUNTIME_STATUS_DIR, `${update.ASSET.toLowerCase().replaceAll("_", "-")}.json`);
   const previous = await readFile(file, "utf8").then(value => JSON.parse(value) as AssetRuntimeStatus).catch(() => null);
   const heartbeatAt = update.HEARTBEAT_AT ?? new Date().toISOString();
   const progressChanged = update.progressChanged === true;

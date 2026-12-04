@@ -46,8 +46,13 @@ type MacroStatusUpdate = {
 type Previous = Partial<MacroStatusUpdate>;
 const select = <T>(next: T | undefined, prior: T | undefined, fallback: T): T => next !== undefined ? next : prior !== undefined ? prior : fallback;
 
+// 2026-12-04：跟writeAssetRuntimeStatus.ts同一個理由改用/tmp（Vercel serverless function的
+// process.cwd()唯讀）——這裡本來就有.catch(()=>({}))吞掉讀取失敗，但統一路徑常數比較不會兩邊
+// 各自維護出不一致的行為。
+const RUNTIME_STATUS_DIR = process.env.VERCEL ? "/tmp/runtime-status" : resolve(process.cwd(), "runtime-status");
+
 export async function writeMacroRuntimeStatus(update: MacroStatusUpdate): Promise<void> {
-  const file = resolve(process.cwd(), "runtime-status", "macro.json");
+  const file = resolve(RUNTIME_STATUS_DIR, "macro.json");
   const previous: Previous = await readFile(file, "utf8").then(value => JSON.parse(value) as Previous).catch(() => ({} as Previous));
   await writeAssetRuntimeStatus({
     ASSET: "MACRO",
