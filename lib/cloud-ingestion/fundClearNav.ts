@@ -71,6 +71,41 @@ export async function searchFundClearByName(name: string): Promise<FundClearSear
   });
 }
 
+type FundClearPictureRow = { navDate: string; nav: string; navChangeRate: number; newestNav: number };
+
+// 2026-12-04（使用者指示：首批4檔30天不夠，要完整歷史淨值直到成立日）：「歷史淨值」區塊的文字
+// 表格固定只顯示最近約30筆（分頁沒有「下一頁」可點），不夠。但畫面上「歷史淨值變動走勢圖」有
+// 30天/60天/90天/一年/三年/五年的官方內建範圍切換鈕——VERIFIED：實際點擊「五年」（這個頁面
+// 提供的最長範圍）後，頁面本身會打一支它自己原本就會打的API
+// （POST /api/onshore/fund-basic/query-nav-value/picture）取得該範圍的完整淨值陣列（在這裡
+// 測到236筆，涵蓋官方顯示的「Chart data ranges from ... to ...」全部區間）。我們不是去猜這支
+// API沒公開的payload格式——是在無頭瀏覽器裡「按下官方頁面本來就有的這顆按鈕」，然後讀取
+// 「頁面自己送出的這個請求」的回應，等同於照抄一個真人會做的操作，不是另外繞過去發明請求。
+// 如果基金成立日期早於五年前，這個官方UI本身能回補的範圍也只到五年——這是官方頁面本身的
+// 上限，不是我們刻意少抓。
+async function clickLongestRangeAndCapture(page: Parameters<Parameters<typeof withPage>[0]>[0]): Promise<FundClearPictureRow[]> {
+  const responsePromise = page.waitForResponse(
+    (res) => res.url().includes("/api/onshore/fund-basic/query-nav-value/picture") && res.request().method() === "POST",
+    { timeout: 15_000 },
+  ).catch(() => null);
+
+  const clicked = await page.evaluate(() => {
+    const label = [...document.querySelectorAll("label")].find((el) => el.textContent?.trim() === "五年");
+    if (!label) return false;
+    (label as HTMLElement).click();
+    return true;
+  });
+  if (!clicked) return [];
+
+  const res = await responsePromise;
+  if (!res) return [];
+  try {
+    return (await res.json()) as FundClearPictureRow[];
+  } catch {
+    return [];
+  }
+}
+
 export async function fetchFundClearNavHistory(code: string): Promise<{ name: string; points: FundClearNavPoint[] }> {
   return withPage(async (page) => {
     await page.goto(`${BASE_URL}/fund-basic-info?site=onshore&key=${encodeURIComponent(code)}&tab=fund-nav`, {
@@ -91,14 +126,29 @@ export async function fetchFundClearNavHistory(code: string): Promise<{ name: st
     // 都回傳，呼叫端對中英文名稱都試一次比對。
     const name = lines.slice(-2).join(" / ");
 
-    const idx = text.indexOf("歷史淨值");
-    const scope = idx >= 0 ? text.slice(idx) : text;
+    const rows = await clickLongestRangeAndCapture(page);
+    const seen = new Set<string>();
     const points: FundClearNavPoint[] = [];
-    // VERIFIED格式：「YYYY/MM/DD\n淨值數字」交替出現（見這個檔案開頭註解描述的實測畫面）。
-    for (const m of scope.matchAll(/(\d{4})\/(\d{2})\/(\d{2})\n([\d.]+)/g)) {
-      const [, y, mo, d, navStr] = m;
-      const nav = Number(navStr);
-      if (Number.isFinite(nav) && nav > 0) points.push({ date: `${y}-${mo}-${d}`, nav });
+    if (rows.length) {
+      for (const r of rows) {
+        const m = r.navDate?.match(/^(\d{4})\/(\d{2})\/(\d{2})$/);
+        const nav = Number(r.nav);
+        if (!m || !Number.isFinite(nav) || nav <= 0) continue;
+        const date = `${m[1]}-${m[2]}-${m[3]}`;
+        if (seen.has(date)) continue;
+        seen.add(date);
+        points.push({ date, nav });
+      }
+      points.sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
+    } else {
+      // 五年範圍按鈕點擊失敗/逾時時的備援：退回原本從「歷史淨值」文字表格解析（約30筆）。
+      const idx = text.indexOf("歷史淨值");
+      const scope = idx >= 0 ? text.slice(idx) : text;
+      for (const m of scope.matchAll(/(\d{4})\/(\d{2})\/(\d{2})\n([\d.]+)/g)) {
+        const [, y, mo, d, navStr] = m;
+        const navVal = Number(navStr);
+        if (Number.isFinite(navVal) && navVal > 0) points.push({ date: `${y}-${mo}-${d}`, nav: navVal });
+      }
     }
     return { name, points };
   });
