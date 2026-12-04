@@ -120,6 +120,9 @@ export async function GET(request: Request) {
           // 這個transaction裡每一筆holding都是一次INSERT（有些institution一次申報幾百筆持股），
           // 10個institution超過5000ms被Prisma自己判定"Transaction already closed"中止——不是
           // uuid/text型別問題（那個已經修過），是單純transaction時間預算不夠，拉長到30秒。
+          // 2026-12-04 VERIFIED：拉到30秒後，其餘9個institution都不再逾時，但同一個特別大的
+          // institution（US-SEC-CIK-0001000275，持股筆數明顯比其他15個institution多）還是逾時
+          // ——不是30秒剛好卡在邊緣的雜訊，兩次重跑都在同一個institution失敗，再拉高到90秒。
           await prisma.$transaction(async (tx) => {
             if (priorEffective) {
               // 不刪除舊資料列——只把舊版本標記成「不再是目前顯示版本」，保留成歷史紀錄。
@@ -185,7 +188,7 @@ export async function GET(request: Request) {
                 );
               }
             }
-          }, { timeout: 30_000 });
+          }, { timeout: 90_000 });
         }
         if (isAmendmentOfExisting) amendmentsApplied++; else newFilings++;
       } catch (error) {

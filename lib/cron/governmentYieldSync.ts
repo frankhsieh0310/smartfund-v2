@@ -27,6 +27,20 @@ export function stableUuid(namespace: string, key: string): string {
 
 type YieldObservation = { tenor: string; observationDate: string; value: number };
 
+// 2026-12-04 VERIFIED（今天的排程實測log）：ECB的YC跟IRS兩個dataflow同一個時間點(13:00:36~47 UTC)
+// 全部回503——用curl事後重查，同一組URL立刻恢復200、資料正常，證實是ECB那十幾秒自己的暫時性
+// 問題，不是我們被擋（401/403/429才是「不准繞過」管的範圍，503是伺服器暫時過載，重試一次是
+// 正常的容錯處理，不是繞過）。加一個只對5xx（排除429）重試一次、等3秒的小helper，401/403/429
+// 一律照舊直接拋錯不重試。
+async function fetchWithRetryOn5xx(url: string, init: RequestInit): Promise<Response> {
+  const res = await fetch(url, init);
+  if (res.status >= 500 && res.status < 600) {
+    await new Promise((r) => setTimeout(r, 3_000));
+    return fetch(url, init);
+  }
+  return res;
+}
+
 async function upsertCurveAndPoints(
   curveCode: string, country: string, currency: string, curveType: string, source: string,
   observationsByDate: Map<string, YieldObservation[]>,
@@ -105,7 +119,7 @@ export async function syncEuroAreaGovernmentYield(): Promise<{ sinceDate: string
   for (const [tenor, dataType] of EA_TENOR_CODES) {
     const key = `B.U2.EUR.4F.G_N_C.SV_C_YM.${dataType}`;
     const url = `https://data-api.ecb.europa.eu/service/data/YC/${key}?format=csvdata`;
-    const res = await fetch(url, { headers: { Accept: "text/csv", "User-Agent": "SmartFund Government Yield/1.0" }, signal: AbortSignal.timeout(45_000) });
+    const res = await fetchWithRetryOn5xx(url, { headers: { Accept: "text/csv", "User-Agent": "SmartFund Government Yield/1.0" }, signal: AbortSignal.timeout(45_000) });
     if (res.status === 401 || res.status === 403 || res.status === 429) throw new Error(`ECB_RATE_LIMITED_${res.status}`);
     if (!res.ok) { tenorsFailed++; continue; }
     const csv = await res.text();
@@ -254,7 +268,7 @@ async function fetchIrsConvergenceYield(countryCode: string, sinceYearMonth: str
   const key = `M.${countryCode}.L.L40.CI.0000.EUR.N.Z`;
   const startPeriod = sinceYearMonth ?? "1999-01";
   const url = `https://data-api.ecb.europa.eu/service/data/IRS/${key}?format=csvdata&startPeriod=${startPeriod}`;
-  const res = await fetch(url, { headers: { Accept: "text/csv", "User-Agent": "SmartFund Government Yield/1.0" }, signal: AbortSignal.timeout(45_000) });
+  const res = await fetchWithRetryOn5xx(url, { headers: { Accept: "text/csv", "User-Agent": "SmartFund Government Yield/1.0" }, signal: AbortSignal.timeout(45_000) });
   if (res.status === 401 || res.status === 403 || res.status === 429) throw new Error(`ECB_IRS_RATE_LIMITED_${res.status}`);
   if (!res.ok) throw new Error(`ECB_IRS_HTTP_${res.status}`);
   const csv = await res.text();
