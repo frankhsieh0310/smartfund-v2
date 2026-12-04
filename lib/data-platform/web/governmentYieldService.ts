@@ -80,3 +80,68 @@ export async function getYieldHistory(curveCode: string, tenor: string, sinceDat
   );
   return rows.map((r) => ({ date: r.observation_date.toISOString().slice(0, 10), yield: Number(r.yield) }));
 }
+
+/** 單一curve_code、單一天期，最新一筆跟前一筆觀測值（算bp變化用）。資料點不足2筆時prior為null。 */
+export async function getLatestAndPriorYield(curveCode: string, tenor: string): Promise<{ latestDate: string; latest: number; priorDate: string | null; prior: number | null } | null> {
+  const rows = await prisma.$queryRawUnsafe<Array<{ observation_date: Date; yield: string }>>(
+    `SELECT p.observation_date, p.yield::text AS yield
+       FROM yield_curve_points p
+       JOIN yield_curves c ON c.id = p.curve_id
+      WHERE c.curve_code = $1 AND p.tenor = $2
+      ORDER BY p.observation_date DESC LIMIT 2`,
+    curveCode, tenor,
+  );
+  if (!rows.length) return null;
+  const [latest, prior] = rows;
+  return {
+    latestDate: latest.observation_date.toISOString().slice(0, 10),
+    latest: Number(latest.yield),
+    priorDate: prior ? prior.observation_date.toISOString().slice(0, 10) : null,
+    prior: prior ? Number(prior.yield) : null,
+  };
+}
+
+// ---- 美國公債（FRED，economic_series/economic_values既有表，DGS3MO/DGS2/DGS5/DGS10/DGS30）----
+export const US_TREASURY_TENORS: Readonly<Record<string, string>> = { "3M": "DGS3MO", "2Y": "DGS2", "5Y": "DGS5", "10Y": "DGS10", "30Y": "DGS30" };
+
+export async function getUsTreasuryLatestAndPrior(tenor: string): Promise<{ latestDate: string; latest: number; priorDate: string | null; prior: number | null } | null> {
+  const seriesId = US_TREASURY_TENORS[tenor];
+  if (!seriesId) return null;
+  const rows = await prisma.$queryRawUnsafe<Array<{ date: Date; value: string }>>(
+    `SELECT v.date, v.value::text AS value
+       FROM economic_values v
+       JOIN economic_series s ON s.id = v.series_id
+      WHERE s.series_id = $1
+      ORDER BY v.date DESC LIMIT 2`,
+    seriesId,
+  );
+  if (!rows.length) return null;
+  const [latest, prior] = rows;
+  return {
+    latestDate: latest.date.toISOString().slice(0, 10),
+    latest: Number(latest.value),
+    priorDate: prior ? prior.date.toISOString().slice(0, 10) : null,
+    prior: prior ? Number(prior.value) : null,
+  };
+}
+
+export async function getUsTreasuryHistory(tenor: string, sinceDate: string | null = null): Promise<GovernmentYieldHistoryPoint[]> {
+  const seriesId = US_TREASURY_TENORS[tenor];
+  if (!seriesId) return [];
+  const rows = await prisma.$queryRawUnsafe<Array<{ date: Date; value: string }>>(
+    `SELECT v.date, v.value::text AS value
+       FROM economic_values v
+       JOIN economic_series s ON s.id = v.series_id
+      WHERE s.series_id = $1
+        AND ($2::date IS NULL OR v.date >= $2::date)
+      ORDER BY v.date ASC`,
+    seriesId, sinceDate,
+  );
+  return rows.map((r) => ({ date: r.date.toISOString().slice(0, 10), yield: Number(r.value) }));
+}
+
+/** 利差（bp）＝ (longYield - shortYield) * 100，兩邊必須是同一個資料日期才有意義，呼叫端自己
+ * 保證傳進來的兩個值是同一天/同一月——這支函式本身只負責算數，不做日期比對。 */
+export function computeSpreadBp(longYield: number, shortYield: number): number {
+  return Math.round((longYield - shortYield) * 100);
+}
