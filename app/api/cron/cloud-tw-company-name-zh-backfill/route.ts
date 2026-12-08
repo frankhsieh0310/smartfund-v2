@@ -34,6 +34,23 @@ export async function GET(request: Request) {
   let attempted = 0, succeeded = 0, written = 0, failed = 0, stoppedEarly: string | null = null;
   const failureReasons: Record<string, number> = {};
   const anomalies: Array<{ ticker: string; yahoo: string; official: string }> = [];
+
+  // 補完自動停止（2026-12-10 使用者核准）：先用一次輕量查詢確認還有沒有缺漏，
+  // 全部補完後直接 SKIPPED，不再呼叫 fetchOfficialTwShortNames()（兩個外部官方 API），
+  // 避免一次性回補收尾後還一直打外部來源。
+  const remaining = await findStocksMissingNameZh(1, cursor);
+  if (remaining.length === 0 && cursor !== null) {
+    // 游標之後沒有剩的，但不代表游標之前沒有漏——用無游標重查一次確認真的全部補完。
+    const anyLeft = await findStocksMissingNameZh(1, null);
+    if (anyLeft.length === 0) {
+      await finishRun(runId, JOB, PROVIDER, started, { status: "SKIPPED", attempted: 0, completed: 0, inserted: 0, updated: 0, failed: 0, retryableFailures: 0, checkpointAfter: before });
+      return Response.json({ ok: true, job: JOB, skipped: true, runKey, reason: "ALL_BACKFILLED" });
+    }
+  } else if (remaining.length === 0) {
+    await finishRun(runId, JOB, PROVIDER, started, { status: "SKIPPED", attempted: 0, completed: 0, inserted: 0, updated: 0, failed: 0, retryableFailures: 0, checkpointAfter: before });
+    return Response.json({ ok: true, job: JOB, skipped: true, runKey, reason: "ALL_BACKFILLED" });
+  }
+
   const officialNames = await fetchOfficialTwShortNames();
 
   try {

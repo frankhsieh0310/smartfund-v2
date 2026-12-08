@@ -22,7 +22,7 @@
   "crons": [
     {
       "path": "/api/cron/stock-yahoo-hk-profile",
-      "schedule": "*/10 6-16 * * 1-5"
+      "schedule": "0 8 * * 1-5"
     },
     {
       "path": "/api/cron/write-probe",
@@ -50,7 +50,7 @@
     },
     {
       "path": "/api/workflows/bootstrap?workflow=yahoo-etf-full-sweep",
-      "schedule": "0 3 * * *"
+      "schedule": "0 3 * * 1,4"
     },
     {
       "path": "/api/workflows/bootstrap?workflow=yahoo-etf-enrich-repair",
@@ -106,7 +106,7 @@
     },
     {
       "path": "/api/cron/sitca-nav-sync",
-      "schedule": "33 * * * *"
+      "schedule": "33 12,13,14 * * *"
     },
     {
       "path": "/api/cron/offshore-nav-sync",
@@ -122,7 +122,7 @@
     },
     {
       "path": "/api/cron/holdings-alt-source-sync",
-      "schedule": "52 * * * *"
+      "schedule": "52 2,8,14,20 * * *"
     },
     {
       "path": "/api/cron/tw-purchasable-classify",
@@ -150,7 +150,7 @@
     },
     {
       "path": "/api/cron/fund-returns-sync",
-      "schedule": "*/7 * * * *"
+      "schedule": "0 * * * *"
     },
     {
       "path": "/api/cron/fund-returns-settle",
@@ -250,7 +250,7 @@
     },
     {
       "path": "/api/cron/stock-technical-daily",
-      "schedule": "0 8-14 * * 1-5"
+      "schedule": "0 6,7 * * 1-5"
     },
     {
       "path": "/api/cron/stock-technical-daily-global",
@@ -274,7 +274,7 @@
     },
     {
       "path": "/api/cron/cloud-tw-company-name-zh-backfill",
-      "schedule": "*/10 * * * *"
+      "schedule": "10 1,7,13,19 * * *"
     },
     {
       "path": "/api/cron/cloud-stock-yahoo-profile-backfill",

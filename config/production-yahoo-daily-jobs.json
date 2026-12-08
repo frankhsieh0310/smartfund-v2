@@ -21,7 +21,7 @@
       "holidayCalendarSource": "https://www.twse.com.tw/en/trading/holiday.html",
       "yahooSuffixes": [".TW"],
       "providerProbeSymbols": ["2330.TW", "2317.TW"],
-      "schedulerEnabled": true
+      "schedulerEnabled": false
     },
     {
       "id": "tpex-yahoo-daily",
@@ -38,7 +38,7 @@
       "holidayCalendarSource": "https://www.twse.com.tw/en/trading/holiday.html",
       "yahooSuffixes": [".TWO"],
       "providerProbeSymbols": ["6488.TWO", "8299.TWO"],
-      "schedulerEnabled": true
+      "schedulerEnabled": false
     },
     {
       "id": "nasdaq-yahoo-daily",
