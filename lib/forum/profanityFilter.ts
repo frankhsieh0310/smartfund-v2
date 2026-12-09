@@ -7,8 +7,11 @@ const BLOCKED_PATTERNS: RegExp[] = [
   // 英文常見髒話——只鎖開頭字界（\b字尾），讓fucking/shitty這類常見字尾變化也會命中；
   // asshole保留完整字界，避免跟assessment/asset/class等正常詞彙的"ass"子字串誤判。
   /\bfuck/i, /\bshit/i, /\bbitch/i, /\basshole\b/i, /\bcunt/i,
-  // 常見詐騙/非法招攬關鍵字（討論區容易被利用來招攬，不是單純髒話，但同樣要擋）
-  /加line|加微信|私訊我.*賺|保證獲利|穩賺不賠/,
+  // 常見詐騙/非法招攬關鍵字（討論區容易被利用來招攬，不是單純髒話，但同樣要擋）。
+  // 2026-12-09（本輪驗證發現）：原本沒加i旗標，「加LINE」「加Line」這類大小寫變化不會被這條
+  // 規則單獨擋到（之前的帶測清單範例「加LINE保證獲利」只是靠同一條規則裡的「保證獲利」才被擋
+  // 住，掩蓋了這個瑕疵）。加上i旗標讓整條規則大小寫不分。
+  /加line|加微信|私訊我.*賺|保證獲利|穩賺不賠/i,
 ];
 
 export function containsProfanity(text: string): boolean {
