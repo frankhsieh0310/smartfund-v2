@@ -99,14 +99,22 @@ export async function listNomuraFilings(): Promise<Map<string, NomuraFilingRow>>
   return result;
 }
 
+// 2026-12-09 VERIFIED：production log裡報MOPS_DOWNLOAD_URL_NOT_FOUND的檔名，事後手動重打
+// 同一支API全部正常回傳（co_id/filename都對，不是我方拼參數的問題）——是doc.twse.com.tw這支
+// 伺服器自己偶發性地在某次請求回傳沒有href的頁面（暫時性問題，不是403/429，是200但內容是空的），
+// 比照本專案其他地方（ECB殖利率）已經在用的5xx重試模式，加上2次重試、間隔2秒再放棄。跟
+// fundProspectusFeeWorker.mjs是同一份邏輯的兩份拷貝，改一邊要兩邊一起改（見該檔案開頭註解）。
 async function resolveDownloadUrl(filename: string): Promise<string> {
   // 走跟列表頁同一套readfile2() POST流程換出帶時間戳的真正下載連結。
   const params = new URLSearchParams({ colorchg: "1", step: "9", kind: "E", co_id: "A00032", filename });
-  const res = await fetchWithTimeout("https://doc.twse.com.tw/server-java/t57sb01", { method: "POST", body: params, headers: { "Content-Type": "application/x-www-form-urlencoded" } });
-  const text = await res.text();
-  const m = text.match(/href='([^']+\.pdf)'/);
-  if (!m) throw new Error(`MOPS_DOWNLOAD_URL_NOT_FOUND:${filename}`);
-  return `https://doc.twse.com.tw${m[1]}`;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    if (attempt > 0) await new Promise((r) => setTimeout(r, 2000));
+    const res = await fetchWithTimeout("https://doc.twse.com.tw/server-java/t57sb01", { method: "POST", body: params, headers: { "Content-Type": "application/x-www-form-urlencoded" } });
+    const text = await res.text();
+    const m = text.match(/href='([^']+\.pdf)'/);
+    if (m) return `https://doc.twse.com.tw${m[1]}`;
+  }
+  throw new Error(`MOPS_DOWNLOAD_URL_NOT_FOUND:${filename}`);
 }
 
 // 2026-12-03：extractNomuraProspectusFee()（main thread版、用pdfjs-dist解析PDF）已經刪除——
