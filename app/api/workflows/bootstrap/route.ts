@@ -34,6 +34,7 @@
 //     完整度總盤點 第10項）。
 
 import { isAuthorizedCron, unauthorizedCron } from "@/lib/cron/authorize";
+import { prisma } from "@/lib/prisma";
 import { start } from "workflow/api";
 import { ingestionCycle, ingestionCyclePoc } from "@/app/workflows/ingestion-cycle";
 import { consensusCycle, consensusCyclePoc } from "@/app/workflows/consensus-cycle";
@@ -50,6 +51,23 @@ import { globalCorporateActionsSyncCycle } from "@/app/workflows/global-corporat
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
+// 2026-12-10 VERIFIED：YAHOO_ETF_FULL_SWEEP這個job實測在production_scheduler_runs裡近90天
+// 每天都有約130~150筆紀錄、幾乎沒有空檔（連續兩天的gap中位數只有284秒），跟vercel.json設計的
+// 「每週一、四各觸發一次」完全對不上——etf-full-sweep-cycle.ts的while迴圈本身一wrapped就會
+// return，不會自己繼續下一圈，所以不是這支workflow自己迴圈不停；比較可能是bootstrap這支route
+// 本身在被觸發時（不管是週一/四的cron、或是其他情況重打到這條路徑）沒有檢查「上一輪還在跑/
+// 剛跑完沒多久」就直接start()一個新的workflow實例，多個實例的呼叫彼此交錯，看起來就像沒有
+// 停過。在這裡加一層跟其他workflow分開的保護：如果最近24小時內已經有YAHOO_ETF_FULL_SWEEP的
+// 紀錄（不管是還在跑還是剛跑完），就不再start()新的一輪，等下一次真正的排程視窗再開始。
+async function hasRecentEtfFullSweepActivity(): Promise<boolean> {
+  const rows = await prisma.$queryRawUnsafe<Array<{ id: string }>>(
+    `SELECT id FROM production_scheduler_runs
+      WHERE job_id = 'YAHOO_ETF_FULL_SWEEP' AND started_at > NOW() - interval '24 hours'
+      LIMIT 1`,
+  );
+  return rows.length > 0;
+}
+
 export async function GET(request: Request) {
   if (!isAuthorizedCron(request)) return unauthorizedCron();
 
@@ -60,7 +78,15 @@ export async function GET(request: Request) {
   else if (which === "retry") run = await start(retryProbeWorkflow, []);
   else if (which === "consensus") run = await start(consensusCycle, [{}]);
   else if (which === "consensus-poc") run = await start(consensusCyclePoc, []);
-  else if (which === "yahoo-etf-full-sweep") run = await start(etfFullSweepCycle, [{}]);
+  else if (which === "yahoo-etf-full-sweep") {
+    if (await hasRecentEtfFullSweepActivity()) {
+      return Response.json({
+        ok: true, task: "workflow-bootstrap", workflow: which, skipped: true,
+        reason: "RECENT_ACTIVITY_WITHIN_24H", startedAt: new Date().toISOString(),
+      });
+    }
+    run = await start(etfFullSweepCycle, [{}]);
+  }
   else if (which === "yahoo-etf-enrich-repair") {
     const qp = new URL(request.url).searchParams;
     const batch = qp.get("batch") ? Number(qp.get("batch")) : undefined;
