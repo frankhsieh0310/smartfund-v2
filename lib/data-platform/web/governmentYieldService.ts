@@ -101,19 +101,24 @@ export async function getLatestAndPriorYield(curveCode: string, tenor: string): 
   };
 }
 
-// ---- 美國公債（FRED，economic_series/economic_values既有表，DGS3MO/DGS2/DGS5/DGS10/DGS30）----
-export const US_TREASURY_TENORS: Readonly<Record<string, string>> = { "3M": "DGS3MO", "2Y": "DGS2", "5Y": "DGS5", "10Y": "DGS10", "30Y": "DGS30" };
+// ---- 美國公債 ----
+// 2026-12-09（本輪驗證發現、修正）：這三支函式原本讀economic_series/economic_values（FRED
+// DGS3MO/DGS2/DGS5/DGS10/DGS30），但那張表沒有任何排程在更新（production_scheduler_runs裡
+// 查不到任何job_id含fred或economic字樣），DGS10/DGS2/DGS30卡在2026-08-13不動，DGS3MO/DGS5
+// 甚至完全沒有資料列——這正是殖利率曲線比較路由US市場永遠空白的根因。改成讀
+// treasury_fiscal_observations（CLOUD_US_TREASURY_SYNC每天在維護、VERIFIED最新到
+// 2026-12-06的那張表），metric_code格式是TREASURY_YIELD_<數字>_<MO|YR>。
+export const US_TREASURY_TENORS: Readonly<Record<string, string>> = { "3M": "TREASURY_YIELD_3_MO", "2Y": "TREASURY_YIELD_2_YR", "5Y": "TREASURY_YIELD_5_YR", "10Y": "TREASURY_YIELD_10_YR", "30Y": "TREASURY_YIELD_30_YR" };
 
 export async function getUsTreasuryLatestAndPrior(tenor: string): Promise<{ latestDate: string; latest: number; priorDate: string | null; prior: number | null } | null> {
-  const seriesId = US_TREASURY_TENORS[tenor];
-  if (!seriesId) return null;
+  const metricCode = US_TREASURY_TENORS[tenor];
+  if (!metricCode) return null;
   const rows = await prisma.$queryRawUnsafe<Array<{ date: Date; value: string }>>(
-    `SELECT v.date, v.value::text AS value
-       FROM economic_values v
-       JOIN economic_series s ON s.id = v.series_id
-      WHERE s.series_id = $1
-      ORDER BY v.date DESC LIMIT 2`,
-    seriesId,
+    `SELECT observation_date AS date, value::text AS value
+       FROM treasury_fiscal_observations
+      WHERE country = 'US' AND metric_code = $1
+      ORDER BY observation_date DESC LIMIT 2`,
+    metricCode,
   );
   if (!rows.length) return null;
   const [latest, prior] = rows;
@@ -126,16 +131,15 @@ export async function getUsTreasuryLatestAndPrior(tenor: string): Promise<{ late
 }
 
 export async function getUsTreasuryHistory(tenor: string, sinceDate: string | null = null): Promise<GovernmentYieldHistoryPoint[]> {
-  const seriesId = US_TREASURY_TENORS[tenor];
-  if (!seriesId) return [];
+  const metricCode = US_TREASURY_TENORS[tenor];
+  if (!metricCode) return [];
   const rows = await prisma.$queryRawUnsafe<Array<{ date: Date; value: string }>>(
-    `SELECT v.date, v.value::text AS value
-       FROM economic_values v
-       JOIN economic_series s ON s.id = v.series_id
-      WHERE s.series_id = $1
-        AND ($2::date IS NULL OR v.date >= $2::date)
-      ORDER BY v.date ASC`,
-    seriesId, sinceDate,
+    `SELECT observation_date AS date, value::text AS value
+       FROM treasury_fiscal_observations
+      WHERE country = 'US' AND metric_code = $1
+        AND ($2::date IS NULL OR observation_date >= $2::date)
+      ORDER BY observation_date ASC`,
+    metricCode, sinceDate,
   );
   return rows.map((r) => ({ date: r.date.toISOString().slice(0, 10), yield: Number(r.value) }));
 }
@@ -170,18 +174,18 @@ export async function getYieldCurveAtOrBefore(curveCode: string, targetDate: str
  * 一支對稱的版本，呼叫端不需要關心底層是哪張表。 */
 export async function getUsTreasuryCurveAtOrBefore(targetDate: string): Promise<{ date: string; points: GovernmentYieldPoint[] } | null> {
   const dateRow = await prisma.$queryRawUnsafe<Array<{ date: Date }>>(
-    `SELECT v.date FROM economic_values v JOIN economic_series s ON s.id = v.series_id
-      WHERE s.series_id = $1 AND v.date <= $2::date ORDER BY v.date DESC LIMIT 1`,
+    `SELECT observation_date AS date FROM treasury_fiscal_observations
+      WHERE country = 'US' AND metric_code = $1 AND observation_date <= $2::date ORDER BY observation_date DESC LIMIT 1`,
     US_TREASURY_TENORS["10Y"], targetDate,
   );
   if (!dateRow.length) return null;
   const date = dateRow[0].date.toISOString().slice(0, 10);
   const points: GovernmentYieldPoint[] = [];
-  for (const [tenor, seriesId] of Object.entries(US_TREASURY_TENORS)) {
+  for (const [tenor, metricCode] of Object.entries(US_TREASURY_TENORS)) {
     const rows = await prisma.$queryRawUnsafe<Array<{ value: string }>>(
-      `SELECT v.value::text AS value FROM economic_values v JOIN economic_series s ON s.id = v.series_id
-        WHERE s.series_id = $1 AND v.date = $2::date`,
-      seriesId, date,
+      `SELECT value::text AS value FROM treasury_fiscal_observations
+        WHERE country = 'US' AND metric_code = $1 AND observation_date = $2::date`,
+      metricCode, date,
     );
     if (rows.length) points.push({ tenor, yield: Number(rows[0].value) });
   }
