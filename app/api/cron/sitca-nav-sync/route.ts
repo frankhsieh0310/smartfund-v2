@@ -249,7 +249,13 @@ export async function GET(request: Request) {
             status: "COMPLETED", attempted: nomuraFeeResult.attempted, completed: nomuraFeeResult.matched,
             inserted: nomuraFeeResult.written, updated: 0, failed: nomuraFeeResult.failed.length,
             retryableFailures: 0, checkpointAfter: null,
-            details: { attempted: nomuraFeeResult.attempted, matched: nomuraFeeResult.matched, written: nomuraFeeResult.written, failedCount: nomuraFeeResult.failed.length, reachedEnd: nomuraFeeResult.reachedEnd },
+            // 2026-12-10（第十輪，使用者回報written連續30天都是0，要求區分「官方沒異動」還是
+            // 「寫入邏輯有問題」）：原本details只存failedCount(數字)，實際錯誤訊息只有
+            // console.error印到Vercel Function Logs（保留時間短，排程過後往往已經查不到）。
+            // 本機直接重放同一套extractNomuraProspectusFeeInWorker，第一筆就正確解析出真實費率
+            // （VERIFIED），但production這次35筆全數failed——為了不再需要靠易逝的function log
+            // 才能診斷，把前5筆失敗原因的訊息也存進details，下次失敗時直接從DB就能看到真正原因。
+            details: { attempted: nomuraFeeResult.attempted, matched: nomuraFeeResult.matched, written: nomuraFeeResult.written, failedCount: nomuraFeeResult.failed.length, reachedEnd: nomuraFeeResult.reachedEnd, sampleErrors: nomuraFeeResult.failed.slice(0, 5) },
           });
         } catch (e: any) {
           nomuraFeeResult = { ok: false, skipped: false, reason: String(e?.message ?? e) } as any;
