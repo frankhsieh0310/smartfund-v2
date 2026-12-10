@@ -8,9 +8,12 @@
 // and the cursor picks up from exactly where it left off.
 //
 // Invoked by app/workflows/etf-full-sweep-cycle.ts in a loop (step -> sleep -> step -> ...) until the
-// checkpoint wraps a full lap, so ongoing execution needs no cron cadence shorter than daily and no
-// Windows/manual trigger. A daily cron (vercel.json) re-bootstraps the workflow only as a safety net
-// in case a run ends early (e.g. a redeploy) without having wrapped.
+// checkpoint wraps a full lap. The designed cadence for a full lap is twice a week (vercel.json:
+// 0 3 * * 1,4，週一、週四), not daily — see that workflow file's 2026-12-10 comment for the
+// root-cause history of a daily-restart bug this was previously mistaken for "daily by design".
+// The Mon/Thu bootstrap cron re-starts the workflow only when no run (mid-lap or just-wrapped) has
+// started in the last 24h (app/api/workflows/bootstrap/route.ts's hasRecentEtfFullSweepActivity),
+// so a redeploy or a slow lap never causes an extra start before the next real window.
 
 import { isAuthorizedCron, unauthorizedCron } from "@/lib/cron/authorize";
 import { prisma } from "@/lib/prisma";

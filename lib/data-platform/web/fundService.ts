@@ -96,6 +96,17 @@ export interface FundListItem {
 // they're never going to get synced). NOT applied to the DB -- display layer only.
 const STALE_UNSYNCED_OFFSHORE_FUND_DAYS = 14;
 
+// 2026-12-10（第九輪，使用者核准定案）：基金清單/搜尋只顯示「最近90天內有淨值」的基金——
+// 跟配息頻率無關（月配/年配基金的NAV仍是照常頻率更新，只是配息動作不同），純粹看
+// latest_nav_date 多久沒更新。純函式抽出來讓單元測試可以不連資料庫驗證邊界（剛好90天內/
+// 剛好超過90天/從未有淨值）；getFundList() 的 SQL 端用同一個常數，邏輯互相對應。
+export const RECENT_NAV_CUTOFF_DAYS = 90;
+export function isFundNavFreshForListing(latestNavDate: Date | null, now: Date = new Date()): boolean {
+  if (!latestNavDate) return false;
+  const cutoff = new Date(now.getTime() - RECENT_NAV_CUTOFF_DAYS * 86_400_000);
+  return latestNavDate >= cutoff;
+}
+
 interface FundListRawRow {
   id: string; isin: string | null; code: string | null; name: string; company: string; domicile: string | null;
   currency: string; category: string | null; region: string | null; riskLevel: number | null; updatedAt: Date;
@@ -131,6 +142,14 @@ export async function getFundList(query: FundListQuery = {}): Promise<ServiceRes
   // NOT IN同理在子查詢結果含NULL時會讓整個條件對所有列都求值成NULL（這份codebase目前三張
   // 子查詢表都沒有NULL值，但NOT EXISTS本來就是NULL-safe的標準寫法，一併改掉避免以後其他
   // 子查詢混進NULL又重演同一種bug）。
+  // 2026-12-10（第九輪，使用者核准定案）：清單/搜尋只顯示「最近90天內有淨值」的基金——用
+  // latest_nav_date（有索引、每檔基金只需看一個值，不用查 fund_history 整張表）判斷，跟月配/
+  // 年配等配息頻率無關（配息頻率不影響NAV更新頻率，VERIFIED抽查多檔月配基金最近90天仍有
+  // 9~16筆淨值點，遠在90天內）。完全沒有歷史淨值（navPending）跟超過90天沒更新的，一起從
+  // 清單/搜尋/排行隱藏，但不改 is_active、不刪資料——基金詳細頁（getFundDetail，用網址/編號
+  // 直接開）跟收藏/觀察清單/投資組合（watchlist-metrics 等都是用 asset id 直接查，不經過
+  // getFundList）完全不受影響，仍可開啟並顯示「淨值已停止更新」（既有 freshnessStatus=STALE
+  // 文案）。
   const filters: Prisma.Sql[] = [
     Prisma.sql`f.is_active = true`,
     Prisma.sql`EXISTS (SELECT 1 FROM tw_purchasable_classification tpc WHERE tpc.asset_id = f.id AND tpc.asset_type = 'FUND' AND tpc.status = 'APPROVED')`,
@@ -138,6 +157,7 @@ export async function getFundList(query: FundListQuery = {}): Promise<ServiceRes
     Prisma.sql`NOT EXISTS (SELECT 1 FROM fund_duplicate_of_etf d WHERE d.fund_id = f.id)`,
     Prisma.sql`NOT EXISTS (SELECT 1 FROM fund_superseded_by_code s WHERE s.old_fund_id = f.id)`,
     Prisma.sql`NOT (COALESCE(f.data_provider, '') = 'yahoo' AND f.last_nav_source IS NULL AND f.latest_nav_date < ${staleOffshoreCutoff})`,
+    Prisma.sql`f.latest_nav_date IS NOT NULL AND f.latest_nav_date >= CURRENT_DATE - ${RECENT_NAV_CUTOFF_DAYS}::int`,
   ];
   if (query.company) filters.push(Prisma.sql`f.company = ${query.company}`);
   if (query.currency) filters.push(Prisma.sql`f.currency = ${query.currency}`);
