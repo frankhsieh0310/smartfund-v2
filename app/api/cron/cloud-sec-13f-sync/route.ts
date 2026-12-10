@@ -123,6 +123,11 @@ export async function GET(request: Request) {
           // 2026-12-04 VERIFIED：拉到30秒後，其餘9個institution都不再逾時，但同一個特別大的
           // institution（US-SEC-CIK-0001000275，持股筆數明顯比其他15個institution多）還是逾時
           // ——不是30秒剛好卡在邊緣的雜訊，兩次重跑都在同一個institution失敗，再拉高到90秒。
+          // 2026-12-11 VERIFIED（第十一輪，正式環境2026-12-10 13:20排程log）：拉到90秒後
+          // US-SEC-CIK-0001000275仍以同樣的「Transaction already closed」逾時失敗——90秒仍不夠
+          // 這個institution一次申報的持股筆數。TIME_BUDGET_MS(240s)/maxDuration(280s)還有餘裕，
+          // 先拉高到200秒觀察是否足夠；若下次還是逾時，根本解法應該是把逐筆INSERT改成批次
+          // multi-row INSERT，而不是無限往上加timeout，留給下一輪處理。
           await prisma.$transaction(async (tx) => {
             if (priorEffective) {
               // 不刪除舊資料列——只把舊版本標記成「不再是目前顯示版本」，保留成歷史紀錄。
@@ -188,7 +193,7 @@ export async function GET(request: Request) {
                 );
               }
             }
-          }, { timeout: 90_000 });
+          }, { timeout: 200_000 });
         }
         if (isAmendmentOfExisting) amendmentsApplied++; else newFilings++;
       } catch (error) {
