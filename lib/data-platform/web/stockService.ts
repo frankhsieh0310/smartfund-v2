@@ -371,7 +371,13 @@ export async function getStockDetail(symbol: string): Promise<ServiceResponse<{ 
     // 台股維持原本的「張」（1張=1000股）。
     { key: "volume", label: "成交量", value: latest?.volume == null ? null : (row.exchange === "TWSE" || row.exchange === "TPEx" || row.exchange === "TPEX") ? Math.round(Number(latest.volume) / 1000) : Number(latest.volume), unit: latest?.volume == null ? undefined : (row.exchange === "TWSE" || row.exchange === "TPEx" || row.exchange === "TPEX") ? "張" : "股" }, { key: "signal", label: "目前訊號", value: signal },
     ...analyticMetrics(row.versionedAnalytics),
-    { key: "technicalAsOf", label: "技術資料日期", value: row.versionedAnalytics[0]?.asOf.toISOString().slice(0, 10) ?? technical?.date.toISOString().slice(0, 10) ?? null },
+    // 2026-12-12（第十三輪，VERIFIED修正bug）: 原本優先用versionedAnalytics[0]?.asOf，這張表
+    // 跟stock_technical是不同pipeline、停更時間可能差好幾個月（2330.TW VERIFIED versionedAnalytics
+    // 停在2026-08-14，但stock_technical本身每天正常更新）——這個欄位語意是「技術資料日期」，
+    // 應該反映實際算出technical分析指標（ma/rsi/kd等，technical metrics本身就是用technical
+    // 算的）那組資料的日期，不是另一張表自己的停更狀態，改成以technical?.date為主，
+    // versionedAnalytics只在technical本身沒有資料時才當備援。
+    { key: "technicalAsOf", label: "技術資料日期", value: technical?.date.toISOString().slice(0, 10) ?? row.versionedAnalytics[0]?.asOf.toISOString().slice(0, 10) ?? null },
   ] }, meta: { asOfDate: provenance.asOfDate, lastUpdated: provenance.lastUpdated, freshnessStatus: freshnessStatus(asOf, "MARKET_DAY"), source, provenance, coverageStatus: "FULL" }, pagination: null, error: null };
 }
 

@@ -26,8 +26,16 @@ function noNewData(error: unknown): boolean {
   return /(?:FRED|ECB|IMF|OECD|WORLD_BANK)_NO_DATA/.test(error instanceof Error ? error.message : String(error));
 }
 
+// 2026-12-12（第十三輪，VERIFIED根因）：production_scheduler_failures實際VERIFIED有121/142筆
+// (85%) 已重試5次以上仍失敗，其中90筆是IMF_HTTP_403——這個函式原本只認字面
+// "API_KEY_REQUIRED"/"BLOCKED_AUTH"兩種訊息，HTTP 403本身沒被歸類成blockedAuth，所以每天
+// 照樣重新attempt這90筆（IMF DataMapper API目前對我方請求一律回403，連續多天attempts
+// 8~16次從未成功過，是持續性被拒絕，不是暫時性429那種可重試情況）。403代表伺服器明確拒絕
+// 這個請求的身分/權限，跟401語意一致，都歸類成blockedAuth不再每天重試；400(ECB那7筆)維持
+// 不在這裡攔——400代表我方請求本身格式有誤（序列key寫錯），這是需要修正設定檔的問題，
+// 不是「永久不可用」，不該悄悄跳過。
 function blockedAuth(error: unknown): boolean {
-  return /(?:API_KEY_REQUIRED|BLOCKED_AUTH)/.test(error instanceof Error ? error.message : String(error));
+  return /(?:API_KEY_REQUIRED|BLOCKED_AUTH|_HTTP_401|_HTTP_403)/.test(error instanceof Error ? error.message : String(error));
 }
 
 function day(value: Date | null | undefined): string | null { return value ? value.toISOString().slice(0, 10) : null; }

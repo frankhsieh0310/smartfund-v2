@@ -158,38 +158,63 @@ export async function GET(request: Request) {
                VALUES ($1::uuid, $2, $3::uuid, $4::date, $5, $6, 'SEC EDGAR 13F', $7, NOW(), 'VERIFIED_OFFICIAL', 'FULL_ROW_COUNT_MATCH', 'CURRENT_FILED', NOW())`,
               snapshotId, institution.id, filingId, periodEnd, rows.length, reportedPortfolioValue, infoTableUrl,
             );
-            for (let i = 0; i < rows.length; i++) {
-              const row = rows[i];
-              // VERIFIED whole-dollar value, not thousands — see the comment on InfoTableRow.value.
-              const valueUsd = row.value ?? 0;
-              const portfolioWeight = reportedPortfolioValue > 0 ? (row.value ?? 0) / reportedPortfolioValue : null;
-              const sourceKey = createHash("sha256").update(`${filing.accessionNumber}|${i}`).digest("hex");
+            // 2026-12-12（第十三輪，VERIFIED根本解法）：改成多列一次INSERT（每批最多HOLDINGS_
+            // BATCH_SIZE列），不再逐筆INSERT——90秒/200秒都還是不夠大型機構(US-SEC-CIK-0001000275)
+            // 一次申報幾千筆持股，問題是逐筆往返的次數太多，不是單筆SQL太慢，拉timeout治不了根本
+            // 問題。id改成用randomUUID()在這裡先產生（不用gen_random_uuid()），這樣才能同一批次
+            // 把institutional_holdings跟institutional_security_mapping_queue的對應id直接帶過去，
+            // 不用再靠原本那條correlated subquery(WHERE h.filing_id=... AND h.source_row_id=...)
+            // 反查剛寫入的holding id。
+            const HOLDINGS_BATCH_SIZE = 500;
+            for (let batchStart = 0; batchStart < rows.length; batchStart += HOLDINGS_BATCH_SIZE) {
+              const batch = rows.slice(batchStart, batchStart + HOLDINGS_BATCH_SIZE);
+              const holdingParams: unknown[] = [];
+              const holdingValueRows: string[] = [];
+              const mappingParams: unknown[] = [];
+              const mappingValueRows: string[] = [];
+              batch.forEach((row, j) => {
+                const i = batchStart + j;
+                const holdingId = randomUUID();
+                // VERIFIED whole-dollar value, not thousands — see the comment on InfoTableRow.value.
+                const valueUsd = row.value ?? 0;
+                const portfolioWeight = reportedPortfolioValue > 0 ? (row.value ?? 0) / reportedPortfolioValue : null;
+                const sourceKey = createHash("sha256").update(`${filing.accessionNumber}|${i}`).digest("hex");
+                const base = holdingParams.length;
+                holdingParams.push(
+                  holdingId, institution.id, institution.displayName, periodEnd, row.shares, valueUsd, filing.accessionNumber,
+                  sourceKey, snapshotId, filingId, row.nameOfIssuer, row.titleOfClass,
+                  row.cusip, row.shareOrPrincipalType, row.putCall, row.investmentDiscretion, row.otherManager, row.votingSole,
+                  row.votingShared, row.votingNone, String(i), portfolioWeight,
+                );
+                holdingValueRows.push(
+                  `($${base + 1}::uuid, $${base + 2}, $${base + 3}, NULL, $${base + 4}::date, $${base + 5}, $${base + 6}, 'SEC EDGAR 13F', $${base + 7},
+                    $${base + 8}, NOW(), NOW(), $${base + 9}::uuid, $${base + 10}::uuid, $${base + 11}, $${base + 12},
+                    $${base + 13}, $${base + 14}, $${base + 15}, $${base + 16}, $${base + 17}, $${base + 18},
+                    $${base + 19}, $${base + 20}, $${base + 21}, $${base + 22}, 'VERIFIED_OFFICIAL', 'SOURCE_ROW_COMPLETE')`,
+                );
+                if (row.cusip) {
+                  const mBase = mappingParams.length;
+                  mappingParams.push(holdingId, row.cusip, row.nameOfIssuer, row.titleOfClass);
+                  mappingValueRows.push(`(gen_random_uuid(), $${mBase + 1}::uuid, $${mBase + 2}, $${mBase + 3}, $${mBase + 4}, 'NO_SECURITY_RECORD', NOW(), NOW())`);
+                }
+              });
               await tx.$executeRawUnsafe(
                 `INSERT INTO institutional_holdings
                    (id, institution_id, institution_name, security_id, report_date, shares, value, source, filing_id,
                     source_key, created_at, updated_at, snapshot_id, canonical_filing_id, issuer_name, title_of_class,
                     cusip, share_or_principal_type, put_call, investment_discretion, other_manager, voting_authority_sole,
                     voting_authority_shared, voting_authority_none, source_row_id, portfolio_weight, verification_status, quality_status)
-                 VALUES (gen_random_uuid(), $1, $2, NULL, $3::date, $4, $5, 'SEC EDGAR 13F', $6,
-                         $7, NOW(), NOW(), $8::uuid, $9::uuid, $10, $11,
-                         $12, $13, $14, $15, $16, $17,
-                         $18, $19, $20, $21, 'VERIFIED_OFFICIAL', 'SOURCE_ROW_COMPLETE')`,
-                institution.id, institution.displayName, periodEnd, row.shares, valueUsd, filing.accessionNumber,
-                sourceKey, snapshotId, filingId, row.nameOfIssuer, row.titleOfClass,
-                row.cusip, row.shareOrPrincipalType, row.putCall, row.investmentDiscretion, row.otherManager, row.votingSole,
-                row.votingShared, row.votingNone, String(i), portfolioWeight,
+                 VALUES ${holdingValueRows.join(",")}`,
+                ...holdingParams,
               );
               // Queue every cusip for the existing reconciliation process — this route does not
-              // duplicate that matching logic, same convention the historical rows already follow
-              // (institutional_security_mapping_queue.status defaults to pending-style classification
-              // there; NO_SECURITY_RECORD matches what the existing backlog already uses).
-              if (row.cusip) {
+              // duplicate that matching logic, same convention the historical rows already follow.
+              if (mappingValueRows.length) {
                 await tx.$executeRawUnsafe(
                   `INSERT INTO institutional_security_mapping_queue (id, holding_id, cusip, issuer_name, title_of_class, status, created_at, updated_at)
-                   SELECT gen_random_uuid(), h.id, $1, $2, $3, 'NO_SECURITY_RECORD', NOW(), NOW()
-                   FROM institutional_holdings h WHERE h.filing_id = $4 AND h.source_row_id = $5
+                   VALUES ${mappingValueRows.join(",")}
                    ON CONFLICT DO NOTHING`,
-                  row.cusip, row.nameOfIssuer, row.titleOfClass, filing.accessionNumber, String(i),
+                  ...mappingParams,
                 );
               }
             }
