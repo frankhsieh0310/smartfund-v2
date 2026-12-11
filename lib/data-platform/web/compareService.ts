@@ -1,5 +1,6 @@
 import { Prisma } from "@prisma/client";
 import { prisma } from "../../prisma.ts";
+import { appendUsEtfDisplaySuffix } from "../../tw-purchasable/usEtfDisplayLabel.ts";
 import {
   ALIGNMENT_POLICIES,
   COMPARE_ASSET_TYPES,
@@ -76,10 +77,10 @@ async function loadEtf(item: CompareRequestItem, start: Date | undefined, end: D
   if (!row) throw new WebDataError("NOT_FOUND", "Canonical ETF not found.");
   // 2026-10-22（使用者核准，一.2功能篩選）: 比較功能之前能直接用id查到任何ETF，沒有限制在四類
   // 核心母體內——補上跟搜尋/自選/組合一樣的APPROVED檢查，範圍外的視同NOT_FOUND，不透露存在。
-  const approvedEtf = await prisma.$queryRawUnsafe<{ n: number }[]>(`SELECT count(*)::int n FROM tw_purchasable_classification WHERE asset_type='ETF' AND asset_id=$1 AND status='APPROVED'`, row.id);
+  const approvedEtf = await prisma.$queryRawUnsafe<{ n: number; source: string | null }[]>(`SELECT count(*)::int n, max(source) source FROM tw_purchasable_classification WHERE asset_type='ETF' AND asset_id=$1 AND status='APPROVED'`, row.id);
   if (approvedEtf[0].n === 0) throw new WebDataError("NOT_FOUND", "Canonical ETF not found.");
   const observations = row.history.flatMap((entry) => { const value = point(entry.date, entry.price ?? entry.nav, row.dataSource ?? row.dataProvider ?? row.provider, row.isin, entry.createdAt); return value ? [value] : []; });
-  return { request: item, identity: { assetType: "ETF", canonicalEntityId: row.id, symbolOrCode: row.code, name: row.name, currency: row.currency, market: row.exchange }, currentValue: asNumber(row.latestPrice ?? row.latestNav), currentValueSemantic: "PRICE", returnSemantic: "PRICE_RETURN", observations, effectiveAsOfDate: asIso(row.priceUpdatedAt), lastCanonicalUpdatedAt: asIso(row.updatedAt), frequency: "DAILY", source: row.dataSource ?? row.dataProvider ?? row.provider, structural: { nav: asNumber(row.latestNav), aum: asNumber(row.aum), aumCurrency: row.currency, expenseRatio: asNumber(row.expenseRatio), category: row.category, holdingsCoverage: row.holdings.length ? "PARTIAL" : "UNAVAILABLE", holdingsAsOfDate: asIso(row.holdings[0]?.asOfDate) } };
+  return { request: item, identity: { assetType: "ETF", canonicalEntityId: row.id, symbolOrCode: row.code, name: appendUsEtfDisplaySuffix(row.name, row.exchange, approvedEtf[0].source), currency: row.currency, market: row.exchange }, currentValue: asNumber(row.latestPrice ?? row.latestNav), currentValueSemantic: "PRICE", returnSemantic: "PRICE_RETURN", observations, effectiveAsOfDate: asIso(row.priceUpdatedAt), lastCanonicalUpdatedAt: asIso(row.updatedAt), frequency: "DAILY", source: row.dataSource ?? row.dataProvider ?? row.provider, structural: { nav: asNumber(row.latestNav), aum: asNumber(row.aum), aumCurrency: row.currency, expenseRatio: asNumber(row.expenseRatio), category: row.category, holdingsCoverage: row.holdings.length ? "PARTIAL" : "UNAVAILABLE", holdingsAsOfDate: asIso(row.holdings[0]?.asOfDate) } };
 }
 
 async function loadFund(item: CompareRequestItem, start: Date | undefined, end: Date): Promise<LoadedItem> {

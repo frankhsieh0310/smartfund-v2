@@ -227,37 +227,21 @@ export async function classifyTwPurchasable(writeEnabled: boolean): Promise<Clas
       )
     : [];
   const freshIdSet = new Set(freshRows.map((r) => r.id));
-  // 2026-10-23（使用者核准）: 一般投資人透過複委託買不到的美股ETF（虛擬資產現貨/期貨ETF、超過
-  // 2倍正向/1倍反向槓桿的ETF）排除在核心母體外，見 retailRestrictedEtf.ts 的判定依據。每天重新
-  // 分類時都套用同一條規則，不會因為下一輪classify又把它們重新加回APPROVED。
+  // 2026-10-23（使用者核准）排除在核心母體外的規則，2026-12-15第十五輪使用者改為甲案：複委託
+  // 美股ETF範圍=美國正常掛牌即可，槓桿/反向/虛擬資產類不再排除在外，改成一樣是APPROVED、
+  // 只是額外標示「限符合資格投資人」（source前綴QUALIFIED_INVESTOR_ONLY，給顯示層判斷用）。
+  // 這樣CORE_UNIVERSE_ETF_SQL_FILTER／getCoreUniverseEtfIds()等既有十幾處status='APPROVED'的
+  // 消費端不用逐一修改，一樣把這些ETF當作「買得到」納入，只是多一個顯示用的限制標籤。
   const freshCandidates = usEtfCandidates.filter((e) => freshIdSet.has(e.id));
   const usEtfMatches: { assetType: "ETF"; assetId: string; source: string; sourceRecordRef: string }[] = [];
-  const retailRestrictedMatches: { assetType: "ETF"; assetId: string; source: string; sourceRecordRef: string }[] = [];
   for (const e of freshCandidates) {
     if (manualOverrides.has(`ETF:${e.id}`)) continue;
     const check = checkRetailRestricted(e.name, e.category);
-    if (check.excluded) {
-      retailRestrictedMatches.push({ assetType: "ETF", assetId: e.id, source: `RETAIL_RESTRICTED:${check.reason}`, sourceRecordRef: e.id });
-    } else {
-      usEtfMatches.push({ assetType: "ETF", assetId: e.id, source: US_ETF_SOURCE, sourceRecordRef: e.id });
-    }
+    const source = check.excluded ? `QUALIFIED_INVESTOR_ONLY:${check.reason}` : US_ETF_SOURCE;
+    usEtfMatches.push({ assetType: "ETF", assetId: e.id, source, sourceRecordRef: e.id });
   }
   await upsertApproved(usEtfMatches, writeEnabled);
-  if (writeEnabled && retailRestrictedMatches.length) {
-    const CHUNK = 500;
-    for (let i = 0; i < retailRestrictedMatches.length; i += CHUNK) {
-      const chunk = retailRestrictedMatches.slice(i, i + CHUNK);
-      const values = chunk.map((_, idx) => `(gen_random_uuid(), $${idx * 4 + 1}, $${idx * 4 + 2}, 'EXCLUDED_RETAIL_RESTRICTED', $${idx * 4 + 3}, $${idx * 4 + 4}, now(), now(), now())`).join(",\n");
-      await prisma.$executeRawUnsafe(
-        `INSERT INTO tw_purchasable_classification (id, asset_type, asset_id, status, source, source_record_ref, checked_at, created_at, updated_at)
-         VALUES ${values}
-         ON CONFLICT (asset_type, asset_id) DO UPDATE SET
-           status = CASE WHEN tw_purchasable_classification.status = 'APPROVED' THEN 'EXCLUDED_RETAIL_RESTRICTED' ELSE tw_purchasable_classification.status END,
-           source = EXCLUDED.source, source_record_ref = EXCLUDED.source_record_ref, checked_at = now(), updated_at = now()`,
-        ...chunk.flatMap((r) => [r.assetType, r.assetId, r.source, r.sourceRecordRef]),
-      );
-    }
-  }
+  const retailRestrictedMatches = usEtfMatches.filter((m) => m.source.startsWith("QUALIFIED_INVESTOR_ONLY:"));
 
   await enforceManualOverrides(manualOverrides, writeEnabled);
 

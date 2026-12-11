@@ -6,9 +6,10 @@ import { normalizePagination, paginationMeta } from "./pagination.ts";
 import { buildProvenance } from "./provenance.ts";
 import { isoOrNull, numberOrNull, type CanonicalIdentity, type HistoryQuery, type ListQuery, type ServiceResponse, type SummaryMetrics } from "./types.ts";
 import { getCoreUniverseEtfIds } from "../../tw-purchasable/coreUniverseFilter.ts";
+import { appendUsEtfDisplaySuffix } from "../../tw-purchasable/usEtfDisplayLabel.ts";
 import { splitAdjustmentFor } from "../knownSplitEvents.ts";
 
-const etfIdentity = (row: { id: string; code: string; name: string; currency: string; exchange: string | null; region: string | null }): CanonicalIdentity => ({ assetType: "ETF", id: row.id, symbol: row.code, name: row.name, displayName: row.name, currency: row.currency, market: row.exchange, country: row.region });
+const etfIdentity = (row: { id: string; code: string; name: string; currency: string; exchange: string | null; region: string | null }, classificationSource?: string | null): CanonicalIdentity => ({ assetType: "ETF", id: row.id, symbol: row.code, name: row.name, displayName: appendUsEtfDisplaySuffix(row.name, row.exchange, classificationSource), currency: row.currency, market: row.exchange, country: row.region });
 const etfMetrics = (row: { latestPrice: unknown; latestNav: unknown; currency: string; priceUpdatedAt: Date | null; return1m: unknown; return3m: unknown; return1y: unknown; dividendYield: unknown }): SummaryMetrics => ({ priceOrNav: numberOrNull(row.latestPrice ?? row.latestNav), change: null, changePercent: null, currency: row.currency, asOfDate: isoOrNull(row.priceUpdatedAt), performance1M: numberOrNull(row.return1m), performance3M: numberOrNull(row.return3m), performance1Y: numberOrNull(row.return1y), dividendYield: numberOrNull(row.dividendYield) });
 
 export type EtfListQuery = ListQuery & {
@@ -165,6 +166,12 @@ export async function getEtfList(query: EtfListQuery = {}): Promise<ServiceRespo
   const metricByEtf = new Map(assetMetrics.map((row) => [row.etf_id, row]));
   const flowByEtf = new Map(flowCoverage.map((row) => [row.etf_id, row]));
   const readyByEtf = new Map(readiness.map((row) => [row.id, row]));
+  // 2026-12-15（第十五輪，複委託美股ETF顯示標示）: 批量查一次這批ETF的分類來源，給etfIdentity
+  // 判斷要不要加「（複委託）」／「限符合資格投資人」，不逐檔查。
+  const classificationRows = ids.length ? await prisma.$queryRaw<Array<{ asset_id: string; source: string }>>(
+    Prisma.sql`SELECT asset_id, source FROM tw_purchasable_classification WHERE asset_type = 'ETF' AND asset_id IN (${Prisma.join(ids)})`,
+  ) : [];
+  const classificationByEtf = new Map(classificationRows.map((row) => [row.asset_id, row.source]));
   const latest = rows.reduce<Date | null>((value, row) => !value || (row.priceUpdatedAt && row.priceUpdatedAt > value) ? row.priceUpdatedAt : value, null);
   const updated = rows.reduce<Date | null>((value, row) => !value || row.updatedAt > value ? row.updatedAt : value, null);
   const sources = [...new Set(rows.map((row) => row.dataSource ?? row.dataProvider ?? row.provider).filter(Boolean))];
@@ -188,7 +195,7 @@ export async function getEtfList(query: EtfListQuery = {}): Promise<ServiceRespo
     const premiumFresh = premiumAgeDays != null && premiumAgeDays <= 3;
     const premiumDiscount = premiumFresh ? numberOrNull(ready!.latest_premium) : null;
     const premiumDiscountAsOfDate = premiumFresh ? isoOrNull(ready!.latest_premium_date) : null;
-    return { identity: etfIdentity(row), issuer: row.provider || null, category: row.category, price: numberOrNull(row.latestPrice), metrics: etfMetrics(row), nav: numberOrNull(assetMetric?.nav ?? row.latestNav), aum: numberOrNull(row.aum), sharesOutstanding: numberOrNull(assetMetric?.shares_outstanding), premiumDiscount, premiumDiscountAsOfDate, holdingsCount: Number(ready?.holdings_count ?? 0), flowCoverage: { status: (flow ? "PARTIAL_CURRENT" : "UNAVAILABLE") as "PARTIAL_CURRENT" | "UNAVAILABLE", asOfDate: isoOrNull(flow?.observation_date) }, freshnessStatus: rowFreshness, publicReady: (row.latestPrice != null || row.latestNav != null) && ready?.history_ready === true && rowFreshness === "CURRENT", source: row.dataSource ?? row.dataProvider ?? row.provider };
+    return { identity: etfIdentity(row, classificationByEtf.get(row.id)), issuer: row.provider || null, category: row.category, price: numberOrNull(row.latestPrice), metrics: etfMetrics(row), nav: numberOrNull(assetMetric?.nav ?? row.latestNav), aum: numberOrNull(row.aum), sharesOutstanding: numberOrNull(assetMetric?.shares_outstanding), premiumDiscount, premiumDiscountAsOfDate, holdingsCount: Number(ready?.holdings_count ?? 0), flowCoverage: { status: (flow ? "PARTIAL_CURRENT" : "UNAVAILABLE") as "PARTIAL_CURRENT" | "UNAVAILABLE", asOfDate: isoOrNull(flow?.observation_date) }, freshnessStatus: rowFreshness, publicReady: (row.latestPrice != null || row.latestNav != null) && ready?.history_ready === true && rowFreshness === "CURRENT", source: row.dataSource ?? row.dataProvider ?? row.provider };
   }));
   return { data: items, meta: { asOfDate: provenance.asOfDate, lastUpdated: provenance.lastUpdated, freshnessStatus: freshnessStatus(latest, "MARKET_DAY"), source, provenance, coverageStatus: "PARTIAL_CURRENT" }, pagination: paginationMeta(page, pageSize, total), error: null };
 }
@@ -299,7 +306,11 @@ export async function getEtfDetail(code: string): Promise<ServiceResponse<{ iden
   const expenseRatioTierText = await prisma.$queryRawUnsafe<Array<{ expense_ratio_tier_text: string | null }>>(
     `SELECT expense_ratio_tier_text FROM etfs WHERE id = $1`, row.id,
   ).then((rows) => rows[0]?.expense_ratio_tier_text ?? null).catch(() => null);
-  return { data: { identity: etfIdentity(row), metrics: { ...etfMetrics(row), priceOrNav: latestValue, change, changePercent, asOfDate: isoOrNull(asOf), performance1M: numberOrNull(latestPerformance?.return1m), performance3M: numberOrNull(latestPerformance?.return3m), performance1Y: numberOrNull(latestPerformance?.return1y), performanceAsOfDate: isoOrNull(latestPerformance?.date), marketPrice, marketPriceChange, marketPriceChangePercent, navValue, navChange, navChangePercent,
+  // 2026-12-15（第十五輪，複委託美股ETF顯示標示，跟getEtfList同一套規則）
+  const classificationSource = await prisma.$queryRawUnsafe<Array<{ source: string }>>(
+    `SELECT source FROM tw_purchasable_classification WHERE asset_type = 'ETF' AND asset_id = $1`, row.id,
+  ).then((rows) => rows[0]?.source ?? null).catch(() => null);
+  return { data: { identity: etfIdentity(row, classificationSource), metrics: { ...etfMetrics(row), priceOrNav: latestValue, change, changePercent, asOfDate: isoOrNull(asOf), performance1M: numberOrNull(latestPerformance?.return1m), performance3M: numberOrNull(latestPerformance?.return3m), performance1Y: numberOrNull(latestPerformance?.return1y), performanceAsOfDate: isoOrNull(latestPerformance?.date), marketPrice, marketPriceChange, marketPriceChangePercent, navValue, navChange, navChangePercent,
     // 2026-11-13（使用者核准定案，每日健康報告第1項）: 新上市還沒有第一筆真實成交價的ETF
     // （latestValue/navValue都是null）要讓前端能分辨「真的還沒開始交易」跟「資料來源暫時查不到」
     // ——附上上市日期，前端用這兩個欄位組出「尚未開始交易（上市日期：...）」，不是裝死顯示「—」。
