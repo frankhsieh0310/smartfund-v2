@@ -130,12 +130,29 @@ export async function fetchIsharesHoldings(product: IsharesProduct): Promise<Ish
   const body = Buffer.from(await response.arrayBuffer());
   const checksum = createHash("sha256").update(body).digest("hex");
   const text = body.toString("utf8").replace(/^﻿/, "");
-  if (!text.startsWith("iShares ")) throw new Error(`ISHARES_NOT_CSV:${product.code}`);
+  // 2026-12-20（第二十輪項目二，VERIFIED，掃全部152檔iShares基金時發現，不是只有IVV）: 原本要求
+  // 完全比對"iShares "（iShares後面直接接半形空格），但iBonds系列（IBDV/IBHJ/IBGC等共58檔，佔
+  // 全部152檔的38%）官方CSV第一行是"iShares® iBonds®..."（iShares後面接的是註冊商標符號®，不是
+  // 空格），完全比對不到，從ISHARES_NOT_CSV這關就被擋下，比表頭偵測問題更早、影響範圍更大。
+  // 改成只要求開頭是"iShares"（不要求後面接的字元），這個檢查原本的用意是分辨「這是不是一份
+  // iShares的CSV、不是錯誤頁面」，不應該連品牌字裡的®符號都卡。
+  if (!text.startsWith("iShares")) throw new Error(`ISHARES_NOT_CSV:${product.code}`);
   const lines = text.split(/\r?\n/);
   const asOfRaw = parseCsvRow(lines.find((line) => line.startsWith("Fund Holdings as of,")) ?? "")[1];
-  const headerIndex = lines.findIndex(
-    (line) => line.startsWith("Ticker,Name,Sector,Asset Class,") || line.startsWith("Name,Sector,Asset Class,"),
-  );
+  // 2026-12-20（第二十輪項目二，VERIFIED修正IVV靜默失敗）: 原本用固定前綴字串比對表頭列
+  // （"Ticker,Name,Sector,Asset Class," 或 "Name,Sector,Asset Class,"），IVV官方CSV在Name跟
+  // Sector中間多了一欄「Type」就完全比對不到，headerIndex永遠是-1，每天靜默丟ISHARES_CSV_INVALID
+  // （根因：lib/cloud-ingestion/globalEtfHoldings.ts這份是美股/全球iShares的正確adapter，不要
+  // 跟lib/etf-holdings-engine/adapters/blackrock.ts搞混——那份是台股專用，PRODUCT_ID_MAP只有4檔
+  // 台股代號）。改成依欄位名稱找欄位位置：只要求表頭列第一欄是Ticker或Name、且確實包含Name/
+  // Sector/Asset Class這三個欄位名稱（用parseCsvRow切欄位比對，不是子字串比對，避免"Asset Class"
+  // 誤比對到其他欄位名稱裡剛好含這幾個字的情況），中間或後面不管多幾欄都不影響——下面column()
+  // 本來就是依欄位名稱動態找位置，不是依固定欄位序號，所以這裡修好之後其餘解析邏輯不用改。
+  const headerIndex = lines.findIndex((line) => {
+    if (!line.startsWith("Ticker,") && !line.startsWith("Name,")) return false;
+    const cols = parseCsvRow(line);
+    return cols.includes("Name") && cols.includes("Sector") && cols.includes("Asset Class");
+  });
   if (!asOfRaw || headerIndex < 0) throw new Error("ISHARES_CSV_INVALID");
   const asOfIso = new Date(`${asOfRaw} 12:00:00 UTC`).toISOString().slice(0, 10);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(asOfIso)) throw new Error("ISHARES_CSV_ASOF_UNPARSEABLE");
@@ -160,7 +177,10 @@ export async function fetchIsharesHoldings(product: IsharesProduct): Promise<Ish
       sedol: column("SEDOL") >= 0 ? row[column("SEDOL")] || null : null,
       sector: row[column("Sector")] || null,
       assetClass,
-      weight: numeric(row[column("Weight (%)")]),
+      // 2026-12-20（第二十輪項目二）：IVV的CSV沒有「Weight (%)」欄位，改用「Market Weight」
+      // （跟Notional Weight相比，Market Weight才是扣除現金/其他非市值部位後的淨市值權重，口徑
+      // 跟其他基金的「Weight (%)」一致），兩個欄位名稱都查不到時才是真的沒有權重資料。
+      weight: numeric(row[column("Weight (%)")]) ?? numeric(row[column("Market Weight")]),
       quantity: numeric(row[column("Quantity")]) ?? numeric(row[column("Par Value")]),
       price: numeric(row[column("Price")]),
       marketValue: numeric(row[column("Market Value")]),

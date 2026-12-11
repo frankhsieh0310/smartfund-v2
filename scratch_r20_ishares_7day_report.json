@@ -1,0 +1,1064 @@
+[
+  {
+    "code": "IVV",
+    "ok": true,
+    "asOfIso": "2026-12-09",
+    "rows": 511,
+    "lastDbDate": "2026-10-22"
+  },
+  {
+    "code": "IWM",
+    "ok": true,
+    "asOfIso": "2026-12-09",
+    "rows": 1965,
+    "lastDbDate": "2026-11-24"
+  },
+  {
+    "code": "CSHP",
+    "ok": true,
+    "asOfIso": "2026-12-10",
+    "rows": 566,
+    "lastDbDate": null
+  },
+  {
+    "code": "TFLO",
+    "ok": true,
+    "asOfIso": "2026-12-10",
+    "rows": 11,
+    "lastDbDate": "2026-11-24"
+  },
+  {
+    "code": "SHYM",
+    "ok": true,
+    "asOfIso": "2026-12-10",
+    "rows": 569,
+    "lastDbDate": "2026-11-24"
+  },
+  {
+    "code": "IBIE",
+    "ok": true,
+    "asOfIso": "2026-12-10",
+    "rows": 9,
+    "lastDbDate": null
+  },
+  {
+    "code": "IBHJ",
+    "ok": true,
+    "asOfIso": "2026-12-10",
+    "rows": 282,
+    "lastDbDate": null
+  },
+  {
+    "code": "CMF",
+    "ok": true,
+    "asOfIso": "2026-12-10",
+    "rows": 1919,
+    "lastDbDate": "2026-11-24"
+  },
+  {
+    "code": "IEI",
+    "ok": true,
+    "asOfIso": "2026-12-10",
+    "rows": 85,
+    "lastDbDate": "2026-11-24"
+  },
+  {
+    "code": "SGOV",
+    "ok": true,
+    "asOfIso": "2026-12-10",
+    "rows": 25,
+    "lastDbDate": "2026-11-24"
+  },
+  {
+    "code": "NEAR",
+    "ok": true,
+    "asOfIso": "2026-12-10",
+    "rows": 2045,
+    "lastDbDate": null
+  },
+  {
+    "code": "IBGC",
+    "ok": true,
+    "asOfIso": "2026-12-10",
+    "rows": 10,
+    "lastDbDate": null
+  },
+  {
+    "code": "USLN",
+    "ok": true,
+    "asOfIso": "2026-12-09",
+    "rows": 380,
+    "lastDbDate": "2026-11-24"
+  },
+  {
+    "code": "LEMB",
+    "ok": true,
+    "asOfIso": "2026-12-10",
+    "rows": 478,
+    "lastDbDate": "2026-11-24"
+  },
+  {
+    "code": "BRTR",
+    "ok": true,
+    "asOfIso": "2026-12-09",
+    "rows": 3492,
+    "lastDbDate": null
+  },
+  {
+    "code": "IGIB",
+    "ok": true,
+    "asOfIso": "2026-12-10",
+    "rows": 3060,
+    "lastDbDate": "2026-11-24"
+  },
+  {
+    "code": "EMHY",
+    "ok": true,
+    "asOfIso": "2026-12-10",
+    "rows": 684,
+    "lastDbDate": "2026-11-24"
+  },
+  {
+    "code": "ICSH",
+    "ok": true,
+    "asOfIso": "2026-12-10",
+    "rows": 409,
+    "lastDbDate": "2026-11-24"
+  },
+  {
+    "code": "EMB",
+    "ok": true,
+    "asOfIso": "2026-12-10",
+    "rows": 619,
+    "lastDbDate": "2026-11-24"
+  },
+  {
+    "code": "IBIC",
+    "ok": false,
+    "error": "GLOBAL_ETF_HTTP_400",
+    "lastDbDate": null
+  },
+  {
+    "code": "BGRN",
+    "ok": true,
+    "asOfIso": "2026-12-10",
+    "rows": 312,
+    "lastDbDate": "2026-11-24"
+  },
+  {
+    "code": "IBDV",
+    "ok": true,
+    "asOfIso": "2026-12-10",
+    "rows": 734,
+    "lastDbDate": null
+  },
+  {
+    "code": "EAGG",
+    "ok": true,
+    "asOfIso": "2026-12-09",
+    "rows": 5128,
+    "lastDbDate": "2026-11-24"
+  },
+  {
+    "code": "AGZ",
+    "ok": true,
+    "asOfIso": "2026-12-10",
+    "rows": 129,
+    "lastDbDate": "2026-11-24"
+  },
+  {
+    "code": "HYBB",
+    "ok": true,
+    "asOfIso": "2026-12-09",
+    "rows": 1069,
+    "lastDbDate": "2026-11-24"
+  },
+  {
+    "code": "SHYG",
+    "ok": true,
+    "asOfIso": "2026-12-10",
+    "rows": 1150,
+    "lastDbDate": "2026-11-24"
+  },
+  {
+    "code": "IBTO",
+    "ok": true,
+    "asOfIso": "2026-12-10",
+    "rows": 18,
+    "lastDbDate": null
+  },
+  {
+    "code": "IBTR",
+    "ok": true,
+    "asOfIso": "2026-12-10",
+    "rows": 8,
+    "lastDbDate": null
+  },
+  {
+    "code": "LQDH",
+    "ok": true,
+    "asOfIso": "2026-12-09",
+    "rows": 253,
+    "lastDbDate": "2026-11-24"
+  },
+  {
+    "code": "ICVT",
+    "ok": true,
+    "asOfIso": "2026-12-10",
+    "rows": 394,
+    "lastDbDate": "2026-11-24"
+  },
+  {
+    "code": "IBTI",
+    "ok": true,
+    "asOfIso": "2026-12-10",
+    "rows": 53,
+    "lastDbDate": null
+  },
+  {
+    "code": "HYG",
+    "ok": true,
+    "asOfIso": "2026-12-09",
+    "rows": 1345,
+    "lastDbDate": "2026-11-24"
+  },
+  {
+    "code": "GBF",
+    "ok": true,
+    "asOfIso": "2026-12-10",
+    "rows": 2679,
+    "lastDbDate": "2026-11-24"
+  },
+  {
+    "code": "IBGK",
+    "ok": true,
+    "asOfIso": "2026-12-10",
+    "rows": 6,
+    "lastDbDate": null
+  },
+  {
+    "code": "HYXF",
+    "ok": true,
+    "asOfIso": "2026-12-09",
+    "rows": 610,
+    "lastDbDate": "2026-11-24"
+  },
+  {
+    "code": "IBDU",
+    "ok": true,
+    "asOfIso": "2026-12-10",
+    "rows": 744,
+    "lastDbDate": null
+  },
+  {
+    "code": "IBHI",
+    "ok": true,
+    "asOfIso": "2026-12-10",
+    "rows": 352,
+    "lastDbDate": null
+  },
+  {
+    "code": "IBIF",
+    "ok": true,
+    "asOfIso": "2026-12-10",
+    "rows": 9,
+    "lastDbDate": null
+  },
+  {
+    "code": "FLOT",
+    "ok": true,
+    "asOfIso": "2026-12-10",
+    "rows": 573,
+    "lastDbDate": "2026-11-24"
+  },
+  {
+    "code": "USIG",
+    "ok": true,
+    "asOfIso": "2026-12-10",
+    "rows": 11672,
+    "lastDbDate": "2026-10-07"
+  },
+  {
+    "code": "STIP",
+    "ok": true,
+    "asOfIso": "2026-12-10",
+    "rows": 28,
+    "lastDbDate": "2026-11-24"
+  },
+  {
+    "code": "IGEB",
+    "ok": true,
+    "asOfIso": "2026-12-10",
+    "rows": 426,
+    "lastDbDate": "2026-11-24"
+  },
+  {
+    "code": "BTOT",
+    "ok": true,
+    "asOfIso": "2026-12-09",
+    "rows": 1099,
+    "lastDbDate": "2026-11-24"
+  },
+  {
+    "code": "IGOV",
+    "ok": true,
+    "asOfIso": "2026-12-09",
+    "rows": 957,
+    "lastDbDate": "2026-11-24"
+  },
+  {
+    "code": "IBDZ",
+    "ok": true,
+    "asOfIso": "2026-12-10",
+    "rows": 388,
+    "lastDbDate": null
+  },
+  {
+    "code": "EUIG",
+    "ok": true,
+    "asOfIso": "2026-12-09",
+    "rows": 230,
+    "lastDbDate": "2026-11-24"
+  },
+  {
+    "code": "BCLO",
+    "ok": true,
+    "asOfIso": "2026-12-09",
+    "rows": 72,
+    "lastDbDate": "2026-11-24"
+  },
+  {
+    "code": "SYSB",
+    "ok": true,
+    "asOfIso": "2026-12-10",
+    "rows": 854,
+    "lastDbDate": "2026-11-24"
+  },
+  {
+    "code": "IBHG",
+    "ok": true,
+    "asOfIso": "2026-12-10",
+    "rows": 392,
+    "lastDbDate": null
+  },
+  {
+    "code": "IBIH",
+    "ok": true,
+    "asOfIso": "2026-12-10",
+    "rows": 7,
+    "lastDbDate": null
+  },
+  {
+    "code": "ILTB",
+    "ok": true,
+    "asOfIso": "2026-12-10",
+    "rows": 3865,
+    "lastDbDate": "2026-11-24"
+  },
+  {
+    "code": "MBBA",
+    "ok": true,
+    "asOfIso": "2026-12-10",
+    "rows": 776,
+    "lastDbDate": null
+  },
+  {
+    "code": "IBHL",
+    "ok": true,
+    "asOfIso": "2026-12-10",
+    "rows": 229,
+    "lastDbDate": null
+  },
+  {
+    "code": "IBMR",
+    "ok": true,
+    "asOfIso": "2026-12-10",
+    "rows": 2279,
+    "lastDbDate": null
+  },
+  {
+    "code": "HIMU",
+    "ok": true,
+    "asOfIso": "2026-12-10",
+    "rows": 1048,
+    "lastDbDate": null
+  },
+  {
+    "code": "IBGL",
+    "ok": true,
+    "asOfIso": "2026-12-10",
+    "rows": 6,
+    "lastDbDate": null
+  },
+  {
+    "code": "BINC",
+    "ok": true,
+    "asOfIso": "2026-12-09",
+    "rows": 4876,
+    "lastDbDate": null
+  },
+  {
+    "code": "IBDX",
+    "ok": true,
+    "asOfIso": "2026-12-10",
+    "rows": 445,
+    "lastDbDate": null
+  },
+  {
+    "code": "HYGW",
+    "ok": true,
+    "asOfIso": "2026-12-09",
+    "rows": 8,
+    "lastDbDate": "2026-11-24"
+  },
+  {
+    "code": "GGOV",
+    "ok": true,
+    "asOfIso": "2026-12-09",
+    "rows": 1410,
+    "lastDbDate": "2026-11-24"
+  },
+  {
+    "code": "IBMO",
+    "ok": false,
+    "error": "GLOBAL_ETF_HTTP_400",
+    "lastDbDate": null
+  },
+  {
+    "code": "IBIL",
+    "ok": true,
+    "asOfIso": "2026-12-10",
+    "rows": 4,
+    "lastDbDate": null
+  },
+  {
+    "code": "SHV",
+    "ok": true,
+    "asOfIso": "2026-12-10",
+    "rows": 65,
+    "lastDbDate": "2026-11-24"
+  },
+  {
+    "code": "IBTL",
+    "ok": true,
+    "asOfIso": "2026-12-10",
+    "rows": 30,
+    "lastDbDate": null
+  },
+  {
+    "code": "IBTJ",
+    "ok": true,
+    "asOfIso": "2026-12-10",
+    "rows": 42,
+    "lastDbDate": null
+  },
+  {
+    "code": "SUB",
+    "ok": true,
+    "asOfIso": "2026-12-10",
+    "rows": 3131,
+    "lastDbDate": "2026-11-24"
+  },
+  {
+    "code": "BYLD",
+    "ok": true,
+    "asOfIso": "2026-12-09",
+    "rows": 12,
+    "lastDbDate": "2026-11-24"
+  },
+  {
+    "code": "IMTB",
+    "ok": true,
+    "asOfIso": "2026-12-10",
+    "rows": 3605,
+    "lastDbDate": "2026-11-24"
+  },
+  {
+    "code": "IBTM",
+    "ok": true,
+    "asOfIso": "2026-12-10",
+    "rows": 18,
+    "lastDbDate": null
+  },
+  {
+    "code": "MEAR",
+    "ok": true,
+    "asOfIso": "2026-12-10",
+    "rows": 364,
+    "lastDbDate": "2026-11-24"
+  },
+  {
+    "code": "BREM",
+    "ok": true,
+    "asOfIso": "2026-12-09",
+    "rows": 178,
+    "lastDbDate": "2026-11-24"
+  },
+  {
+    "code": "TIP",
+    "ok": true,
+    "asOfIso": "2026-12-10",
+    "rows": 51,
+    "lastDbDate": "2026-11-24"
+  },
+  {
+    "code": "MBB",
+    "ok": true,
+    "asOfIso": "2026-12-10",
+    "rows": 10652,
+    "lastDbDate": "2026-10-28"
+  },
+  {
+    "code": "IBMX",
+    "ok": true,
+    "asOfIso": "2026-12-10",
+    "rows": 847,
+    "lastDbDate": null
+  },
+  {
+    "code": "SUSB",
+    "ok": true,
+    "asOfIso": "2026-12-10",
+    "rows": 1490,
+    "lastDbDate": "2026-11-24"
+  },
+  {
+    "code": "IBDW",
+    "ok": true,
+    "asOfIso": "2026-12-10",
+    "rows": 696,
+    "lastDbDate": null
+  },
+  {
+    "code": "IBDY",
+    "ok": true,
+    "asOfIso": "2026-12-09",
+    "rows": 443,
+    "lastDbDate": null
+  },
+  {
+    "code": "SUSC",
+    "ok": true,
+    "asOfIso": "2026-12-09",
+    "rows": 3968,
+    "lastDbDate": "2026-11-24"
+  },
+  {
+    "code": "IBDR",
+    "ok": true,
+    "asOfIso": "2026-12-10",
+    "rows": 17,
+    "lastDbDate": null
+  },
+  {
+    "code": "CMBS",
+    "ok": true,
+    "asOfIso": "2026-12-10",
+    "rows": 427,
+    "lastDbDate": "2026-11-24"
+  },
+  {
+    "code": "MUB",
+    "ok": true,
+    "asOfIso": "2026-12-10",
+    "rows": 7893,
+    "lastDbDate": "2026-11-24"
+  },
+  {
+    "code": "IBTH",
+    "ok": true,
+    "asOfIso": "2026-12-10",
+    "rows": 54,
+    "lastDbDate": null
+  },
+  {
+    "code": "LDRC",
+    "ok": true,
+    "asOfIso": "2026-12-09",
+    "rows": 7,
+    "lastDbDate": null
+  },
+  {
+    "code": "ICPI",
+    "ok": true,
+    "asOfIso": "2026-12-10",
+    "rows": 8,
+    "lastDbDate": "2026-11-24"
+  },
+  {
+    "code": "BRHY",
+    "ok": true,
+    "asOfIso": "2026-12-10",
+    "rows": 865,
+    "lastDbDate": null
+  },
+  {
+    "code": "EUSB",
+    "ok": true,
+    "asOfIso": "2026-12-09",
+    "rows": 4516,
+    "lastDbDate": "2026-11-24"
+  },
+  {
+    "code": "EUHY",
+    "ok": true,
+    "asOfIso": "2026-12-10",
+    "rows": 675,
+    "lastDbDate": "2026-11-24"
+  },
+  {
+    "code": "TLTW",
+    "ok": true,
+    "asOfIso": "2026-12-09",
+    "rows": 8,
+    "lastDbDate": "2026-11-24"
+  },
+  {
+    "code": "IBCA",
+    "ok": true,
+    "asOfIso": "2026-12-10",
+    "rows": 415,
+    "lastDbDate": null
+  },
+  {
+    "code": "IBGA",
+    "ok": true,
+    "asOfIso": "2026-12-10",
+    "rows": 11,
+    "lastDbDate": null
+  },
+  {
+    "code": "FALN",
+    "ok": true,
+    "asOfIso": "2026-12-09",
+    "rows": 163,
+    "lastDbDate": "2026-11-24"
+  },
+  {
+    "code": "IBMU",
+    "ok": true,
+    "asOfIso": "2026-12-10",
+    "rows": 1151,
+    "lastDbDate": null
+  },
+  {
+    "code": "USHY",
+    "ok": true,
+    "asOfIso": "2026-12-09",
+    "rows": 1896,
+    "lastDbDate": "2026-11-24"
+  },
+  {
+    "code": "IBMS",
+    "ok": true,
+    "asOfIso": "2026-12-10",
+    "rows": 2387,
+    "lastDbDate": null
+  },
+  {
+    "code": "QLTA",
+    "ok": true,
+    "asOfIso": "2026-12-09",
+    "rows": 3564,
+    "lastDbDate": "2026-11-24"
+  },
+  {
+    "code": "BRLN",
+    "ok": true,
+    "asOfIso": "2026-12-10",
+    "rows": 514,
+    "lastDbDate": null
+  },
+  {
+    "code": "GOVM",
+    "ok": true,
+    "asOfIso": "2026-12-09",
+    "rows": 198,
+    "lastDbDate": "2026-11-24"
+  },
+  {
+    "code": "SECU",
+    "ok": true,
+    "asOfIso": "2026-12-10",
+    "rows": 1011,
+    "lastDbDate": null
+  },
+  {
+    "code": "IGSB",
+    "ok": true,
+    "asOfIso": "2026-12-10",
+    "rows": 4791,
+    "lastDbDate": "2026-11-24"
+  },
+  {
+    "code": "ISHG",
+    "ok": true,
+    "asOfIso": "2026-12-10",
+    "rows": 202,
+    "lastDbDate": "2026-11-24"
+  },
+  {
+    "code": "IAGG",
+    "ok": true,
+    "asOfIso": "2026-12-10",
+    "rows": 10049,
+    "lastDbDate": "2026-11-22"
+  },
+  {
+    "code": "IBID",
+    "ok": true,
+    "asOfIso": "2026-12-10",
+    "rows": 8,
+    "lastDbDate": null
+  },
+  {
+    "code": "IBIJ",
+    "ok": true,
+    "asOfIso": "2026-12-10",
+    "rows": 4,
+    "lastDbDate": null
+  },
+  {
+    "code": "IBTQ",
+    "ok": true,
+    "asOfIso": "2026-12-10",
+    "rows": 6,
+    "lastDbDate": null
+  },
+  {
+    "code": "HYDB",
+    "ok": true,
+    "asOfIso": "2026-12-10",
+    "rows": 265,
+    "lastDbDate": "2026-11-24"
+  },
+  {
+    "code": "IBTG",
+    "ok": true,
+    "asOfIso": "2026-12-10",
+    "rows": 4,
+    "lastDbDate": null
+  },
+  {
+    "code": "IBGM",
+    "ok": true,
+    "asOfIso": "2026-12-10",
+    "rows": 6,
+    "lastDbDate": null
+  },
+  {
+    "code": "TLT",
+    "ok": true,
+    "asOfIso": "2026-12-09",
+    "rows": 44,
+    "lastDbDate": "2026-11-24"
+  },
+  {
+    "code": "AGG",
+    "ok": true,
+    "asOfIso": "2026-12-10",
+    "rows": 13491,
+    "lastDbDate": "2026-09-15"
+  },
+  {
+    "code": "GVI",
+    "ok": true,
+    "asOfIso": "2026-12-10",
+    "rows": 6333,
+    "lastDbDate": "2026-11-24"
+  },
+  {
+    "code": "GNMA",
+    "ok": true,
+    "asOfIso": "2026-12-10",
+    "rows": 365,
+    "lastDbDate": "2026-11-24"
+  },
+  {
+    "code": "IBHK",
+    "ok": true,
+    "asOfIso": "2026-12-10",
+    "rows": 317,
+    "lastDbDate": null
+  },
+  {
+    "code": "TLH",
+    "ok": true,
+    "asOfIso": "2026-12-10",
+    "rows": 66,
+    "lastDbDate": "2026-11-24"
+  },
+  {
+    "code": "LQDW",
+    "ok": true,
+    "asOfIso": "2026-12-09",
+    "rows": 8,
+    "lastDbDate": "2026-11-24"
+  },
+  {
+    "code": "CLOA",
+    "ok": true,
+    "asOfIso": "2026-12-10",
+    "rows": 491,
+    "lastDbDate": "2026-11-24"
+  },
+  {
+    "code": "LQDI",
+    "ok": true,
+    "asOfIso": "2026-12-09",
+    "rows": 113,
+    "lastDbDate": "2026-11-24"
+  },
+  {
+    "code": "IBMP",
+    "ok": true,
+    "asOfIso": "2026-12-10",
+    "rows": 1860,
+    "lastDbDate": null
+  },
+  {
+    "code": "SHY",
+    "ok": true,
+    "asOfIso": "2026-12-10",
+    "rows": 91,
+    "lastDbDate": "2026-11-24"
+  },
+  {
+    "code": "IBCB",
+    "ok": true,
+    "asOfIso": "2026-12-10",
+    "rows": 380,
+    "lastDbDate": null
+  },
+  {
+    "code": "CEMB",
+    "ok": true,
+    "asOfIso": "2026-12-10",
+    "rows": 1197,
+    "lastDbDate": "2026-11-24"
+  },
+  {
+    "code": "IBTP",
+    "ok": true,
+    "asOfIso": "2026-12-10",
+    "rows": 7,
+    "lastDbDate": null
+  },
+  {
+    "code": "BEMB",
+    "ok": true,
+    "asOfIso": "2026-12-09",
+    "rows": 263,
+    "lastDbDate": "2026-11-24"
+  },
+  {
+    "code": "HYGH",
+    "ok": true,
+    "asOfIso": "2026-12-09",
+    "rows": 214,
+    "lastDbDate": "2026-11-24"
+  },
+  {
+    "code": "SLQD",
+    "ok": true,
+    "asOfIso": "2026-12-10",
+    "rows": 3113,
+    "lastDbDate": "2026-11-24"
+  },
+  {
+    "code": "IBMT",
+    "ok": true,
+    "asOfIso": "2026-12-10",
+    "rows": 2212,
+    "lastDbDate": null
+  },
+  {
+    "code": "IBMV",
+    "ok": true,
+    "asOfIso": "2026-12-10",
+    "rows": 767,
+    "lastDbDate": null
+  },
+  {
+    "code": "IBDT",
+    "ok": true,
+    "asOfIso": "2026-12-10",
+    "rows": 743,
+    "lastDbDate": null
+  },
+  {
+    "code": "IBHH",
+    "ok": true,
+    "asOfIso": "2026-12-10",
+    "rows": 193,
+    "lastDbDate": null
+  },
+  {
+    "code": "IBGB",
+    "ok": true,
+    "asOfIso": "2026-12-10",
+    "rows": 10,
+    "lastDbDate": null
+  },
+  {
+    "code": "IGBH",
+    "ok": true,
+    "asOfIso": "2026-12-10",
+    "rows": 373,
+    "lastDbDate": "2026-11-24"
+  },
+  {
+    "code": "IBII",
+    "ok": true,
+    "asOfIso": "2026-12-10",
+    "rows": 6,
+    "lastDbDate": null
+  },
+  {
+    "code": "IEF",
+    "ok": true,
+    "asOfIso": "2026-12-10",
+    "rows": 17,
+    "lastDbDate": "2026-11-24"
+  },
+  {
+    "code": "IBIM",
+    "ok": true,
+    "asOfIso": "2026-12-10",
+    "rows": 4,
+    "lastDbDate": null
+  },
+  {
+    "code": "IGLB",
+    "ok": true,
+    "asOfIso": "2026-12-10",
+    "rows": 3806,
+    "lastDbDate": "2026-11-24"
+  },
+  {
+    "code": "IBTK",
+    "ok": true,
+    "asOfIso": "2026-12-10",
+    "rows": 29,
+    "lastDbDate": null
+  },
+  {
+    "code": "NYF",
+    "ok": true,
+    "asOfIso": "2026-12-10",
+    "rows": 1035,
+    "lastDbDate": "2026-11-24"
+  },
+  {
+    "code": "LDRT",
+    "ok": true,
+    "asOfIso": "2026-12-10",
+    "rows": 8,
+    "lastDbDate": null
+  },
+  {
+    "code": "IUSB",
+    "ok": true,
+    "asOfIso": "2026-12-10",
+    "rows": 18348,
+    "lastDbDate": "2026-09-23"
+  },
+  {
+    "code": "IBIG",
+    "ok": true,
+    "asOfIso": "2026-12-10",
+    "rows": 7,
+    "lastDbDate": null
+  },
+  {
+    "code": "GHYG",
+    "ok": true,
+    "asOfIso": "2026-12-10",
+    "rows": 1682,
+    "lastDbDate": "2026-11-24"
+  },
+  {
+    "code": "ISTB",
+    "ok": true,
+    "asOfIso": "2026-12-10",
+    "rows": 7556,
+    "lastDbDate": "2026-11-24"
+  },
+  {
+    "code": "LQD",
+    "ok": true,
+    "asOfIso": "2026-12-10",
+    "rows": 3215,
+    "lastDbDate": "2026-11-24"
+  },
+  {
+    "code": "GOVT",
+    "ok": true,
+    "asOfIso": "2026-12-10",
+    "rows": 231,
+    "lastDbDate": "2026-11-24"
+  },
+  {
+    "code": "GOVZ",
+    "ok": true,
+    "asOfIso": "2026-12-10",
+    "rows": 23,
+    "lastDbDate": "2026-11-24"
+  },
+  {
+    "code": "IBMW",
+    "ok": true,
+    "asOfIso": "2026-12-10",
+    "rows": 643,
+    "lastDbDate": null
+  },
+  {
+    "code": "LQDB",
+    "ok": true,
+    "asOfIso": "2026-12-10",
+    "rows": 2007,
+    "lastDbDate": "2026-11-24"
+  },
+  {
+    "code": "IBHM",
+    "ok": true,
+    "asOfIso": "2026-12-10",
+    "rows": 182,
+    "lastDbDate": null
+  },
+  {
+    "code": "IBDS",
+    "ok": true,
+    "asOfIso": "2026-12-09",
+    "rows": 642,
+    "lastDbDate": null
+  },
+  {
+    "code": "IBMQ",
+    "ok": true,
+    "asOfIso": "2026-12-10",
+    "rows": 3095,
+    "lastDbDate": null
+  },
+  {
+    "code": "LDRI",
+    "ok": true,
+    "asOfIso": "2026-12-09",
+    "rows": 8,
+    "lastDbDate": null
+  },
+  {
+    "code": "IBIK",
+    "ok": true,
+    "asOfIso": "2026-12-09",
+    "rows": 5,
+    "lastDbDate": null
+  },
+  {
+    "code": "IBHF",
+    "ok": true,
+    "asOfIso": "2026-12-10",
+    "rows": 13,
+    "lastDbDate": null
+  }
+]
