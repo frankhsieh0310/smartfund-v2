@@ -1,0 +1,382 @@
+[
+  {
+    "dupId": "e64cf631-4ded-4ac1-9343-0e92f7aa8747",
+    "masterId": "d6179809-8f49-438d-8b8f-93d26d9243b3"
+  },
+  {
+    "dupId": "91894def-15e0-44f8-9ae9-0c791158a10f",
+    "masterId": "bf6caf42-4f63-4ed3-bf68-2d41a16030e3"
+  },
+  {
+    "dupId": "5e553457-77ca-4f7f-8713-999264d0dbcd",
+    "masterId": "b8ed1403-dcf7-4558-9914-bd4eb0561b3f"
+  },
+  {
+    "dupId": "1239b17e-1e28-48c4-8d8a-9a278be85314",
+    "masterId": "e3804fe2-3ac0-465a-814c-48a62f27b53e"
+  },
+  {
+    "dupId": "bba83a41-1423-4a62-936e-ae16c5222cb6",
+    "masterId": "a82e9891-acfa-4e08-be19-9d22dd452407"
+  },
+  {
+    "dupId": "d9ec1aa6-7087-40b2-bc08-3eb05d6f51fb",
+    "masterId": "3c225b0f-aa32-45d4-b1e9-f46d2a7a6ff4"
+  },
+  {
+    "dupId": "cb9f2648-537e-4bce-a98c-b0767e9a0bc9",
+    "masterId": "92f14c09-489e-4559-9e06-5f9360adbe38"
+  },
+  {
+    "dupId": "41e95eeb-9513-4e54-965b-00bcec6314e3",
+    "masterId": "7d366ea8-85cb-4e16-959c-5eb6e208ed22"
+  },
+  {
+    "dupId": "e4f7625b-3a67-413b-8133-859d099cd1bd",
+    "masterId": "4c1326d9-55ec-4e9c-94cd-14ebc03f9292"
+  },
+  {
+    "dupId": "7f412717-5f05-4aea-ad68-a5a177654565",
+    "masterId": "2aa61a12-f1b0-4c65-9654-a8751a6b4631"
+  },
+  {
+    "dupId": "7767d0c9-a207-4f84-a366-f657b167e5a7",
+    "masterId": "d54359e5-67e9-4058-aed3-582989e5e9db"
+  },
+  {
+    "dupId": "b77126b0-f7e8-4bd4-9c6e-42bda470982b",
+    "masterId": "13b5a396-2b7b-4a10-aea5-0d48b13a67d6"
+  },
+  {
+    "dupId": "e8e92219-273b-4908-9721-cd43f7ac4d2f",
+    "masterId": "2ed47ecd-bf31-4b32-816c-ecdc1d2a8eac"
+  },
+  {
+    "dupId": "04dd901d-525e-4f77-adee-4de8118962af",
+    "masterId": "dd43f739-f58a-4364-aff1-299ff8b00ca0"
+  },
+  {
+    "dupId": "bf95cc49-ae12-4c86-9b53-d237c2fe5df5",
+    "masterId": "f2db2969-40d2-438b-ac91-ad5fc3c397d5"
+  },
+  {
+    "dupId": "1cf33c80-d2ab-490f-b8ed-85d0e8a52395",
+    "masterId": "af7f7052-d0f2-47da-9ec0-ffc17f1feb08"
+  },
+  {
+    "dupId": "1a417b76-68b5-4546-bce0-498d0f567ef3",
+    "masterId": "a3fe9d3c-7619-4a18-91a5-e1f3ea5c3a3e"
+  },
+  {
+    "dupId": "c2767df9-63cd-48ef-9a87-02002881f2ed",
+    "masterId": "d11c4a94-0bf1-49b5-b8c2-0618b16c8a7a"
+  },
+  {
+    "dupId": "31601407-8903-485c-95bf-6759b47e6d14",
+    "masterId": "c6dd4433-0567-4d70-927d-3f40a684eccf"
+  },
+  {
+    "dupId": "46d2c246-5a91-406e-a9e6-48d50f2ed588",
+    "masterId": "a657998e-be06-41ec-86c5-a1c118ad5fb2"
+  },
+  {
+    "dupId": "d627a697-fba7-4997-b0dc-7660da50443e",
+    "masterId": "aec61531-0d6e-4457-911c-1a3e5296f03e"
+  },
+  {
+    "dupId": "18fa72e3-84dd-4687-a772-4e7c1f471673",
+    "masterId": "d68292d0-ba3a-4389-9952-49616be4bf9e"
+  },
+  {
+    "dupId": "ea397d08-0d66-458d-8dbb-cfe408a392e5",
+    "masterId": "277c8d7a-c455-4082-b58b-91b213f1208b"
+  },
+  {
+    "dupId": "7c036df3-e89e-43e6-ae0c-2fedd9344720",
+    "masterId": "9a9fbed8-c218-4875-b006-099aa21bffa9"
+  },
+  {
+    "dupId": "1d7d97fb-e803-4dd0-878a-d78d00435451",
+    "masterId": "75c2aa94-6376-4d4a-95c1-60eee55c186a"
+  },
+  {
+    "dupId": "dbf2e464-42db-4a35-aa74-d71b104485f3",
+    "masterId": "be92c50a-09ec-44f5-bf0f-c84fa4ea2e6a"
+  },
+  {
+    "dupId": "3bfda8fe-6f67-4896-a8ef-c391e49fb087",
+    "masterId": "ad1c1e79-ed31-44e3-a263-0012a57803de"
+  },
+  {
+    "dupId": "d5114615-b42e-4612-bb87-14458319a20c",
+    "masterId": "b34173b3-14a0-4158-80ff-b1500fbfdfb2"
+  },
+  {
+    "dupId": "e7ebc4b0-0a23-440a-b94e-1fa573f472ab",
+    "masterId": "d5a38d15-c4c8-4f8e-946c-eaa6ba93e552"
+  },
+  {
+    "dupId": "2bc50645-b317-400e-b3fd-a28c6f2e54d3",
+    "masterId": "67137b91-466f-4da3-b219-534b74b58a5c"
+  },
+  {
+    "dupId": "de4821e3-a841-4cc7-947b-550b01e1de61",
+    "masterId": "53ae01e9-9f7d-4d23-8613-584c5ecad4ca"
+  },
+  {
+    "dupId": "68d090af-e5b2-4ad9-bd62-52685cf81355",
+    "masterId": "7ed25a45-3ec0-46cc-904c-f4675b957589"
+  },
+  {
+    "dupId": "da510fd8-4b7f-4682-8244-da0f8a048bbb",
+    "masterId": "3a5e6373-4b34-4a5c-b511-67f2d671d6dd"
+  },
+  {
+    "dupId": "47be8525-53b5-4dc9-8fe3-3425e3f238a5",
+    "masterId": "f6505ad9-fab4-43c3-9a7b-076ccb2baf45"
+  },
+  {
+    "dupId": "dcb71de2-6cfb-456a-8199-f5b2589e0226",
+    "masterId": "77590979-14dc-4923-af34-9849702085e5"
+  },
+  {
+    "dupId": "ac2e9798-f8cc-44e4-93a8-e7b0ef68baf8",
+    "masterId": "b1c17eec-ea7e-41b9-a76b-ac2fc97abdb1"
+  },
+  {
+    "dupId": "f284e397-4a33-4faa-8b5f-af72edd3a14e",
+    "masterId": "f3e09164-159f-4b54-b258-a7e89d71d14d"
+  },
+  {
+    "dupId": "836e2700-bccb-48ee-bf65-f149bb1ec30b",
+    "masterId": "273ce6f5-b478-4f04-8005-a464462c8d0f"
+  },
+  {
+    "dupId": "2ddd3b02-27e5-4ef2-b527-6a807fe3d0a9",
+    "masterId": "a5bbd574-9c51-4d31-b5f7-5a402ccf2794"
+  },
+  {
+    "dupId": "77124a67-d909-4dea-8d12-b366b2d9db81",
+    "masterId": "62cce51b-7c83-4200-8312-9b9107668e06"
+  },
+  {
+    "dupId": "75db170a-5f1a-4822-adb0-ae6a7514a2d1",
+    "masterId": "844b78db-98be-41e5-9b88-ede9207e49e9"
+  },
+  {
+    "dupId": "8c9c0be0-8114-46ba-a880-eac3fad87452",
+    "masterId": "a6568f7f-6643-47c6-9b29-a974b9f37446"
+  },
+  {
+    "dupId": "ee42c11e-5aaf-42c0-8218-db48d6b6921c",
+    "masterId": "c0e4d6e1-c686-4535-a82a-ab5b71e5ed2d"
+  },
+  {
+    "dupId": "4ccacb9d-0476-4a88-a603-16fa33af90fd",
+    "masterId": "729cc6ab-a3a5-478b-96ba-4cdd9d5d7bd5"
+  },
+  {
+    "dupId": "2d1d488c-90b4-447b-bc67-ab4427654829",
+    "masterId": "2bdeb769-d9f4-45b5-8cc5-fbfb412e949c"
+  },
+  {
+    "dupId": "c9637402-39b6-4f64-bb7c-3ecdf6c95d01",
+    "masterId": "163bf83e-48b5-4c57-80e2-22a08c6d4e3f"
+  },
+  {
+    "dupId": "4a4c3e89-bc23-49f8-83e3-8f2e5ea80185",
+    "masterId": "38a4ee7d-b864-49d9-bad1-3fdae400e2de"
+  },
+  {
+    "dupId": "63015a41-8b96-4f9c-b60c-7ffea3348d01",
+    "masterId": "d76b7672-972d-4654-8fb6-693e7555a412"
+  },
+  {
+    "dupId": "d7f5e318-0ce4-4bfb-ac87-b9863115ed35",
+    "masterId": "ed8c0355-e667-41ed-8d9f-bae2af3e6679"
+  },
+  {
+    "dupId": "4ee6ebf8-dbf3-4aa9-af8c-4bdfb2479468",
+    "masterId": "282fb844-3cd1-4e1e-915a-02df85c09509"
+  },
+  {
+    "dupId": "74852b4e-a537-44e3-b3c2-de5f494d6199",
+    "masterId": "ea07c428-9055-4bb9-ac94-53110cceb498"
+  },
+  {
+    "dupId": "3d1fe8fe-92e2-4dd7-8204-9c80e1c2a514",
+    "masterId": "89ae9678-9720-4cb2-84bb-ce0799526831"
+  },
+  {
+    "dupId": "0d67743d-bdf6-4658-ad60-770c3acc8ca5",
+    "masterId": "59ac0899-24ef-4d54-b279-a20d38208cdc"
+  },
+  {
+    "dupId": "5059c26f-a656-407b-aa98-951c6152e262",
+    "masterId": "02d9eaac-efaa-4d38-80f6-51a329ba837d"
+  },
+  {
+    "dupId": "2c182650-ffff-4e35-99f1-2d6b393d7bda",
+    "masterId": "ed2728d3-6f01-4b00-a002-f8b9ec29901e"
+  },
+  {
+    "dupId": "d67fb58b-bd90-4140-bf18-1cfd53bf95a1",
+    "masterId": "2e88c5b9-f976-41e9-9e17-7ab1c017c1d6"
+  },
+  {
+    "dupId": "3835e7c3-59a1-4ea4-8dc8-2c16ffc46f39",
+    "masterId": "0a54b1a5-8152-4ed7-a530-61ec12d4467d"
+  },
+  {
+    "dupId": "076339c4-7e16-45c9-b91a-3ed9d98c223c",
+    "masterId": "06b22079-e023-48db-a437-76363f92cf72"
+  },
+  {
+    "dupId": "e8fe521e-b3f7-4710-936e-c6b881a4d823",
+    "masterId": "a50ec90c-8541-45c3-a6a8-13dd94be4160"
+  },
+  {
+    "dupId": "06f57d7d-c0b6-4300-8b3e-711b460b638e",
+    "masterId": "e4703c29-04d5-49a0-b4be-d747de5fd6bc"
+  },
+  {
+    "dupId": "66bad163-7463-4200-8e1e-c15c8b913584",
+    "masterId": "1a0aacb6-0564-49d7-8a25-d2a24f33e47b"
+  },
+  {
+    "dupId": "445c1433-1e23-485d-aa9b-b37f6636841f",
+    "masterId": "b6cc49bb-659a-490f-a6b1-b4b058059056"
+  },
+  {
+    "dupId": "d43c04d7-1e62-43f3-960a-9a972fe8b732",
+    "masterId": "2ed73c4c-2be8-4b36-b207-ecc730270a16"
+  },
+  {
+    "dupId": "445c84cd-6fa3-47bb-bf14-30e458a05498",
+    "masterId": "94d3349b-e709-4234-871c-f681f41f1c3d"
+  },
+  {
+    "dupId": "619f4aaf-22c0-4ef0-ac4c-da566e34c246",
+    "masterId": "5e49eb74-b0a3-4dfb-8b2c-c591fcfe43a6"
+  },
+  {
+    "dupId": "e932d0e4-7042-480f-a971-da816f78e1bd",
+    "masterId": "608308c7-6c9c-4316-a73c-4ae31b379157"
+  },
+  {
+    "dupId": "eee819c9-1e30-4e75-9e89-221ad6a2b689",
+    "masterId": "cacb4f37-f5bd-4e73-b132-5ec981314fb5"
+  },
+  {
+    "dupId": "9387c866-d61d-4078-83e5-920b6dcfc34c",
+    "masterId": "cd26365d-2d35-48a5-94cb-631678b75f39"
+  },
+  {
+    "dupId": "27cf2a03-1aae-4a4d-8c44-b28c79f23beb",
+    "masterId": "497b80a0-defc-4f3c-b2a8-76514955e425"
+  },
+  {
+    "dupId": "6e698716-7637-45c6-8773-37b92068aad1",
+    "masterId": "640e6577-225e-4924-a00b-fd70d6b4be3a"
+  },
+  {
+    "dupId": "6dcc82c2-8428-4ef0-876e-4f232d48a329",
+    "masterId": "044ebba0-b714-4094-8044-4eeac029e5aa"
+  },
+  {
+    "dupId": "0d1dc8cd-374f-4572-9d5d-160b5855b289",
+    "masterId": "795d5f36-19a7-4b55-803b-7f9f1483cd35"
+  },
+  {
+    "dupId": "f10d1036-88c1-4761-859b-5189e19915e0",
+    "masterId": "b85340d5-20d5-4ea7-abaa-ea7694f7d57c"
+  },
+  {
+    "dupId": "f18f73cd-5dc7-4df3-b876-cb77dc15c49b",
+    "masterId": "0992f15c-2fe6-4244-8124-1b95fb1e10d1"
+  },
+  {
+    "dupId": "83361066-f69f-4d71-ad79-6e624ddfea8b",
+    "masterId": "b71dc8db-c20c-4f18-a002-bbf9b782d41e"
+  },
+  {
+    "dupId": "ea9e5e31-861f-4676-8d40-78dcee53dc87",
+    "masterId": "f7bcfa37-3c32-46dc-8d6a-1d638d7a91ed"
+  },
+  {
+    "dupId": "de0ecf2c-60b2-4a23-a136-d78cf321769a",
+    "masterId": "5cbc5930-a854-439f-9b6e-7b7d9554e5e5"
+  },
+  {
+    "dupId": "7d6c4149-23b0-42c3-97dc-12310257beae",
+    "masterId": "7f302b93-19f1-4941-8fad-26c2cdf30d9d"
+  },
+  {
+    "dupId": "39265479-2133-4304-97f0-21430a4b3bbb",
+    "masterId": "f4ee0842-8890-49b2-93f5-231902df6fd0"
+  },
+  {
+    "dupId": "4487da31-695c-4066-9cb9-9db2fbb5c6c8",
+    "masterId": "67a56280-cb03-47d4-8aff-0748a9949c86"
+  },
+  {
+    "dupId": "a37966a7-e775-45c5-a3cf-da74d70f95fd",
+    "masterId": "30860f56-2ee4-407c-9884-cbaf6bc1e5b4"
+  },
+  {
+    "dupId": "3d958243-ce4a-45ba-bc4b-dd391d7e3657",
+    "masterId": "ceee01ae-c3c4-448c-88c1-0d8c09c61a20"
+  },
+  {
+    "dupId": "fa6d621f-75d2-44f2-9869-760c543a4b9b",
+    "masterId": "bf7206d5-4c25-425e-97cd-c084c7e99e0a"
+  },
+  {
+    "dupId": "3cd38abb-cbef-4bcd-a02b-0e459e9882a7",
+    "masterId": "a749610e-78d8-44a4-8e4c-9ce82784b78e"
+  },
+  {
+    "dupId": "403fc982-7595-4309-b94a-5a9a70222a8a",
+    "masterId": "abbdb6ef-b079-47ec-bc67-5a5bebebc8ca"
+  },
+  {
+    "dupId": "473f0047-f3bc-4c88-8846-65844e980857",
+    "masterId": "da3e066a-2892-4f5f-aafc-a9ff92f78033"
+  },
+  {
+    "dupId": "5ca89655-173d-4ccd-b174-765e90cac9b7",
+    "masterId": "329aa9e4-82bf-4d9d-9bbd-dde72c4cb965"
+  },
+  {
+    "dupId": "7d529a66-86ac-47df-be73-7bc20ff91a88",
+    "masterId": "818fae86-1593-4e6d-8b07-2ea611f709bd"
+  },
+  {
+    "dupId": "8187af1f-b29a-40df-b66c-b3581b22293c",
+    "masterId": "fa534e23-4931-4155-9efe-966580bb7751"
+  },
+  {
+    "dupId": "b472976f-8778-484c-b007-01a1401a5254",
+    "masterId": "97851329-068e-4dce-80da-01e7ed4c0ec5"
+  },
+  {
+    "dupId": "7599a3ee-bae4-4f24-9452-db5bb847240a",
+    "masterId": "c09abc74-c4d5-4671-a33d-1884e8ef60e3"
+  },
+  {
+    "dupId": "01cf0d6c-685e-4758-b7b8-dcd662de1380",
+    "masterId": "250b8aec-7e9a-4550-a9cf-70edbefff0e5"
+  },
+  {
+    "dupId": "86240a7b-df1e-421a-ae09-c7a188240b2e",
+    "masterId": "d6ffad8e-1f5e-4843-b412-70ac03b1aa7b"
+  },
+  {
+    "dupId": "25113822-cfbb-4a85-80c0-b2ba13ffbc9e",
+    "masterId": "342b0efe-17e0-468d-a5b0-dab60e54e188"
+  },
+  {
+    "dupId": "0a058f42-03cf-4a1e-ac54-ab02be9342bd",
+    "masterId": "639c84ac-41ad-4ecd-8f13-423bdd5cf1bf"
+  }
+]

@@ -7,6 +7,7 @@ export type FreshnessStatus =
   | "SOURCE_RECOVERY_PENDING"
   | "LICENSE_PENDING"
   | "STALE"
+  | "SUSPENDED"
   | "UNKNOWN";
 
 export type CoverageStatus = "FULL" | "PARTIAL_CURRENT" | "SOURCE_RECOVERY_PENDING" | "LICENSE_PENDING" | "UNKNOWN";

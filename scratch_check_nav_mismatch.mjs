@@ -1,0 +1,13 @@
+import "dotenv/config";
+import pg from "pg";
+const client = new pg.Client({ connectionString: process.env.DATABASE_URL });
+await client.connect();
+const r1 = await client.query(`SELECT old_fund_id, new_fund_id, reason FROM fund_superseded_by_code WHERE old_fund_id IN ($1,$2) OR new_fund_id IN ($1,$2)`, ["0dd0f655-c349-4ba0-abb2-50f97854a452","e21ee553-d80f-4d14-878f-d94d4a7fc168"]);
+console.log("superseded rows:", JSON.stringify(r1.rows));
+const r2 = await client.query(`SELECT id, name, company, inception_date FROM funds WHERE id IN ($1,$2)`, ["0dd0f655-c349-4ba0-abb2-50f97854a452","e21ee553-d80f-4d14-878f-d94d4a7fc168"]);
+console.log("funds:", JSON.stringify(r2.rows, null, 2));
+const r3 = await client.query(`SELECT date, nav FROM fund_history WHERE fund_id = $1 ORDER BY date DESC LIMIT 5`, ["0dd0f655-c349-4ba0-abb2-50f97854a452"]);
+console.log("dup history:", JSON.stringify(r3.rows));
+const r4 = await client.query(`SELECT date, nav FROM fund_history WHERE fund_id = $1 ORDER BY date DESC LIMIT 5`, ["e21ee553-d80f-4d14-878f-d94d4a7fc168"]);
+console.log("master history:", JSON.stringify(r4.rows));
+await client.end();

@@ -1,0 +1,282 @@
+[
+  {
+    "dupId": "eee5bf20-12b6-4855-8975-156b480d25fa",
+    "dupName": "元大優質收益成長多重資產基金-新台幣A類型",
+    "masterId": "7c195edd-1511-4c3d-b0ad-c4a005ddd838",
+    "masterName": "元大優質收益成長多重資產基金-新台幣A類型不配息",
+    "reason": "NO_OVERLAPPING_DATES",
+    "datesToBackfill": 0
+  },
+  {
+    "dupId": "7c553664-0b07-4eb2-986c-9cc1c696def6",
+    "dupName": "元大優質收益成長多重資產基金-新台幣B類型",
+    "masterId": "5a3f0fcf-f64e-4ff4-8cc1-68314c60bc50",
+    "masterName": "元大優質收益成長多重資產基金-新台幣B類型配息",
+    "reason": "NO_OVERLAPPING_DATES",
+    "datesToBackfill": 0
+  },
+  {
+    "dupId": "e9269679-8262-4b42-8565-b96b42d16cfb",
+    "dupName": "元大臺灣ESG永續ETF連結基金-新台幣B類型配息",
+    "masterId": "635bfa2b-4662-4009-950e-5bfd0c582928",
+    "masterName": "元大臺灣ESG永續ETF連結基金-新台幣B類型配息(本基金之配息來源可能為收益平準金)",
+    "reason": "NO_OVERLAPPING_DATES",
+    "datesToBackfill": 0
+  },
+  {
+    "dupId": "041f5c7c-bc9b-4ef3-8adb-c5a5df95b9d3",
+    "dupName": "兆豐全球債券ETF策略收益組合基金-新台幣-配息型",
+    "masterId": "e716941b-2ca1-482e-a112-4afd6c004e6a",
+    "masterName": "兆豐全球債券ETF策略收益組合基金-新台幣-配息型(本基金之配息來源可能為本金)",
+    "reason": "NO_OVERLAPPING_DATES",
+    "datesToBackfill": 0
+  },
+  {
+    "dupId": "af17658b-2a2e-435b-8079-465e5dabc83c",
+    "dupName": "玉山印度機會債券基金-新臺幣累積型",
+    "masterId": "d68d26a1-6ff4-4551-9d10-5bc089371e4e",
+    "masterName": "玉山印度機會債券基金-新臺幣累積型(本基金有相當比重投資於非投資等級之高風險債券)",
+    "reason": "NO_OVERLAPPING_DATES",
+    "datesToBackfill": 0
+  },
+  {
+    "dupId": "29639bca-d4a0-4da0-b523-9e06485c58a7",
+    "dupName": "玉山印度機會債券基金-新臺幣月配息型",
+    "masterId": "2812ec07-1e5f-44fd-9869-83855eaa801f",
+    "masterName": "玉山印度機會債券基金-新臺幣月配息型(本基金有相當比重投資於非投資等級之高風險債券且基金之配息來源可能為本金)",
+    "reason": "NO_OVERLAPPING_DATES",
+    "datesToBackfill": 0
+  },
+  {
+    "dupId": "0dd0f655-c349-4ba0-abb2-50f97854a452",
+    "dupName": "安聯AI收益成長多重資產基金-C類型(累積)-新臺幣",
+    "masterId": "e21ee553-d80f-4d14-878f-d94d4a7fc168",
+    "masterName": "安聯AI收益成長多重資產基金-C類型(累積)-新臺幣(本基金有相當比重投資於非投資等級之高風險債券)",
+    "reason": "NAV_MISMATCH",
+    "mismatches": [
+      {
+        "date": "2026-10-28",
+        "dupNav": "13.1300",
+        "masterNav": "13.3500"
+      },
+      {
+        "date": "2026-10-29",
+        "dupNav": "13.1500",
+        "masterNav": "13.3400"
+      },
+      {
+        "date": "2026-10-30",
+        "dupNav": "12.7900",
+        "masterNav": "12.9900"
+      }
+    ]
+  },
+  {
+    "dupId": "6db397c3-0ce0-4bd4-88e4-facba5cc7f19",
+    "dupName": "元大台灣高股息ETF連結基金-新台幣B類型配息",
+    "masterId": "48a596d5-bfcb-4fcc-8bba-940a46b87f6a",
+    "masterName": "元大台灣高股息ETF連結基金-新台幣B類型配息(本基金並無保證收益及配息)",
+    "reason": "NO_OVERLAPPING_DATES",
+    "datesToBackfill": 0
+  },
+  {
+    "dupId": "d23e37c4-9e9c-4968-b97a-d473fd1f2ae0",
+    "dupName": "台新大三通基金-TISA",
+    "masterId": "3dfe58b9-a23b-414e-ba3a-38ea9fe83a73",
+    "masterName": "台新大三通基金-TISA類型",
+    "reason": "NO_OVERLAPPING_DATES",
+    "datesToBackfill": 0
+  },
+  {
+    "dupId": "ef4cc096-3fa3-4008-add2-2e21a40ede6f",
+    "dupName": "瑞銀2026年到期優選新興亞洲債券基金 (台幣) B 類型 (年配息)",
+    "masterId": "322a94c9-e1a8-4784-aa37-d87eb3f51e34",
+    "masterName": "瑞銀2026年到期優選新興亞洲債券基金 (台幣) B 類型 (年配息)(本基金有相當比重投資於非投資等級之高風險債券且配息來源可能為本金)",
+    "reason": "NO_OVERLAPPING_DATES",
+    "datesToBackfill": 0
+  },
+  {
+    "dupId": "cbb07d86-9143-42df-844a-feea4cf954ec",
+    "dupName": "台新台灣富貴基金-TISA",
+    "masterId": "21483c1e-010f-4c93-8748-25568f61dca3",
+    "masterName": "台新台灣富貴基金-TISA類型",
+    "reason": "NO_OVERLAPPING_DATES",
+    "datesToBackfill": 0
+  },
+  {
+    "dupId": "479bdc10-56fd-47c1-8036-e7e3bc887db0",
+    "dupName": "兆豐ESG台美永續雙盈多重資產基金(新台幣)-累積型",
+    "masterId": "4790ad93-6fce-4cab-9266-898dfc5a5365",
+    "masterName": "兆豐ESG台美永續雙盈多重資產基金(新台幣)-累積型(本基金有相當比重投資於非投資等級之高風險債券且配息來源可能為本金)",
+    "reason": "NO_OVERLAPPING_DATES",
+    "datesToBackfill": 0
+  },
+  {
+    "dupId": "c66e945a-428c-4a13-9fa8-b2ed09239401",
+    "dupName": "元大台灣高股息ETF連結基金-新台幣A類型不配息",
+    "masterId": "2c79d34f-bc13-4002-ae7f-110f4a0ea985",
+    "masterName": "元大台灣高股息ETF連結基金-新台幣A類型不配息(本基金並無保證收益及配息)",
+    "reason": "NO_OVERLAPPING_DATES",
+    "datesToBackfill": 0
+  },
+  {
+    "dupId": "5725e26d-9cd3-4fbe-8d7a-67bab7c7d03a",
+    "dupName": "元大臺灣ESG永續ETF連結基金-新台幣A類型不配息",
+    "masterId": "4106b506-9cae-40cc-94e7-cf7e2ef60e2d",
+    "masterName": "元大臺灣ESG永續ETF連結基金-新台幣A類型不配息(本基金之配息來源可能為收益平準金)",
+    "reason": "NO_OVERLAPPING_DATES",
+    "datesToBackfill": 0
+  },
+  {
+    "dupId": "d7b8aeeb-d79f-40c0-894b-cf7f7b4bc5ee",
+    "dupName": "元大台灣高股息低波動ETF連結基金-新台幣A類型不配息",
+    "masterId": "b1c20fc2-8b6b-4080-8237-fd7e339f210e",
+    "masterName": "元大台灣高股息低波動ETF連結基金-新台幣A類型不配息(本基金之配息來源可能為收益平準金且並無保證收益及配息)",
+    "reason": "NO_OVERLAPPING_DATES",
+    "datesToBackfill": 0
+  },
+  {
+    "dupId": "926e0c41-29e2-46db-92dd-fdbd13c011fd",
+    "dupName": "富達台灣成長基金TISA股累積型新臺幣計價",
+    "masterId": "c89144ee-3238-4197-8a87-2f3a5b7f1230",
+    "masterName": "富達台灣成長基金TISA股累積型新臺幣計價級別",
+    "reason": "NO_OVERLAPPING_DATES",
+    "datesToBackfill": 0
+  },
+  {
+    "dupId": "46e9b221-2512-432b-b252-c18ebbfc058e",
+    "dupName": "富達台灣成長基金A股累積型新臺幣計價",
+    "masterId": "62b46178-b2a4-437d-8ee8-4febcbf140a3",
+    "masterName": "富達台灣成長基金A股累積型新臺幣計價級別",
+    "reason": "NO_OVERLAPPING_DATES",
+    "datesToBackfill": 0
+  },
+  {
+    "dupId": "498eb688-8a61-47f3-b3d3-dc8c3bffee52",
+    "dupName": "瑞銀2026年到期優選新興亞洲債券基金 (台幣) A 類型 (累積)",
+    "masterId": "89d2f130-ea60-4caf-829d-187fa65df883",
+    "masterName": "瑞銀2026年到期優選新興亞洲債券基金 (台幣) A 類型 (累積)(本基金有相當比重投資於非投資等級之高風險債券)",
+    "reason": "NO_OVERLAPPING_DATES",
+    "datesToBackfill": 0
+  },
+  {
+    "dupId": "4ea8027e-d924-4904-ac6a-e1f00b690940",
+    "dupName": "兆豐全球債券ETF策略收益組合基金-新台幣-累積型",
+    "masterId": "fb802d31-5782-40c5-9f87-b2200fb929ec",
+    "masterName": "兆豐全球債券ETF策略收益組合基金-新台幣-累積型(本基金之配息來源可能為本金)",
+    "reason": "NO_OVERLAPPING_DATES",
+    "datesToBackfill": 0
+  },
+  {
+    "dupId": "a62d9e7c-c2c8-4c40-af32-23b17ba241ca",
+    "dupName": "國泰豐益債券組合基金-新台幣R",
+    "masterId": "5b86a5eb-94c7-4537-9342-03a7bff49d0f",
+    "masterName": "國泰豐益債券組合基金-新台幣R(不配息)",
+    "reason": "NO_OVERLAPPING_DATES",
+    "datesToBackfill": 0
+  },
+  {
+    "dupId": "71bbc1a7-9b92-4931-b13e-e67af56e3a36",
+    "dupName": "瀚亞環球增長ETF組合基金 A類型 - 新台幣",
+    "masterId": "ac5ee29a-89fe-4564-9984-e5a190a74462",
+    "masterName": "瀚亞環球增長ETF組合基金 A類型 - 新台幣(本基金有相當比重投資於非投資等級之高風險債券基金)",
+    "reason": "NO_OVERLAPPING_DATES",
+    "datesToBackfill": 0
+  },
+  {
+    "dupId": "dad0f9ce-a965-4a31-983c-5e61daf11ed3",
+    "dupName": "兆豐新加坡交易所房地產收益基金-新台幣-配息型",
+    "masterId": "0f573489-3915-4025-88cf-a023114bd702",
+    "masterName": "兆豐新加坡交易所房地產收益基金-新台幣-配息型(本基金之配息來源可能為本金)",
+    "reason": "NO_OVERLAPPING_DATES",
+    "datesToBackfill": 0
+  },
+  {
+    "dupId": "eebf55ec-e938-4c11-ab33-3c533318e5d8",
+    "dupName": "路博邁ESG優選平衡基金T累積(新臺幣)",
+    "masterId": "177350a0-e4e0-4941-a379-40492015b997",
+    "masterName": "路博邁ESG優選平衡基金T累積(新臺幣)(本基金有相當比重投資於非投資等級之高風險債券)",
+    "reason": "NO_OVERLAPPING_DATES",
+    "datesToBackfill": 0
+  },
+  {
+    "dupId": "46c9439f-63a9-47c4-896d-1242d4366ce0",
+    "dupName": "路博邁ESG優選平衡基金N累積(新臺幣)",
+    "masterId": "416f21f2-d745-49e2-b382-072cb0968ff3",
+    "masterName": "路博邁ESG優選平衡基金N累積(新臺幣)(本基金有相當比重投資於非投資等級之高風險債券)",
+    "reason": "NO_OVERLAPPING_DATES",
+    "datesToBackfill": 0
+  },
+  {
+    "dupId": "ea7b10d6-2084-4d27-938a-413fb0fc842b",
+    "dupName": "路博邁ESG優選平衡基金T月配(新臺幣)",
+    "masterId": "4625c6ce-7389-48d3-b039-a172bdb4a65f",
+    "masterName": "路博邁ESG優選平衡基金T月配(新臺幣)(本基金有相當比重投資於非投資等級之高風險債券且配息來源可能為本金)",
+    "reason": "NO_OVERLAPPING_DATES",
+    "datesToBackfill": 0
+  },
+  {
+    "dupId": "5a69d633-2238-4edd-8aec-3d5551245ed3",
+    "dupName": "瀚亞環球增長ETF組合基金 B類型 - 新台幣",
+    "masterId": "76b9deaf-14d3-4f9b-acee-9b500b9ea590",
+    "masterName": "瀚亞環球增長ETF組合基金 B類型 - 新台幣(本基金有相當比重投資於非投資等級之高風險債券基金且配息來源可能為本金)",
+    "reason": "NO_OVERLAPPING_DATES",
+    "datesToBackfill": 0
+  },
+  {
+    "dupId": "7262dbec-ce6f-4c1f-9c17-5dd31ac25547",
+    "dupName": "瀚亞環球增長ETF組合基金 SA類型 - 新台幣",
+    "masterId": "8861eb30-247d-435a-aece-a7c0a34c59de",
+    "masterName": "瀚亞環球增長ETF組合基金 SA類型 - 新台幣(本基金有相當比重投資於非投資等級之高風險債券基金)",
+    "reason": "NO_OVERLAPPING_DATES",
+    "datesToBackfill": 0
+  },
+  {
+    "dupId": "a82fe14d-81bf-426d-a8fc-15da93f853b8",
+    "dupName": "瀚亞環球增長ETF組合基金 S類型 - 新台幣",
+    "masterId": "0140d0a0-85d5-443f-b276-acb4a945dff1",
+    "masterName": "瀚亞環球增長ETF組合基金 S類型 - 新台幣(本基金有相當比重投資於非投資等級之高風險債券基金且配息來源可能為本金)",
+    "reason": "NO_OVERLAPPING_DATES",
+    "datesToBackfill": 0
+  },
+  {
+    "dupId": "888c9b9e-fa19-4809-a4fb-e596c454f6f3",
+    "dupName": "中國信託越南機會基金-台幣N",
+    "masterId": "149b1df6-0cce-44ba-b95a-99b077aa0258",
+    "masterName": "中國信託越南機會基金-台幣NA",
+    "reason": "NO_OVERLAPPING_DATES",
+    "datesToBackfill": 0
+  },
+  {
+    "dupId": "4585590f-eff5-4abd-a2fa-39b66f02e344",
+    "dupName": "路博邁ESG優選平衡基金N月配(新臺幣)",
+    "masterId": "573d0cb3-1d0e-42e7-8e21-ae168614d3c3",
+    "masterName": "路博邁ESG優選平衡基金N月配(新臺幣)(本基金有相當比重投資於非投資等級之高風險債券且配息來源可能為本金)",
+    "reason": "NO_OVERLAPPING_DATES",
+    "datesToBackfill": 0
+  },
+  {
+    "dupId": "685c3b58-5401-4bb3-9481-734d9df1995a",
+    "dupName": "元大台灣高股息低波動ETF連結基金-新台幣B類型配息",
+    "masterId": "a81b750d-de7b-481c-9984-a58ca4a52f25",
+    "masterName": "元大台灣高股息低波動ETF連結基金-新台幣B類型配息(本基金之配息來源可能為收益平準金且並無保證收益及配息)",
+    "reason": "NO_OVERLAPPING_DATES",
+    "datesToBackfill": 0
+  },
+  {
+    "dupId": "f39794d0-9eb3-4047-a768-3b9d5db7579f",
+    "dupName": "華南永昌Shiller US CAPE ETF組合基金(月配新台幣)",
+    "masterId": "f3372eeb-3459-4335-a53b-9e654b101cf9",
+    "masterName": "華南永昌Shiller US CAPE ETF組合基金(月配新台幣)(本基金之配息來源可能為本金)",
+    "reason": "NO_OVERLAPPING_DATES",
+    "datesToBackfill": 0
+  },
+  {
+    "dupId": "699aa133-d7ae-466b-b3e0-a542c8b7819c",
+    "dupName": "兆豐新加坡交易所房地產收益基金-新台幣-後收配息型",
+    "masterId": "7b80817f-d03e-472d-ad37-085ce4d86801",
+    "masterName": "兆豐新加坡交易所房地產收益基金-新台幣-後收配息型(本基金之配息來源可能為本金)",
+    "reason": "NO_OVERLAPPING_DATES",
+    "datesToBackfill": 0
+  }
+]

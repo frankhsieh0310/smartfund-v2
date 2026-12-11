@@ -1,0 +1,2234 @@
+[
+  {
+    "type": "30-year inflation-linked Federal bonds",
+    "isin": "DE0001030575",
+    "coupon": "0.100",
+    "issuanceDate": "2015-06-09",
+    "maturity": "2046-04-15",
+    "nominal20261031": 14250000000
+  },
+  {
+    "type": "10-year inflation-linked Federal bonds",
+    "isin": "DE0001030567",
+    "coupon": "0.100",
+    "issuanceDate": "2015-03-12",
+    "maturity": "2026-04-15",
+    "nominal20261031": null
+  },
+  {
+    "type": "10-year inflation-linked Federal bonds",
+    "isin": "DE0001030559",
+    "coupon": "0.500",
+    "issuanceDate": "2014-04-10",
+    "maturity": "2030-04-15",
+    "nominal20261031": 22150000000
+  },
+  {
+    "type": "10-year inflation-linked Federal bonds",
+    "isin": "DE0001030583",
+    "coupon": "0.100",
+    "issuanceDate": "2021-02-11",
+    "maturity": "2033-04-15",
+    "nominal20261031": 10650000000
+  },
+  {
+    "type": "Green 30-year Federal bonds",
+    "isin": "DE0001030724",
+    "coupon": "0.000",
+    "issuanceDate": "2021-05-18",
+    "maturity": "2050-08-15",
+    "nominal20261031": 13500000000
+  },
+  {
+    "type": "Green 30-year Federal bonds",
+    "isin": "DE0001030757",
+    "coupon": "1.800",
+    "issuanceDate": "2023-06-20",
+    "maturity": "2053-08-15",
+    "nominal20261031": 14000000000
+  },
+  {
+    "type": "Green 15-year Federal bonds",
+    "isin": "DE000BU3F007",
+    "coupon": "2.600",
+    "issuanceDate": "2026-03-10",
+    "maturity": "2041-05-15",
+    "nominal20261031": 5500000000
+  },
+  {
+    "type": "Green 10-year Federal bonds",
+    "isin": "DE0001030708",
+    "coupon": "0.000",
+    "issuanceDate": "2020-09-09",
+    "maturity": "2030-08-15",
+    "nominal20261031": 11000000000
+  },
+  {
+    "type": "Green 10-year Federal bonds",
+    "isin": "DE0001030732",
+    "coupon": "0.000",
+    "issuanceDate": "2021-09-10",
+    "maturity": "2031-08-15",
+    "nominal20261031": 9500000000
+  },
+  {
+    "type": "Green 10-year Federal bonds",
+    "isin": "DE000BU3Z005",
+    "coupon": "2.300",
+    "issuanceDate": "2023-05-03",
+    "maturity": "2033-02-15",
+    "nominal20261031": 14250000000
+  },
+  {
+    "type": "Green 10-year Federal bonds",
+    "isin": "DE000BU3Z047",
+    "coupon": "2.500",
+    "issuanceDate": "2025-04-10",
+    "maturity": "2035-02-15",
+    "nominal20261031": 9500000000
+  },
+  {
+    "type": "Green Federal notes",
+    "isin": "DE0001030716",
+    "coupon": "0.000",
+    "issuanceDate": "2020-11-06",
+    "maturity": "2025-10-10",
+    "nominal20261031": null
+  },
+  {
+    "type": "Green Federal notes",
+    "isin": "DE0001030740",
+    "coupon": "1.300",
+    "issuanceDate": "2022-09-07",
+    "maturity": "2027-10-15",
+    "nominal20261031": 10500000000
+  },
+  {
+    "type": "Green Federal notes",
+    "isin": "DE000BU35025",
+    "coupon": "2.100",
+    "issuanceDate": "2024-05-03",
+    "maturity": "2029-04-12",
+    "nominal20261031": 8500000000
+  },
+  {
+    "type": "30-year Federal bonds",
+    "isin": "DE0001135044",
+    "coupon": "6.500",
+    "issuanceDate": "1997-07-04",
+    "maturity": "2027-07-04",
+    "nominal20261031": 13750000000
+  },
+  {
+    "type": "30-year Federal bonds",
+    "isin": "DE0001135069",
+    "coupon": "5.625",
+    "issuanceDate": "1998-01-04",
+    "maturity": "2028-01-04",
+    "nominal20261031": 17000000000
+  },
+  {
+    "type": "30-year Federal bonds",
+    "isin": "DE0001135085",
+    "coupon": "4.750",
+    "issuanceDate": "1998-07-04",
+    "maturity": "2028-07-04",
+    "nominal20261031": 13750000000
+  },
+  {
+    "type": "30-year Federal bonds",
+    "isin": "DE0001135143",
+    "coupon": "6.250",
+    "issuanceDate": "2000-01-04",
+    "maturity": "2030-01-04",
+    "nominal20261031": 11750000000
+  },
+  {
+    "type": "30-year Federal bonds",
+    "isin": "DE0001135176",
+    "coupon": "5.500",
+    "issuanceDate": "2000-10-27",
+    "maturity": "2031-01-04",
+    "nominal20261031": 21500000000
+  },
+  {
+    "type": "30-year Federal bonds",
+    "isin": "DE0001135226",
+    "coupon": "4.750",
+    "issuanceDate": "2003-01-31",
+    "maturity": "2034-07-04",
+    "nominal20261031": 24500000000
+  },
+  {
+    "type": "30-year Federal bonds",
+    "isin": "DE0001135275",
+    "coupon": "4.000",
+    "issuanceDate": "2005-01-26",
+    "maturity": "2037-01-04",
+    "nominal20261031": 29250000000
+  },
+  {
+    "type": "30-year Federal bonds",
+    "isin": "DE0001135325",
+    "coupon": "4.250",
+    "issuanceDate": "2007-01-26",
+    "maturity": "2039-07-04",
+    "nominal20261031": 19250000000
+  },
+  {
+    "type": "30-year Federal bonds",
+    "isin": "DE0001135366",
+    "coupon": "4.750",
+    "issuanceDate": "2008-07-23",
+    "maturity": "2040-07-04",
+    "nominal20261031": 23000000000
+  },
+  {
+    "type": "30-year Federal bonds",
+    "isin": "DE0001135432",
+    "coupon": "3.250",
+    "issuanceDate": "2010-07-21",
+    "maturity": "2042-07-04",
+    "nominal20261031": 23000000000
+  },
+  {
+    "type": "30-year Federal bonds",
+    "isin": "DE0001135481",
+    "coupon": "2.500",
+    "issuanceDate": "2012-04-27",
+    "maturity": "2044-07-04",
+    "nominal20261031": 34500000000
+  },
+  {
+    "type": "30-year Federal bonds",
+    "isin": "DE0001102341",
+    "coupon": "2.500",
+    "issuanceDate": "2014-02-28",
+    "maturity": "2046-08-15",
+    "nominal20261031": 37250000000
+  },
+  {
+    "type": "30-year Federal bonds",
+    "isin": "DE0001102432",
+    "coupon": "1.250",
+    "issuanceDate": "2017-09-20",
+    "maturity": "2048-08-15",
+    "nominal20261031": 43500000000
+  },
+  {
+    "type": "30-year Federal bonds",
+    "isin": "DE0001102481",
+    "coupon": "0.000",
+    "issuanceDate": "2019-08-21",
+    "maturity": "2050-08-15",
+    "nominal20261031": 45500000000
+  },
+  {
+    "type": "30-year Federal bonds",
+    "isin": "DE0001102572",
+    "coupon": "0.000",
+    "issuanceDate": "2021-09-08",
+    "maturity": "2052-08-15",
+    "nominal20261031": 38000000000
+  },
+  {
+    "type": "30-year Federal bonds",
+    "isin": "DE0001102614",
+    "coupon": "1.800",
+    "issuanceDate": "2022-10-18",
+    "maturity": "2053-08-15",
+    "nominal20261031": 36500000000
+  },
+  {
+    "type": "30-year Federal bonds",
+    "isin": "DE000BU2D004",
+    "coupon": "2.500",
+    "issuanceDate": "2024-02-06",
+    "maturity": "2054-08-15",
+    "nominal20261031": 30000000000
+  },
+  {
+    "type": "30-year Federal bonds",
+    "isin": "DE000BU2D012",
+    "coupon": "2.900",
+    "issuanceDate": "2025-03-12",
+    "maturity": "2056-08-15",
+    "nominal20261031": 37000000000
+  },
+  {
+    "type": "20-year Federal bonds",
+    "isin": "DE000BU2T000",
+    "coupon": "3.400",
+    "issuanceDate": "2026-02-03",
+    "maturity": "2047-05-15",
+    "nominal20261031": 15000000000
+  },
+  {
+    "type": "15-year Federal bonds",
+    "isin": "DE0001102515",
+    "coupon": "0.000",
+    "issuanceDate": "2020-05-13",
+    "maturity": "2035-05-15",
+    "nominal20261031": 23750000000
+  },
+  {
+    "type": "15-year Federal bonds",
+    "isin": "DE0001102549",
+    "coupon": "0.000",
+    "issuanceDate": "2021-03-05",
+    "maturity": "2036-05-15",
+    "nominal20261031": 27250000000
+  },
+  {
+    "type": "15-year Federal bonds",
+    "isin": "DE0001102598",
+    "coupon": "1.000",
+    "issuanceDate": "2022-04-29",
+    "maturity": "2038-05-15",
+    "nominal20261031": 33250000000
+  },
+  {
+    "type": "15-year Federal bonds",
+    "isin": "DE000BU2F009",
+    "coupon": "2.600",
+    "issuanceDate": "2024-04-12",
+    "maturity": "2041-05-15",
+    "nominal20261031": 26000000000
+  },
+  {
+    "type": "10-year Federal bonds",
+    "isin": "DE0001102374",
+    "coupon": "0.500",
+    "issuanceDate": "2015-01-16",
+    "maturity": "2025-02-15",
+    "nominal20261031": null
+  },
+  {
+    "type": "10-year Federal bonds",
+    "isin": "DE0001102382",
+    "coupon": "1.000",
+    "issuanceDate": "2015-07-17",
+    "maturity": "2025-08-15",
+    "nominal20261031": null
+  },
+  {
+    "type": "10-year Federal bonds",
+    "isin": "DE0001102390",
+    "coupon": "0.500",
+    "issuanceDate": "2016-01-15",
+    "maturity": "2026-02-15",
+    "nominal20261031": null
+  },
+  {
+    "type": "10-year Federal bonds",
+    "isin": "DE0001102408",
+    "coupon": "0.000",
+    "issuanceDate": "2016-07-15",
+    "maturity": "2026-08-15",
+    "nominal20261031": null
+  },
+  {
+    "type": "10-year Federal bonds",
+    "isin": "DE0001102416",
+    "coupon": "0.250",
+    "issuanceDate": "2017-01-13",
+    "maturity": "2027-02-15",
+    "nominal20261031": 30500000000
+  },
+  {
+    "type": "10-year Federal bonds",
+    "isin": "DE0001102424",
+    "coupon": "0.500",
+    "issuanceDate": "2017-07-14",
+    "maturity": "2027-08-15",
+    "nominal20261031": 32500000000
+  },
+  {
+    "type": "10-year Federal bonds",
+    "isin": "DE0001102440",
+    "coupon": "0.500",
+    "issuanceDate": "2018-01-12",
+    "maturity": "2028-02-15",
+    "nominal20261031": 28500000000
+  },
+  {
+    "type": "10-year Federal bonds",
+    "isin": "DE0001102457",
+    "coupon": "0.250",
+    "issuanceDate": "2018-07-13",
+    "maturity": "2028-08-15",
+    "nominal20261031": 28500000000
+  },
+  {
+    "type": "10-year Federal bonds",
+    "isin": "DE0001102465",
+    "coupon": "0.250",
+    "issuanceDate": "2019-01-11",
+    "maturity": "2029-02-15",
+    "nominal20261031": 29500000000
+  },
+  {
+    "type": "10-year Federal bonds",
+    "isin": "DE0001102473",
+    "coupon": "0.000",
+    "issuanceDate": "2019-07-12",
+    "maturity": "2029-08-15",
+    "nominal20261031": 29500000000
+  },
+  {
+    "type": "10-year Federal bonds",
+    "isin": "DE0001102499",
+    "coupon": "0.000",
+    "issuanceDate": "2020-01-10",
+    "maturity": "2030-02-15",
+    "nominal20261031": 28000000000
+  },
+  {
+    "type": "10-year Federal bonds",
+    "isin": "DE0001102507",
+    "coupon": "0.000",
+    "issuanceDate": "2020-06-19",
+    "maturity": "2030-08-15",
+    "nominal20261031": 33500000000
+  },
+  {
+    "type": "10-year Federal bonds",
+    "isin": "DE0001102531",
+    "coupon": "0.000",
+    "issuanceDate": "2021-01-08",
+    "maturity": "2031-02-15",
+    "nominal20261031": 28000000000
+  },
+  {
+    "type": "10-year Federal bonds",
+    "isin": "DE0001102564",
+    "coupon": "0.000",
+    "issuanceDate": "2021-06-18",
+    "maturity": "2031-08-15",
+    "nominal20261031": 32000000000
+  },
+  {
+    "type": "10-year Federal bonds",
+    "isin": "DE0001102580",
+    "coupon": "0.000",
+    "issuanceDate": "2022-01-07",
+    "maturity": "2032-02-15",
+    "nominal20261031": 31000000000
+  },
+  {
+    "type": "10-year Federal bonds",
+    "isin": "DE0001102606",
+    "coupon": "1.700",
+    "issuanceDate": "2022-07-08",
+    "maturity": "2032-08-15",
+    "nominal20261031": 28000000000
+  },
+  {
+    "type": "10-year Federal bonds",
+    "isin": "DE000BU2Z007",
+    "coupon": "2.300",
+    "issuanceDate": "2023-01-13",
+    "maturity": "2033-02-15",
+    "nominal20261031": 38250000000
+  },
+  {
+    "type": "10-year Federal bonds",
+    "isin": "DE000BU2Z015",
+    "coupon": "2.600",
+    "issuanceDate": "2023-07-14",
+    "maturity": "2033-08-15",
+    "nominal20261031": 30500000000
+  },
+  {
+    "type": "10-year Federal bonds",
+    "isin": "DE000BU2Z023",
+    "coupon": "2.200",
+    "issuanceDate": "2024-01-12",
+    "maturity": "2034-02-15",
+    "nominal20261031": 35000000000
+  },
+  {
+    "type": "10-year Federal bonds",
+    "isin": "DE000BU2Z031",
+    "coupon": "2.600",
+    "issuanceDate": "2024-07-05",
+    "maturity": "2034-08-15",
+    "nominal20261031": 35000000000
+  },
+  {
+    "type": "10-year Federal bonds",
+    "isin": "DE000BU2Z049",
+    "coupon": "2.500",
+    "issuanceDate": "2025-01-10",
+    "maturity": "2035-02-15",
+    "nominal20261031": 35000000000
+  },
+  {
+    "type": "10-year Federal bonds",
+    "isin": "DE000BU2Z056",
+    "coupon": "2.600",
+    "issuanceDate": "2025-07-04",
+    "maturity": "2035-08-15",
+    "nominal20261031": 33500000000
+  },
+  {
+    "type": "10-year Federal bonds",
+    "isin": "DE000BU2Z064",
+    "coupon": "2.900",
+    "issuanceDate": "2026-01-09",
+    "maturity": "2036-02-15",
+    "nominal20261031": 42500000000
+  },
+  {
+    "type": "10-year Federal bonds",
+    "isin": "DE000BU2Z072",
+    "coupon": "3.000",
+    "issuanceDate": "2026-07-10",
+    "maturity": "2036-08-15",
+    "nominal20261031": 34500000000
+  },
+  {
+    "type": "7-year Federal bonds",
+    "isin": "DE0001102523",
+    "coupon": "0.000",
+    "issuanceDate": "2020-05-14",
+    "maturity": "2027-11-15",
+    "nominal20261031": 22000000000
+  },
+  {
+    "type": "7-year Federal bonds",
+    "isin": "DE0001102556",
+    "coupon": "0.000",
+    "issuanceDate": "2021-04-29",
+    "maturity": "2028-11-15",
+    "nominal20261031": 27000000000
+  },
+  {
+    "type": "7-year Federal bonds",
+    "isin": "DE0001102622",
+    "coupon": "2.100",
+    "issuanceDate": "2022-10-20",
+    "maturity": "2029-11-15",
+    "nominal20261031": 26000000000
+  },
+  {
+    "type": "7-year Federal bonds",
+    "isin": "DE000BU27006",
+    "coupon": "2.400",
+    "issuanceDate": "2023-07-28",
+    "maturity": "2030-11-15",
+    "nominal20261031": 28000000000
+  },
+  {
+    "type": "7-year Federal bonds",
+    "isin": "DE000BU27014",
+    "coupon": "2.500",
+    "issuanceDate": "2025-08-29",
+    "maturity": "2032-11-15",
+    "nominal20261031": 26000000000
+  },
+  {
+    "type": "7-year Federal bonds",
+    "isin": "DE000BU27022",
+    "coupon": "3.300",
+    "issuanceDate": "2026-10-09",
+    "maturity": "2033-11-15",
+    "nominal20261031": 4000000000
+  },
+  {
+    "type": "Federal notes",
+    "isin": "DE0001141810",
+    "coupon": "0.000",
+    "issuanceDate": "2020-01-31",
+    "maturity": "2025-04-11",
+    "nominal20261031": null
+  },
+  {
+    "type": "Federal notes",
+    "isin": "DE0001141828",
+    "coupon": "0.000",
+    "issuanceDate": "2020-07-10",
+    "maturity": "2025-10-10",
+    "nominal20261031": null
+  },
+  {
+    "type": "Federal notes",
+    "isin": "DE0001141836",
+    "coupon": "0.000",
+    "issuanceDate": "2021-01-15",
+    "maturity": "2026-04-10",
+    "nominal20261031": null
+  },
+  {
+    "type": "Federal notes",
+    "isin": "DE0001141844",
+    "coupon": "0.000",
+    "issuanceDate": "2021-07-09",
+    "maturity": "2026-10-09",
+    "nominal20261031": null
+  },
+  {
+    "type": "Federal notes",
+    "isin": "DE0001141851",
+    "coupon": "0.000",
+    "issuanceDate": "2022-01-20",
+    "maturity": "2027-04-16",
+    "nominal20261031": 22000000000
+  },
+  {
+    "type": "Federal notes",
+    "isin": "DE0001141869",
+    "coupon": "1.300",
+    "issuanceDate": "2022-06-30",
+    "maturity": "2027-10-15",
+    "nominal20261031": 30000000000
+  },
+  {
+    "type": "Federal notes",
+    "isin": "DE000BU25000",
+    "coupon": "2.200",
+    "issuanceDate": "2023-01-19",
+    "maturity": "2028-04-13",
+    "nominal20261031": 25000000000
+  },
+  {
+    "type": "Federal notes",
+    "isin": "DE000BU25018",
+    "coupon": "2.400",
+    "issuanceDate": "2023-06-15",
+    "maturity": "2028-10-19",
+    "nominal20261031": 29500000000
+  },
+  {
+    "type": "Federal notes",
+    "isin": "DE000BU25026",
+    "coupon": "2.100",
+    "issuanceDate": "2024-01-18",
+    "maturity": "2029-04-12",
+    "nominal20261031": 25000000000
+  },
+  {
+    "type": "Federal notes",
+    "isin": "DE000BU25034",
+    "coupon": "2.500",
+    "issuanceDate": "2024-07-18",
+    "maturity": "2029-10-11",
+    "nominal20261031": 24000000000
+  },
+  {
+    "type": "Federal notes",
+    "isin": "DE000BU25042",
+    "coupon": "2.400",
+    "issuanceDate": "2025-01-16",
+    "maturity": "2030-04-18",
+    "nominal20261031": 32000000000
+  },
+  {
+    "type": "Federal notes",
+    "isin": "DE000BU25059",
+    "coupon": "2.200",
+    "issuanceDate": "2025-07-10",
+    "maturity": "2030-10-10",
+    "nominal20261031": 31000000000
+  },
+  {
+    "type": "Federal notes",
+    "isin": "DE000BU25067",
+    "coupon": "2.500",
+    "issuanceDate": "2026-01-15",
+    "maturity": "2031-04-16",
+    "nominal20261031": 36000000000
+  },
+  {
+    "type": "Federal notes",
+    "isin": "DE000BU25075",
+    "coupon": "2.900",
+    "issuanceDate": "2026-07-23",
+    "maturity": "2031-10-08",
+    "nominal20261031": 27500000000
+  },
+  {
+    "type": "Federal Treasury notes",
+    "isin": "DE000BU22007",
+    "coupon": "2.500",
+    "issuanceDate": "2023-02-02",
+    "maturity": "2025-03-13",
+    "nominal20261031": null
+  },
+  {
+    "type": "Federal Treasury notes",
+    "isin": "DE000BU22015",
+    "coupon": "2.800",
+    "issuanceDate": "2023-04-27",
+    "maturity": "2025-06-12",
+    "nominal20261031": null
+  },
+  {
+    "type": "Federal Treasury notes",
+    "isin": "DE000BU22023",
+    "coupon": "3.100",
+    "issuanceDate": "2023-07-20",
+    "maturity": "2025-09-18",
+    "nominal20261031": null
+  },
+  {
+    "type": "Federal Treasury notes",
+    "isin": "DE000BU22031",
+    "coupon": "3.100",
+    "issuanceDate": "2023-10-19",
+    "maturity": "2025-12-12",
+    "nominal20261031": null
+  },
+  {
+    "type": "Federal Treasury notes",
+    "isin": "DE000BU22049",
+    "coupon": "2.500",
+    "issuanceDate": "2024-02-01",
+    "maturity": "2026-03-19",
+    "nominal20261031": null
+  },
+  {
+    "type": "Federal Treasury notes",
+    "isin": "DE000BU22056",
+    "coupon": "2.900",
+    "issuanceDate": "2024-04-25",
+    "maturity": "2026-06-18",
+    "nominal20261031": null
+  },
+  {
+    "type": "Federal Treasury notes",
+    "isin": "DE000BU22064",
+    "coupon": "2.700",
+    "issuanceDate": "2024-07-25",
+    "maturity": "2026-09-17",
+    "nominal20261031": null
+  },
+  {
+    "type": "Federal Treasury notes",
+    "isin": "DE000BU22072",
+    "coupon": "2.000",
+    "issuanceDate": "2024-10-24",
+    "maturity": "2026-12-10",
+    "nominal20261031": 19000000000
+  },
+  {
+    "type": "Federal Treasury notes",
+    "isin": "DE000BU22080",
+    "coupon": "2.200",
+    "issuanceDate": "2025-01-30",
+    "maturity": "2027-03-11",
+    "nominal20261031": 18500000000
+  },
+  {
+    "type": "Federal Treasury notes",
+    "isin": "DE000BU22098",
+    "coupon": "1.700",
+    "issuanceDate": "2025-04-24",
+    "maturity": "2027-06-10",
+    "nominal20261031": 18000000000
+  },
+  {
+    "type": "Federal Treasury notes",
+    "isin": "DE000BU22106",
+    "coupon": "1.900",
+    "issuanceDate": "2025-07-17",
+    "maturity": "2027-09-16",
+    "nominal20261031": 19000000000
+  },
+  {
+    "type": "Federal Treasury notes",
+    "isin": "DE000BU22114",
+    "coupon": "2.000",
+    "issuanceDate": "2025-10-16",
+    "maturity": "2027-12-16",
+    "nominal20261031": 21000000000
+  },
+  {
+    "type": "Federal Treasury notes",
+    "isin": "DE000BU22122",
+    "coupon": "2.100",
+    "issuanceDate": "2026-01-29",
+    "maturity": "2028-03-15",
+    "nominal20261031": 22000000000
+  },
+  {
+    "type": "Federal Treasury notes",
+    "isin": "DE000BU22130",
+    "coupon": "2.500",
+    "issuanceDate": "2026-04-23",
+    "maturity": "2028-06-14",
+    "nominal20261031": 22000000000
+  },
+  {
+    "type": "Federal Treasury notes",
+    "isin": "DE000BU22148",
+    "coupon": "2.700",
+    "issuanceDate": "2026-07-16",
+    "maturity": "2028-09-13",
+    "nominal20261031": 22000000000
+  },
+  {
+    "type": "Federal Treasury notes",
+    "isin": "DE000BU22155",
+    "coupon": "3.000",
+    "issuanceDate": "2026-10-08",
+    "maturity": "2028-12-13",
+    "nominal20261031": 11000000000
+  },
+  {
+    "type": "Treasury discount papers (12M)",
+    "isin": "DE000BU0E139",
+    "coupon": null,
+    "issuanceDate": "2024-01-17",
+    "maturity": "2025-01-15",
+    "nominal20261031": null
+  },
+  {
+    "type": "Treasury discount papers (12M)",
+    "isin": "DE000BU0E147",
+    "coupon": null,
+    "issuanceDate": "2024-02-21",
+    "maturity": "2025-02-19",
+    "nominal20261031": null
+  },
+  {
+    "type": "Treasury discount papers (12M)",
+    "isin": "DE000BU0E154",
+    "coupon": null,
+    "issuanceDate": "2024-03-20",
+    "maturity": "2025-03-19",
+    "nominal20261031": null
+  },
+  {
+    "type": "Treasury discount papers (12M)",
+    "isin": "DE000BU0E162",
+    "coupon": null,
+    "issuanceDate": "2024-04-17",
+    "maturity": "2025-04-16",
+    "nominal20261031": null
+  },
+  {
+    "type": "Treasury discount papers (12M)",
+    "isin": "DE000BU0E170",
+    "coupon": null,
+    "issuanceDate": "2024-05-15",
+    "maturity": "2025-05-14",
+    "nominal20261031": null
+  },
+  {
+    "type": "Treasury discount papers (12M)",
+    "isin": "DE000BU0E188",
+    "coupon": null,
+    "issuanceDate": "2024-06-19",
+    "maturity": "2025-06-18",
+    "nominal20261031": null
+  },
+  {
+    "type": "Treasury discount papers (12M)",
+    "isin": "DE000BU0E196",
+    "coupon": null,
+    "issuanceDate": "2024-07-17",
+    "maturity": "2025-07-16",
+    "nominal20261031": null
+  },
+  {
+    "type": "Treasury discount papers (12M)",
+    "isin": "DE000BU0E204",
+    "coupon": null,
+    "issuanceDate": "2024-08-21",
+    "maturity": "2025-08-20",
+    "nominal20261031": null
+  },
+  {
+    "type": "Treasury discount papers (12M)",
+    "isin": "DE000BU0E212",
+    "coupon": null,
+    "issuanceDate": "2024-09-18",
+    "maturity": "2025-09-17",
+    "nominal20261031": null
+  },
+  {
+    "type": "Treasury discount papers (12M)",
+    "isin": "DE000BU0E220",
+    "coupon": null,
+    "issuanceDate": "2024-10-16",
+    "maturity": "2025-10-15",
+    "nominal20261031": null
+  },
+  {
+    "type": "Treasury discount papers (12M)",
+    "isin": "DE000BU0E238",
+    "coupon": null,
+    "issuanceDate": "2024-11-20",
+    "maturity": "2025-11-19",
+    "nominal20261031": null
+  },
+  {
+    "type": "Treasury discount papers (12M)",
+    "isin": "DE000BU0E246",
+    "coupon": null,
+    "issuanceDate": "2025-01-15",
+    "maturity": "2026-01-14",
+    "nominal20261031": null
+  },
+  {
+    "type": "Treasury discount papers (12M)",
+    "isin": "DE000BU0E261",
+    "coupon": null,
+    "issuanceDate": "2025-02-19",
+    "maturity": "2026-02-18",
+    "nominal20261031": null
+  },
+  {
+    "type": "Treasury discount papers (12M)",
+    "isin": "DE000BU0E279",
+    "coupon": null,
+    "issuanceDate": "2025-03-19",
+    "maturity": "2026-03-18",
+    "nominal20261031": null
+  },
+  {
+    "type": "Treasury discount papers (12M)",
+    "isin": "DE000BU0E287",
+    "coupon": null,
+    "issuanceDate": "2025-04-16",
+    "maturity": "2026-04-15",
+    "nominal20261031": null
+  },
+  {
+    "type": "Treasury discount papers (12M)",
+    "isin": "DE000BU0E295",
+    "coupon": null,
+    "issuanceDate": "2025-05-14",
+    "maturity": "2026-05-13",
+    "nominal20261031": null
+  },
+  {
+    "type": "Treasury discount papers (12M)",
+    "isin": "DE000BU0E303",
+    "coupon": null,
+    "issuanceDate": "2025-06-18",
+    "maturity": "2026-06-17",
+    "nominal20261031": null
+  },
+  {
+    "type": "Treasury discount papers (12M)",
+    "isin": "DE000BU0E311",
+    "coupon": null,
+    "issuanceDate": "2025-07-16",
+    "maturity": "2026-07-15",
+    "nominal20261031": null
+  },
+  {
+    "type": "Treasury discount papers (12M)",
+    "isin": "DE000BU0E329",
+    "coupon": null,
+    "issuanceDate": "2025-08-20",
+    "maturity": "2026-08-19",
+    "nominal20261031": null
+  },
+  {
+    "type": "Treasury discount papers (12M)",
+    "isin": "DE000BU0E337",
+    "coupon": null,
+    "issuanceDate": "2025-09-17",
+    "maturity": "2026-09-16",
+    "nominal20261031": null
+  },
+  {
+    "type": "Treasury discount papers (12M)",
+    "isin": "DE000BU0E345",
+    "coupon": null,
+    "issuanceDate": "2025-10-15",
+    "maturity": "2026-10-14",
+    "nominal20261031": null
+  },
+  {
+    "type": "Treasury discount papers (12M)",
+    "isin": "DE000BU0E352",
+    "coupon": null,
+    "issuanceDate": "2025-11-19",
+    "maturity": "2026-11-18",
+    "nominal20261031": 12500000000
+  },
+  {
+    "type": "Treasury discount papers (12M)",
+    "isin": "DE000BU0E378",
+    "coupon": null,
+    "issuanceDate": "2026-01-21",
+    "maturity": "2026-12-09",
+    "nominal20261031": 11000000000
+  },
+  {
+    "type": "Treasury discount papers (12M)",
+    "isin": "DE000BU0E360",
+    "coupon": null,
+    "issuanceDate": "2026-01-14",
+    "maturity": "2027-01-13",
+    "nominal20261031": 16500000000
+  },
+  {
+    "type": "Treasury discount papers (12M)",
+    "isin": "DE000BU0E386",
+    "coupon": null,
+    "issuanceDate": "2026-02-18",
+    "maturity": "2027-02-17",
+    "nominal20261031": 14000000000
+  },
+  {
+    "type": "Treasury discount papers (12M)",
+    "isin": "DE000BU0E394",
+    "coupon": null,
+    "issuanceDate": "2026-03-18",
+    "maturity": "2027-03-17",
+    "nominal20261031": 13000000000
+  },
+  {
+    "type": "Treasury discount papers (12M)",
+    "isin": "DE000BU0E402",
+    "coupon": null,
+    "issuanceDate": "2026-04-15",
+    "maturity": "2027-04-14",
+    "nominal20261031": 10500000000
+  },
+  {
+    "type": "Treasury discount papers (12M)",
+    "isin": "DE000BU0E410",
+    "coupon": null,
+    "issuanceDate": "2026-05-13",
+    "maturity": "2027-05-12",
+    "nominal20261031": 8000000000
+  },
+  {
+    "type": "Treasury discount papers (12M)",
+    "isin": "DE000BU0E428",
+    "coupon": null,
+    "issuanceDate": "2026-06-17",
+    "maturity": "2027-06-16",
+    "nominal20261031": 8000000000
+  },
+  {
+    "type": "Treasury discount papers (12M)",
+    "isin": "DE000BU0E436",
+    "coupon": null,
+    "issuanceDate": "2026-07-15",
+    "maturity": "2027-07-14",
+    "nominal20261031": 8500000000
+  },
+  {
+    "type": "Treasury discount papers (12M)",
+    "isin": "DE000BU0E444",
+    "coupon": null,
+    "issuanceDate": "2026-08-19",
+    "maturity": "2027-08-18",
+    "nominal20261031": 5000000000
+  },
+  {
+    "type": "Treasury discount papers (12M)",
+    "isin": "DE000BU0E451",
+    "coupon": null,
+    "issuanceDate": "2026-09-16",
+    "maturity": "2027-09-15",
+    "nominal20261031": 6000000000
+  },
+  {
+    "type": "Treasury discount papers (12M)",
+    "isin": "DE000BU0E469",
+    "coupon": null,
+    "issuanceDate": "2026-10-14",
+    "maturity": "2027-10-12",
+    "nominal20261031": 3500000000
+  },
+  {
+    "type": "30-year capital-strips",
+    "isin": "DE0001142032",
+    "coupon": null,
+    "issuanceDate": "1997-07-04",
+    "maturity": "2027-07-04",
+    "nominal20261031": null
+  },
+  {
+    "type": "30-year capital-strips",
+    "isin": "DE0001142057",
+    "coupon": null,
+    "issuanceDate": "1998-01-04",
+    "maturity": "2028-01-04",
+    "nominal20261031": null
+  },
+  {
+    "type": "30-year capital-strips",
+    "isin": "DE0001142073",
+    "coupon": null,
+    "issuanceDate": "1998-07-04",
+    "maturity": "2028-07-04",
+    "nominal20261031": null
+  },
+  {
+    "type": "30-year capital-strips",
+    "isin": "DE0001142131",
+    "coupon": null,
+    "issuanceDate": "2000-01-04",
+    "maturity": "2030-01-04",
+    "nominal20261031": null
+  },
+  {
+    "type": "30-year capital-strips",
+    "isin": "DE0001142164",
+    "coupon": null,
+    "issuanceDate": "2000-10-27",
+    "maturity": "2031-01-04",
+    "nominal20261031": null
+  },
+  {
+    "type": "30-year capital-strips",
+    "isin": "DE0001142214",
+    "coupon": null,
+    "issuanceDate": "2003-01-31",
+    "maturity": "2034-07-04",
+    "nominal20261031": null
+  },
+  {
+    "type": "30-year capital-strips",
+    "isin": "DE0001142263",
+    "coupon": null,
+    "issuanceDate": "2005-01-26",
+    "maturity": "2037-01-04",
+    "nominal20261031": null
+  },
+  {
+    "type": "30-year capital-strips",
+    "isin": "DE0001108504",
+    "coupon": null,
+    "issuanceDate": "2007-01-26",
+    "maturity": "2039-07-04",
+    "nominal20261031": null
+  },
+  {
+    "type": "30-year capital-strips",
+    "isin": "DE0001108546",
+    "coupon": null,
+    "issuanceDate": "2008-07-23",
+    "maturity": "2040-07-04",
+    "nominal20261031": null
+  },
+  {
+    "type": "30-year capital-strips",
+    "isin": "DE0001108595",
+    "coupon": null,
+    "issuanceDate": "2010-07-21",
+    "maturity": "2042-07-04",
+    "nominal20261031": null
+  },
+  {
+    "type": "30-year capital-strips",
+    "isin": "DE0001108660",
+    "coupon": null,
+    "issuanceDate": "2012-04-27",
+    "maturity": "2044-07-04",
+    "nominal20261031": null
+  },
+  {
+    "type": "30-year capital-strips",
+    "isin": "DE0001108744",
+    "coupon": null,
+    "issuanceDate": "2014-02-28",
+    "maturity": "2046-08-15",
+    "nominal20261031": null
+  },
+  {
+    "type": "30-year capital-strips",
+    "isin": "DE000BU4K120",
+    "coupon": null,
+    "issuanceDate": "2026-02-03",
+    "maturity": "2047-05-15",
+    "nominal20261031": null
+  },
+  {
+    "type": "30-year capital-strips",
+    "isin": "DE0001108835",
+    "coupon": null,
+    "issuanceDate": "2017-09-20",
+    "maturity": "2048-08-15",
+    "nominal20261031": null
+  },
+  {
+    "type": "30-year capital-strips",
+    "isin": "DE0001108926",
+    "coupon": null,
+    "issuanceDate": "2022-10-18",
+    "maturity": "2053-08-15",
+    "nominal20261031": null
+  },
+  {
+    "type": "30-year capital-strips",
+    "isin": "DE000BU4K047",
+    "coupon": null,
+    "issuanceDate": "2024-02-06",
+    "maturity": "2054-08-15",
+    "nominal20261031": null
+  },
+  {
+    "type": "30-year capital-strips",
+    "isin": "DE000BU4K088",
+    "coupon": null,
+    "issuanceDate": "2025-03-12",
+    "maturity": "2056-08-15",
+    "nominal20261031": null
+  },
+  {
+    "type": "15-year capital-strips",
+    "isin": "DE0001108900",
+    "coupon": null,
+    "issuanceDate": "2022-04-29",
+    "maturity": "2038-05-15",
+    "nominal20261031": null
+  },
+  {
+    "type": "15-year capital-strips",
+    "isin": "DE000BU4K054",
+    "coupon": null,
+    "issuanceDate": "2024-04-12",
+    "maturity": "2041-05-15",
+    "nominal20261031": null
+  },
+  {
+    "type": "10-year capital-strips",
+    "isin": "DE0001108777",
+    "coupon": null,
+    "issuanceDate": "2015-01-16",
+    "maturity": "2025-02-15",
+    "nominal20261031": null
+  },
+  {
+    "type": "10-year capital-strips",
+    "isin": "DE0001108785",
+    "coupon": null,
+    "issuanceDate": "2015-07-17",
+    "maturity": "2025-08-15",
+    "nominal20261031": null
+  },
+  {
+    "type": "10-year capital-strips",
+    "isin": "DE0001108793",
+    "coupon": null,
+    "issuanceDate": "2016-01-15",
+    "maturity": "2026-02-15",
+    "nominal20261031": null
+  },
+  {
+    "type": "10-year capital-strips",
+    "isin": "DE0001108819",
+    "coupon": null,
+    "issuanceDate": "2017-01-13",
+    "maturity": "2027-02-15",
+    "nominal20261031": null
+  },
+  {
+    "type": "10-year capital-strips",
+    "isin": "DE0001108827",
+    "coupon": null,
+    "issuanceDate": "2017-07-14",
+    "maturity": "2027-08-15",
+    "nominal20261031": null
+  },
+  {
+    "type": "10-year capital-strips",
+    "isin": "DE0001108843",
+    "coupon": null,
+    "issuanceDate": "2018-01-12",
+    "maturity": "2028-02-15",
+    "nominal20261031": null
+  },
+  {
+    "type": "10-year capital-strips",
+    "isin": "DE0001108850",
+    "coupon": null,
+    "issuanceDate": "2018-07-13",
+    "maturity": "2028-08-15",
+    "nominal20261031": null
+  },
+  {
+    "type": "10-year capital-strips",
+    "isin": "DE0001108868",
+    "coupon": null,
+    "issuanceDate": "2019-01-11",
+    "maturity": "2029-02-15",
+    "nominal20261031": null
+  },
+  {
+    "type": "10-year capital-strips",
+    "isin": "DE0001108918",
+    "coupon": null,
+    "issuanceDate": "2022-07-08",
+    "maturity": "2032-08-15",
+    "nominal20261031": null
+  },
+  {
+    "type": "10-year capital-strips",
+    "isin": "DE000BU4K005",
+    "coupon": null,
+    "issuanceDate": "2023-01-13",
+    "maturity": "2033-02-15",
+    "nominal20261031": null
+  },
+  {
+    "type": "10-year capital-strips",
+    "isin": "DE000BU4K013",
+    "coupon": null,
+    "issuanceDate": "2023-07-14",
+    "maturity": "2033-08-15",
+    "nominal20261031": null
+  },
+  {
+    "type": "10-year capital-strips",
+    "isin": "DE000BU4K039",
+    "coupon": null,
+    "issuanceDate": "2024-01-12",
+    "maturity": "2034-02-15",
+    "nominal20261031": null
+  },
+  {
+    "type": "10-year capital-strips",
+    "isin": "DE000BU4K062",
+    "coupon": null,
+    "issuanceDate": "2024-07-05",
+    "maturity": "2034-08-15",
+    "nominal20261031": null
+  },
+  {
+    "type": "10-year capital-strips",
+    "isin": "DE000BU4K070",
+    "coupon": null,
+    "issuanceDate": "2025-01-10",
+    "maturity": "2035-02-15",
+    "nominal20261031": null
+  },
+  {
+    "type": "10-year capital-strips",
+    "isin": "DE000BU4K096",
+    "coupon": null,
+    "issuanceDate": "2025-07-04",
+    "maturity": "2035-08-15",
+    "nominal20261031": null
+  },
+  {
+    "type": "10-year capital-strips",
+    "isin": "DE000BU4K112",
+    "coupon": null,
+    "issuanceDate": "2026-01-09",
+    "maturity": "2036-02-15",
+    "nominal20261031": null
+  },
+  {
+    "type": "10-year capital-strips",
+    "isin": "DE000BU4K138",
+    "coupon": null,
+    "issuanceDate": "2026-07-10",
+    "maturity": "2036-08-15",
+    "nominal20261031": null
+  },
+  {
+    "type": "7-year capital-strips",
+    "isin": "DE0001108934",
+    "coupon": null,
+    "issuanceDate": "2022-10-20",
+    "maturity": "2029-11-15",
+    "nominal20261031": null
+  },
+  {
+    "type": "7-year capital-strips",
+    "isin": "DE000BU4K021",
+    "coupon": null,
+    "issuanceDate": "2023-07-28",
+    "maturity": "2030-11-15",
+    "nominal20261031": null
+  },
+  {
+    "type": "7-year capital-strips",
+    "isin": "DE000BU4K104",
+    "coupon": null,
+    "issuanceDate": "2025-08-29",
+    "maturity": "2032-11-15",
+    "nominal20261031": null
+  },
+  {
+    "type": "7-year capital-strips",
+    "isin": "DE000BU4K146",
+    "coupon": null,
+    "issuanceDate": "2026-10-09",
+    "maturity": "2033-11-15",
+    "nominal20261031": null
+  },
+  {
+    "type": "Coupon-strips",
+    "isin": "DE0001142586",
+    "coupon": null,
+    "issuanceDate": "1998-01-04",
+    "maturity": "2025-01-04",
+    "nominal20261031": null
+  },
+  {
+    "type": "Coupon-strips",
+    "isin": "DE0001142826",
+    "coupon": null,
+    "issuanceDate": "2015-01-16",
+    "maturity": "2025-02-15",
+    "nominal20261031": null
+  },
+  {
+    "type": "Coupon-strips",
+    "isin": "DE0001143832",
+    "coupon": null,
+    "issuanceDate": "2022-04-29",
+    "maturity": "2025-05-15",
+    "nominal20261031": null
+  },
+  {
+    "type": "Coupon-strips",
+    "isin": "DE0001143287",
+    "coupon": null,
+    "issuanceDate": "1997-07-04",
+    "maturity": "2025-07-04",
+    "nominal20261031": null
+  },
+  {
+    "type": "Coupon-strips",
+    "isin": "DE0001143592",
+    "coupon": null,
+    "issuanceDate": "2014-02-28",
+    "maturity": "2025-08-15",
+    "nominal20261031": null
+  },
+  {
+    "type": "Coupon-strips",
+    "isin": "DE0003811766",
+    "coupon": null,
+    "issuanceDate": "2022-10-20",
+    "maturity": "2025-11-15",
+    "nominal20261031": null
+  },
+  {
+    "type": "Coupon-strips",
+    "isin": "DE0001142594",
+    "coupon": null,
+    "issuanceDate": "1998-01-04",
+    "maturity": "2026-01-04",
+    "nominal20261031": null
+  },
+  {
+    "type": "Coupon-strips",
+    "isin": "DE0001142834",
+    "coupon": null,
+    "issuanceDate": "2016-01-15",
+    "maturity": "2026-02-15",
+    "nominal20261031": null
+  },
+  {
+    "type": "Coupon-strips",
+    "isin": "DE0001143840",
+    "coupon": null,
+    "issuanceDate": "2022-04-29",
+    "maturity": "2026-05-15",
+    "nominal20261031": null
+  },
+  {
+    "type": "Coupon-strips",
+    "isin": "DE0001143295",
+    "coupon": null,
+    "issuanceDate": "1997-07-04",
+    "maturity": "2026-07-04",
+    "nominal20261031": null
+  },
+  {
+    "type": "Coupon-strips",
+    "isin": "DE0003811444",
+    "coupon": null,
+    "issuanceDate": "2014-02-28",
+    "maturity": "2026-08-15",
+    "nominal20261031": null
+  },
+  {
+    "type": "Coupon-strips",
+    "isin": "DE0003811774",
+    "coupon": null,
+    "issuanceDate": "2022-10-20",
+    "maturity": "2026-11-15",
+    "nominal20261031": null
+  },
+  {
+    "type": "Coupon-strips",
+    "isin": "DE0001142602",
+    "coupon": null,
+    "issuanceDate": "1998-01-04",
+    "maturity": "2027-01-04",
+    "nominal20261031": null
+  },
+  {
+    "type": "Coupon-strips",
+    "isin": "DE0001142842",
+    "coupon": null,
+    "issuanceDate": "2017-01-13",
+    "maturity": "2027-02-15",
+    "nominal20261031": null
+  },
+  {
+    "type": "Coupon-strips",
+    "isin": "DE0001143857",
+    "coupon": null,
+    "issuanceDate": "2022-04-29",
+    "maturity": "2027-05-15",
+    "nominal20261031": null
+  },
+  {
+    "type": "Coupon-strips",
+    "isin": "DE0001143303",
+    "coupon": null,
+    "issuanceDate": "1997-07-04",
+    "maturity": "2027-07-04",
+    "nominal20261031": null
+  },
+  {
+    "type": "Coupon-strips",
+    "isin": "DE0003811451",
+    "coupon": null,
+    "issuanceDate": "2014-02-28",
+    "maturity": "2027-08-15",
+    "nominal20261031": null
+  },
+  {
+    "type": "Coupon-strips",
+    "isin": "DE0003811782",
+    "coupon": null,
+    "issuanceDate": "2022-10-20",
+    "maturity": "2027-11-15",
+    "nominal20261031": null
+  },
+  {
+    "type": "Coupon-strips",
+    "isin": "DE0001142610",
+    "coupon": null,
+    "issuanceDate": "1998-01-04",
+    "maturity": "2028-01-04",
+    "nominal20261031": null
+  },
+  {
+    "type": "Coupon-strips",
+    "isin": "DE0001142859",
+    "coupon": null,
+    "issuanceDate": "2018-01-12",
+    "maturity": "2028-02-15",
+    "nominal20261031": null
+  },
+  {
+    "type": "Coupon-strips",
+    "isin": "DE0001143865",
+    "coupon": null,
+    "issuanceDate": "2022-04-29",
+    "maturity": "2028-05-15",
+    "nominal20261031": null
+  },
+  {
+    "type": "Coupon-strips",
+    "isin": "DE0001143311",
+    "coupon": null,
+    "issuanceDate": "1998-07-04",
+    "maturity": "2028-07-04",
+    "nominal20261031": null
+  },
+  {
+    "type": "Coupon-strips",
+    "isin": "DE0003811469",
+    "coupon": null,
+    "issuanceDate": "2014-02-28",
+    "maturity": "2028-08-15",
+    "nominal20261031": null
+  },
+  {
+    "type": "Coupon-strips",
+    "isin": "DE0003811790",
+    "coupon": null,
+    "issuanceDate": "2022-10-20",
+    "maturity": "2028-11-15",
+    "nominal20261031": null
+  },
+  {
+    "type": "Coupon-strips",
+    "isin": "DE0001142628",
+    "coupon": null,
+    "issuanceDate": "2000-01-04",
+    "maturity": "2029-01-04",
+    "nominal20261031": null
+  },
+  {
+    "type": "Coupon-strips",
+    "isin": "DE0001142867",
+    "coupon": null,
+    "issuanceDate": "2019-01-11",
+    "maturity": "2029-02-15",
+    "nominal20261031": null
+  },
+  {
+    "type": "Coupon-strips",
+    "isin": "DE0001143873",
+    "coupon": null,
+    "issuanceDate": "2022-04-29",
+    "maturity": "2029-05-15",
+    "nominal20261031": null
+  },
+  {
+    "type": "Coupon-strips",
+    "isin": "DE0001143329",
+    "coupon": null,
+    "issuanceDate": "2003-01-31",
+    "maturity": "2029-07-04",
+    "nominal20261031": null
+  },
+  {
+    "type": "Coupon-strips",
+    "isin": "DE0003811477",
+    "coupon": null,
+    "issuanceDate": "2014-02-28",
+    "maturity": "2029-08-15",
+    "nominal20261031": null
+  },
+  {
+    "type": "Coupon-strips",
+    "isin": "DE0003811808",
+    "coupon": null,
+    "issuanceDate": "2022-10-20",
+    "maturity": "2029-11-15",
+    "nominal20261031": null
+  },
+  {
+    "type": "Coupon-strips",
+    "isin": "DE0001142636",
+    "coupon": null,
+    "issuanceDate": "2000-01-04",
+    "maturity": "2030-01-04",
+    "nominal20261031": null
+  },
+  {
+    "type": "Coupon-strips",
+    "isin": "DE000BU4Z003",
+    "coupon": null,
+    "issuanceDate": "2023-01-13",
+    "maturity": "2030-02-15",
+    "nominal20261031": null
+  },
+  {
+    "type": "Coupon-strips",
+    "isin": "DE0001143881",
+    "coupon": null,
+    "issuanceDate": "2022-04-29",
+    "maturity": "2030-05-15",
+    "nominal20261031": null
+  },
+  {
+    "type": "Coupon-strips",
+    "isin": "DE0001143337",
+    "coupon": null,
+    "issuanceDate": "2003-01-31",
+    "maturity": "2030-07-04",
+    "nominal20261031": null
+  },
+  {
+    "type": "Coupon-strips",
+    "isin": "DE0003811485",
+    "coupon": null,
+    "issuanceDate": "2014-02-28",
+    "maturity": "2030-08-15",
+    "nominal20261031": null
+  },
+  {
+    "type": "Coupon-strips",
+    "isin": "DE000BU4Z045",
+    "coupon": null,
+    "issuanceDate": "2023-07-28",
+    "maturity": "2030-11-15",
+    "nominal20261031": null
+  },
+  {
+    "type": "Coupon-strips",
+    "isin": "DE0001142644",
+    "coupon": null,
+    "issuanceDate": "2000-10-27",
+    "maturity": "2031-01-04",
+    "nominal20261031": null
+  },
+  {
+    "type": "Coupon-strips",
+    "isin": "DE000BU4Z011",
+    "coupon": null,
+    "issuanceDate": "2023-01-13",
+    "maturity": "2031-02-15",
+    "nominal20261031": null
+  },
+  {
+    "type": "Coupon-strips",
+    "isin": "DE0001143899",
+    "coupon": null,
+    "issuanceDate": "2022-04-29",
+    "maturity": "2031-05-15",
+    "nominal20261031": null
+  },
+  {
+    "type": "Coupon-strips",
+    "isin": "DE0001143345",
+    "coupon": null,
+    "issuanceDate": "2003-01-31",
+    "maturity": "2031-07-04",
+    "nominal20261031": null
+  },
+  {
+    "type": "Coupon-strips",
+    "isin": "DE0003811493",
+    "coupon": null,
+    "issuanceDate": "2014-02-28",
+    "maturity": "2031-08-15",
+    "nominal20261031": null
+  },
+  {
+    "type": "Coupon-strips",
+    "isin": "DE000BU4Z136",
+    "coupon": null,
+    "issuanceDate": "2025-08-29",
+    "maturity": "2031-11-15",
+    "nominal20261031": null
+  },
+  {
+    "type": "Coupon-strips",
+    "isin": "DE0001142651",
+    "coupon": null,
+    "issuanceDate": "2005-01-26",
+    "maturity": "2032-01-04",
+    "nominal20261031": null
+  },
+  {
+    "type": "Coupon-strips",
+    "isin": "DE000BU4Z029",
+    "coupon": null,
+    "issuanceDate": "2023-01-13",
+    "maturity": "2032-02-15",
+    "nominal20261031": null
+  },
+  {
+    "type": "Coupon-strips",
+    "isin": "DE0001143907",
+    "coupon": null,
+    "issuanceDate": "2022-04-29",
+    "maturity": "2032-05-15",
+    "nominal20261031": null
+  },
+  {
+    "type": "Coupon-strips",
+    "isin": "DE0001143352",
+    "coupon": null,
+    "issuanceDate": "2003-01-31",
+    "maturity": "2032-07-04",
+    "nominal20261031": null
+  },
+  {
+    "type": "Coupon-strips",
+    "isin": "DE0003811501",
+    "coupon": null,
+    "issuanceDate": "2014-02-28",
+    "maturity": "2032-08-15",
+    "nominal20261031": null
+  },
+  {
+    "type": "Coupon-strips",
+    "isin": "DE000BU4Z144",
+    "coupon": null,
+    "issuanceDate": "2025-08-29",
+    "maturity": "2032-11-15",
+    "nominal20261031": null
+  },
+  {
+    "type": "Coupon-strips",
+    "isin": "DE0001142669",
+    "coupon": null,
+    "issuanceDate": "2005-01-26",
+    "maturity": "2033-01-04",
+    "nominal20261031": null
+  },
+  {
+    "type": "Coupon-strips",
+    "isin": "DE000BU4Z037",
+    "coupon": null,
+    "issuanceDate": "2023-01-13",
+    "maturity": "2033-02-15",
+    "nominal20261031": null
+  },
+  {
+    "type": "Coupon-strips",
+    "isin": "DE0001143915",
+    "coupon": null,
+    "issuanceDate": "2022-04-29",
+    "maturity": "2033-05-15",
+    "nominal20261031": null
+  },
+  {
+    "type": "Coupon-strips",
+    "isin": "DE0001143360",
+    "coupon": null,
+    "issuanceDate": "2003-01-31",
+    "maturity": "2033-07-04",
+    "nominal20261031": null
+  },
+  {
+    "type": "Coupon-strips",
+    "isin": "DE0003811519",
+    "coupon": null,
+    "issuanceDate": "2014-02-28",
+    "maturity": "2033-08-15",
+    "nominal20261031": null
+  },
+  {
+    "type": "Coupon-strips",
+    "isin": "DE000BU4Z227",
+    "coupon": null,
+    "issuanceDate": "2026-10-09",
+    "maturity": "2033-11-15",
+    "nominal20261031": null
+  },
+  {
+    "type": "Coupon-strips",
+    "isin": "DE0001142677",
+    "coupon": null,
+    "issuanceDate": "2005-01-26",
+    "maturity": "2034-01-04",
+    "nominal20261031": null
+  },
+  {
+    "type": "Coupon-strips",
+    "isin": "DE000BU4Z052",
+    "coupon": null,
+    "issuanceDate": "2024-01-12",
+    "maturity": "2034-02-15",
+    "nominal20261031": null
+  },
+  {
+    "type": "Coupon-strips",
+    "isin": "DE0001143923",
+    "coupon": null,
+    "issuanceDate": "2022-04-29",
+    "maturity": "2034-05-15",
+    "nominal20261031": null
+  },
+  {
+    "type": "Coupon-strips",
+    "isin": "DE0001143378",
+    "coupon": null,
+    "issuanceDate": "2003-01-31",
+    "maturity": "2034-07-04",
+    "nominal20261031": null
+  },
+  {
+    "type": "Coupon-strips",
+    "isin": "DE0003811527",
+    "coupon": null,
+    "issuanceDate": "2014-02-28",
+    "maturity": "2034-08-15",
+    "nominal20261031": null
+  },
+  {
+    "type": "Coupon-strips",
+    "isin": "DE0001142685",
+    "coupon": null,
+    "issuanceDate": "2005-01-26",
+    "maturity": "2035-01-04",
+    "nominal20261031": null
+  },
+  {
+    "type": "Coupon-strips",
+    "isin": "DE000BU4Z102",
+    "coupon": null,
+    "issuanceDate": "2025-01-10",
+    "maturity": "2035-02-15",
+    "nominal20261031": null
+  },
+  {
+    "type": "Coupon-strips",
+    "isin": "DE0001143931",
+    "coupon": null,
+    "issuanceDate": "2022-04-29",
+    "maturity": "2035-05-15",
+    "nominal20261031": null
+  },
+  {
+    "type": "Coupon-strips",
+    "isin": "DE0001143386",
+    "coupon": null,
+    "issuanceDate": "2007-01-26",
+    "maturity": "2035-07-04",
+    "nominal20261031": null
+  },
+  {
+    "type": "Coupon-strips",
+    "isin": "DE0003811535",
+    "coupon": null,
+    "issuanceDate": "2014-02-28",
+    "maturity": "2035-08-15",
+    "nominal20261031": null
+  },
+  {
+    "type": "Coupon-strips",
+    "isin": "DE0001142693",
+    "coupon": null,
+    "issuanceDate": "2005-01-26",
+    "maturity": "2036-01-04",
+    "nominal20261031": null
+  },
+  {
+    "type": "Coupon-strips",
+    "isin": "DE000BU4Z151",
+    "coupon": null,
+    "issuanceDate": "2026-01-09",
+    "maturity": "2036-02-15",
+    "nominal20261031": null
+  },
+  {
+    "type": "Coupon-strips",
+    "isin": "DE0001143949",
+    "coupon": null,
+    "issuanceDate": "2022-04-29",
+    "maturity": "2036-05-15",
+    "nominal20261031": null
+  },
+  {
+    "type": "Coupon-strips",
+    "isin": "DE0001143394",
+    "coupon": null,
+    "issuanceDate": "2007-01-26",
+    "maturity": "2036-07-04",
+    "nominal20261031": null
+  },
+  {
+    "type": "Coupon-strips",
+    "isin": "DE0003811543",
+    "coupon": null,
+    "issuanceDate": "2014-02-28",
+    "maturity": "2036-08-15",
+    "nominal20261031": null
+  },
+  {
+    "type": "Coupon-strips",
+    "isin": "DE0001142701",
+    "coupon": null,
+    "issuanceDate": "2005-01-26",
+    "maturity": "2037-01-04",
+    "nominal20261031": null
+  },
+  {
+    "type": "Coupon-strips",
+    "isin": "DE0001143956",
+    "coupon": null,
+    "issuanceDate": "2022-04-29",
+    "maturity": "2037-05-15",
+    "nominal20261031": null
+  },
+  {
+    "type": "Coupon-strips",
+    "isin": "DE0001143402",
+    "coupon": null,
+    "issuanceDate": "2007-01-26",
+    "maturity": "2037-07-04",
+    "nominal20261031": null
+  },
+  {
+    "type": "Coupon-strips",
+    "isin": "DE0003811550",
+    "coupon": null,
+    "issuanceDate": "2014-02-28",
+    "maturity": "2037-08-15",
+    "nominal20261031": null
+  },
+  {
+    "type": "Coupon-strips",
+    "isin": "DE0001143964",
+    "coupon": null,
+    "issuanceDate": "2022-04-29",
+    "maturity": "2038-05-15",
+    "nominal20261031": null
+  },
+  {
+    "type": "Coupon-strips",
+    "isin": "DE0001143410",
+    "coupon": null,
+    "issuanceDate": "2007-01-26",
+    "maturity": "2038-07-04",
+    "nominal20261031": null
+  },
+  {
+    "type": "Coupon-strips",
+    "isin": "DE0003811568",
+    "coupon": null,
+    "issuanceDate": "2014-02-28",
+    "maturity": "2038-08-15",
+    "nominal20261031": null
+  },
+  {
+    "type": "Coupon-strips",
+    "isin": "DE000BU4Z078",
+    "coupon": null,
+    "issuanceDate": "2024-04-12",
+    "maturity": "2039-05-15",
+    "nominal20261031": null
+  },
+  {
+    "type": "Coupon-strips",
+    "isin": "DE0001143428",
+    "coupon": null,
+    "issuanceDate": "2007-01-26",
+    "maturity": "2039-07-04",
+    "nominal20261031": null
+  },
+  {
+    "type": "Coupon-strips",
+    "isin": "DE0003811576",
+    "coupon": null,
+    "issuanceDate": "2014-02-28",
+    "maturity": "2039-08-15",
+    "nominal20261031": null
+  },
+  {
+    "type": "Coupon-strips",
+    "isin": "DE000BU4Z086",
+    "coupon": null,
+    "issuanceDate": "2024-04-12",
+    "maturity": "2040-05-15",
+    "nominal20261031": null
+  },
+  {
+    "type": "Coupon-strips",
+    "isin": "DE0001143436",
+    "coupon": null,
+    "issuanceDate": "2008-07-23",
+    "maturity": "2040-07-04",
+    "nominal20261031": null
+  },
+  {
+    "type": "Coupon-strips",
+    "isin": "DE0003811584",
+    "coupon": null,
+    "issuanceDate": "2014-02-28",
+    "maturity": "2040-08-15",
+    "nominal20261031": null
+  },
+  {
+    "type": "Coupon-strips",
+    "isin": "DE000BU4Z094",
+    "coupon": null,
+    "issuanceDate": "2024-04-12",
+    "maturity": "2041-05-15",
+    "nominal20261031": null
+  },
+  {
+    "type": "Coupon-strips",
+    "isin": "DE0001143444",
+    "coupon": null,
+    "issuanceDate": "2010-07-21",
+    "maturity": "2041-07-04",
+    "nominal20261031": null
+  },
+  {
+    "type": "Coupon-strips",
+    "isin": "DE0003811592",
+    "coupon": null,
+    "issuanceDate": "2014-02-28",
+    "maturity": "2041-08-15",
+    "nominal20261031": null
+  },
+  {
+    "type": "Coupon-strips",
+    "isin": "DE000BU4Z169",
+    "coupon": null,
+    "issuanceDate": "2026-02-03",
+    "maturity": "2042-05-15",
+    "nominal20261031": null
+  },
+  {
+    "type": "Coupon-strips",
+    "isin": "DE0001143451",
+    "coupon": null,
+    "issuanceDate": "2010-07-21",
+    "maturity": "2042-07-04",
+    "nominal20261031": null
+  },
+  {
+    "type": "Coupon-strips",
+    "isin": "DE0003811600",
+    "coupon": null,
+    "issuanceDate": "2014-02-28",
+    "maturity": "2042-08-15",
+    "nominal20261031": null
+  },
+  {
+    "type": "Coupon-strips",
+    "isin": "DE000BU4Z177",
+    "coupon": null,
+    "issuanceDate": "2026-02-03",
+    "maturity": "2043-05-15",
+    "nominal20261031": null
+  },
+  {
+    "type": "Coupon-strips",
+    "isin": "DE0001143469",
+    "coupon": null,
+    "issuanceDate": "2012-04-27",
+    "maturity": "2043-07-04",
+    "nominal20261031": null
+  },
+  {
+    "type": "Coupon-strips",
+    "isin": "DE0003811618",
+    "coupon": null,
+    "issuanceDate": "2014-02-28",
+    "maturity": "2043-08-15",
+    "nominal20261031": null
+  },
+  {
+    "type": "Coupon-strips",
+    "isin": "DE000BU4Z185",
+    "coupon": null,
+    "issuanceDate": "2026-02-03",
+    "maturity": "2044-05-15",
+    "nominal20261031": null
+  },
+  {
+    "type": "Coupon-strips",
+    "isin": "DE0001143477",
+    "coupon": null,
+    "issuanceDate": "2012-04-27",
+    "maturity": "2044-07-04",
+    "nominal20261031": null
+  },
+  {
+    "type": "Coupon-strips",
+    "isin": "DE0003811626",
+    "coupon": null,
+    "issuanceDate": "2014-02-28",
+    "maturity": "2044-08-15",
+    "nominal20261031": null
+  },
+  {
+    "type": "Coupon-strips",
+    "isin": "DE000BU4Z193",
+    "coupon": null,
+    "issuanceDate": "2026-02-03",
+    "maturity": "2045-05-15",
+    "nominal20261031": null
+  },
+  {
+    "type": "Coupon-strips",
+    "isin": "DE0003811634",
+    "coupon": null,
+    "issuanceDate": "2014-02-28",
+    "maturity": "2045-08-15",
+    "nominal20261031": null
+  },
+  {
+    "type": "Coupon-strips",
+    "isin": "DE000BU4Z201",
+    "coupon": null,
+    "issuanceDate": "2026-02-03",
+    "maturity": "2046-05-15",
+    "nominal20261031": null
+  },
+  {
+    "type": "Coupon-strips",
+    "isin": "DE0003811642",
+    "coupon": null,
+    "issuanceDate": "2014-02-28",
+    "maturity": "2046-08-15",
+    "nominal20261031": null
+  },
+  {
+    "type": "Coupon-strips",
+    "isin": "DE000BU4Z219",
+    "coupon": null,
+    "issuanceDate": "2026-02-03",
+    "maturity": "2047-05-15",
+    "nominal20261031": null
+  },
+  {
+    "type": "Coupon-strips",
+    "isin": "DE0003811659",
+    "coupon": null,
+    "issuanceDate": "2017-09-20",
+    "maturity": "2047-08-15",
+    "nominal20261031": null
+  },
+  {
+    "type": "Coupon-strips",
+    "isin": "DE0003811667",
+    "coupon": null,
+    "issuanceDate": "2017-09-20",
+    "maturity": "2048-08-15",
+    "nominal20261031": null
+  },
+  {
+    "type": "Coupon-strips",
+    "isin": "DE0003811691",
+    "coupon": null,
+    "issuanceDate": "2022-10-18",
+    "maturity": "2049-08-15",
+    "nominal20261031": null
+  },
+  {
+    "type": "Coupon-strips",
+    "isin": "DE0003811709",
+    "coupon": null,
+    "issuanceDate": "2022-10-18",
+    "maturity": "2050-08-15",
+    "nominal20261031": null
+  },
+  {
+    "type": "Coupon-strips",
+    "isin": "DE0003811717",
+    "coupon": null,
+    "issuanceDate": "2022-10-18",
+    "maturity": "2051-08-15",
+    "nominal20261031": null
+  },
+  {
+    "type": "Coupon-strips",
+    "isin": "DE0003811725",
+    "coupon": null,
+    "issuanceDate": "2022-10-18",
+    "maturity": "2052-08-15",
+    "nominal20261031": null
+  },
+  {
+    "type": "Coupon-strips",
+    "isin": "DE0003811733",
+    "coupon": null,
+    "issuanceDate": "2022-10-18",
+    "maturity": "2053-08-15",
+    "nominal20261031": null
+  },
+  {
+    "type": "Coupon-strips",
+    "isin": "DE000BU4Z060",
+    "coupon": null,
+    "issuanceDate": "2024-02-06",
+    "maturity": "2054-08-15",
+    "nominal20261031": null
+  },
+  {
+    "type": "Coupon-strips",
+    "isin": "DE000BU4Z110",
+    "coupon": null,
+    "issuanceDate": "2025-03-12",
+    "maturity": "2055-08-15",
+    "nominal20261031": null
+  },
+  {
+    "type": "Coupon-strips",
+    "isin": "DE000BU4Z128",
+    "coupon": null,
+    "issuanceDate": "2025-03-12",
+    "maturity": "2056-08-15",
+    "nominal20261031": null
+  }
+]

@@ -1,0 +1,4570 @@
+[
+  {
+    "dupId": "66a58895-4fa9-4e27-b2e4-06fc5e2d852e",
+    "dupName": "摩根總收益組合基金-月配息型",
+    "masterId": "a46ff2c2-0acc-4290-94b5-95b7e22da934",
+    "masterName": "摩根總收益組合基金-月配息型(本基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "aa32c2f0-1967-44bd-bc91-db1aaf9929c1",
+    "dupName": "元大台灣高股息優質龍頭基金-新台幣A類型不配息",
+    "masterId": "89cecf25-41ef-4cc5-9d96-3126ddff6743",
+    "masterName": "元大台灣高股息優質龍頭基金-新台幣A類型不配息(本基金之配息來源可能為收益平準金且並無保證收益及配息)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "8d7af208-7546-43c4-8d82-952e7c3bdc92",
+    "dupName": "野村環球時機多重資產基金-月配N類型新臺幣計價",
+    "masterId": "bb184410-3985-478c-b274-4fc79ec9405d",
+    "masterName": "野村環球時機多重資產基金-月配N類型新臺幣計價(本基金有相當比重投資於非投資等級之高風險債券且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 20
+  },
+  {
+    "dupId": "9934946b-1ca5-4853-9dab-35f049f746c1",
+    "dupName": "東方匯理新興市場非投資等級債券基金-ND 月配型(新臺幣)",
+    "masterId": "1c2494c3-6a73-4044-8bfd-6c71c840a0ff",
+    "masterName": "東方匯理新興市場非投資等級債券基金-ND 月配型(新臺幣)(本基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 20
+  },
+  {
+    "dupId": "f8f3b48e-3058-478e-a613-46e07284f435",
+    "dupName": "瀚亞股債入息組合基金B-新台幣",
+    "masterId": "6b41739e-024c-4e3f-88fa-2a671c3f8cb9",
+    "masterName": "瀚亞股債入息組合基金B-新台幣(本基金配息來源可能為本金且基金並無保證收益及配息)",
+    "datesToBackfill": [],
+    "dupRowCount": 23
+  },
+  {
+    "dupId": "7c3831b5-8f74-4ea0-ab35-b88c13aa27fc",
+    "dupName": "華南永昌全球投資等級債券基金(B類新台幣)",
+    "masterId": "5ef585ef-f2a6-40b3-abe0-c75bbc36cf80",
+    "masterName": "華南永昌全球投資等級債券基金(B類新台幣)(本基金配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 20
+  },
+  {
+    "dupId": "f87f774b-add6-4e25-b211-e52a3f23fb1e",
+    "dupName": "聯博美國傘型基金之聯博美國多重資產收益基金-N類型(新台幣)",
+    "masterId": "e8d4fef9-20a6-4337-9b12-cbd6bbcff044",
+    "masterName": "聯博美國傘型基金之聯博美國多重資產收益基金-N類型(新台幣)(本基金得投資於非投資等級之高風險債券且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "a15c06e6-e4b5-4069-bb36-8d52a5ffc442",
+    "dupName": "野村全球金融收益基金-月配N類型新臺幣計價",
+    "masterId": "b61a5836-294c-41dc-8851-6d8f106e0396",
+    "masterName": "野村全球金融收益基金-月配N類型新臺幣計價(本基金之配息來源可能為本金且並無保證收益及配息)",
+    "datesToBackfill": [],
+    "dupRowCount": 20
+  },
+  {
+    "dupId": "e8441aa9-b4a1-4734-98ae-398f1d0d683d",
+    "dupName": "復華中國新經濟平衡基金-新臺幣",
+    "masterId": "138e794d-86ab-491f-9023-2fdde262ba33",
+    "masterName": "復華中國新經濟平衡基金-新臺幣(本基金有相當比重投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "cc674747-2788-4421-8df3-bf00eb5d8fef",
+    "dupName": "大華銀新加坡房地產收益基金-TWD A",
+    "masterId": "f5844581-a8bb-436c-9446-1a94795d2b1e",
+    "masterName": "大華銀新加坡房地產收益基金-TWD A(本基金有相當比重投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "4796636a-3b6a-4155-a01d-08e134c281f3",
+    "dupName": "柏瑞新興市場非投資等級債券基金-N類型(台幣)",
+    "masterId": "20180125-0478-4002-8bd3-61670b965193",
+    "masterName": "柏瑞新興市場非投資等級債券基金-N類型(台幣)(本基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "c9543da3-6909-4cee-9d99-0b72ce8237d1",
+    "dupName": "野村全球高股息基金累積型新臺幣計價",
+    "masterId": "f23bee23-1f5e-4336-b3c6-41bddc7558f5",
+    "masterName": "野村全球高股息基金累積型新臺幣計價(本基金並無保證收益)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "971a6757-2400-4c7a-ad0f-90f765c64433",
+    "dupName": "凱基新興市場ESG永續主題債券基金-新臺幣A(累積)",
+    "masterId": "ebd0619d-263b-4ace-84e1-3e7b6f68ce20",
+    "masterName": "凱基新興市場ESG永續主題債券基金-新臺幣A(累積)(本基金有相當比重投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "b790c372-a801-4053-b597-f8b00da96f5f",
+    "dupName": "凱基新興市場ESG永續主題債券基金-新臺幣NB(月配)",
+    "masterId": "770bc3c0-fb5e-46a8-94e5-1dd855ec921e",
+    "masterName": "凱基新興市場ESG永續主題債券基金-新臺幣NB(月配)(本基金有相當比重投資於非投資等級之高風險債券且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "3b0388a4-f292-4282-8e82-d6ba5ac23aca",
+    "dupName": "富蘭克林華美優選非投資等級債券基金-新臺幣B分配型",
+    "masterId": "2e5babe5-0696-4772-a7dc-1506709971ad",
+    "masterName": "富蘭克林華美優選非投資等級債券基金-新臺幣B分配型(本基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 20
+  },
+  {
+    "dupId": "1a8f99c1-ac97-4568-9149-3283f849fe19",
+    "dupName": "復華全球債券組合基金",
+    "masterId": "9511d928-b5f8-4762-a41d-18a3c8d709fc",
+    "masterName": "復華全球債券組合基金(本基金有相當比重投資於持有非投資等級高風險債券之基金)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "9a3279fb-f96f-4d28-b04a-8bc5775f77d4",
+    "dupName": "凱基未來樂活多重資產基金-新臺幣NB(月配)",
+    "masterId": "b017bc7b-fb65-43d4-b155-754b100780c5",
+    "masterName": "凱基未來樂活多重資產基金-新臺幣NB(月配)(本基金有相當比重投資於非投資等級之高風險債券且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "1cb17100-8e9c-4329-a56d-b117524d4ae9",
+    "dupName": "富蘭克林華美新興國家固定收益基金-新台幣NB分配型",
+    "masterId": "84cfa620-d609-439d-96bf-1b6068d57bef",
+    "masterName": "富蘭克林華美新興國家固定收益基金-新台幣NB分配型(本基金有相當比重投資於非投資等級之高風險債券且基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 20
+  },
+  {
+    "dupId": "a33501ab-231b-4fe4-88b5-27a062a6b573",
+    "dupName": "凱基未來樂活多重資產基金-新臺幣NA(累積)",
+    "masterId": "8ce51dcb-698c-4389-9f45-baa0b0e7256e",
+    "masterName": "凱基未來樂活多重資產基金-新臺幣NA(累積)(本基金有相當比重投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "fba99816-6bce-4ba6-827e-07315d4941b7",
+    "dupName": "富邦歐亞絲路多重資產型基金-A類型(新台幣)",
+    "masterId": "445cfa94-2197-4934-9c72-9f74c10d5ea3",
+    "masterName": "富邦歐亞絲路多重資產型基金-A類型(新台幣)(本基金有相當比重投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 23
+  },
+  {
+    "dupId": "577691ac-bd09-4f03-b312-2f00d62668bc",
+    "dupName": "貝萊德環球動態趨勢多元資產組合基金-A月配類型(新臺幣)",
+    "masterId": "fb9eb512-78e8-4485-a7be-475bae3b5f8d",
+    "masterName": "貝萊德環球動態趨勢多元資產組合基金-A月配類型(新臺幣)(基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 20
+  },
+  {
+    "dupId": "fe18883e-9d20-4c51-ba55-0344151fab5f",
+    "dupName": "富邦台美雙星多重資產基金-A類型(新台幣)",
+    "masterId": "fe855b1b-5514-4eaa-a853-b1b8f3fb4406",
+    "masterName": "富邦台美雙星多重資產基金-A類型(新台幣)(本基金有相當比重投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 20
+  },
+  {
+    "dupId": "c53a164d-2837-40bd-bbbd-83cfe398bb39",
+    "dupName": "國泰四年到期成熟市場投資等級債券基金-新台幣B(配息)",
+    "masterId": "487d26ff-ec4b-41a8-b85f-aad03668dd7d",
+    "masterName": "國泰四年到期成熟市場投資等級債券基金-新台幣B(配息)(本基金有相當比重投資於非投資等級之高風險債券且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "04ca0896-5c59-47fc-85b1-eaa4c2128a25",
+    "dupName": "第一金全球富裕國家債券基金-配息型-新臺幣-N",
+    "masterId": "22d1c8a2-a652-4be3-ac09-c3ff092ed7ca",
+    "masterName": "第一金全球富裕國家債券基金-配息型-新臺幣-N(本基金有一定比重得投資於非投資等級之高風險債券且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "d522b2d0-dbca-4130-b045-2b68127fe35c",
+    "dupName": "國泰亞洲非投資等級債券基金-新台幣NB(配息)",
+    "masterId": "a03d8860-aebe-4b71-bd10-1cdae7b3796c",
+    "masterName": "國泰亞洲非投資等級債券基金-新台幣NB(配息)(本基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "08db49e9-3338-4b4f-a900-c53a8feb5d7e",
+    "dupName": "中國信託高評級策略收益債券基金- 臺幣B",
+    "masterId": "4607f9bf-db00-471b-bc22-b309c03d5d24",
+    "masterName": "中國信託高評級策略收益債券基金- 臺幣B(本基金有相當比重投資於非投資等級之高風險債券且本基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 20
+  },
+  {
+    "dupId": "be72ae2d-5c33-42d7-9d65-a651041c49d0",
+    "dupName": "東方匯理全球投資等級綠色債券基金-N2 累積型(新臺幣)",
+    "masterId": "89a56da8-29e5-4b02-bb2e-b9ce255de046",
+    "masterName": "東方匯理全球投資等級綠色債券基金-N2 累積型(新臺幣)(本基金有一定比重得投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 23
+  },
+  {
+    "dupId": "9e2dbbd0-696b-4e1d-bece-42ab88283b7d",
+    "dupName": "中國信託亞太實質收息多重資產基金-台幣NB",
+    "masterId": "a857b673-dfc3-497e-9a4b-15be27f1ee32",
+    "masterName": "中國信託亞太實質收息多重資產基金-台幣NB(本基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "0ce6f00a-b32d-4108-80af-907830c5eb06",
+    "dupName": "匯豐ESG永續多元資產組合基金(台幣月分配息)_N",
+    "masterId": "5f9a94c7-7b75-449f-a35c-c8d4b59709dc",
+    "masterName": "匯豐ESG永續多元資產組合基金(台幣月分配息)_N(本基金有相當比重投資於非投資等級之高風險債券基金且本基金配息來源可能為本金及收益平準金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "0e40ab31-3614-4ef3-8b64-12d3911ca1fc",
+    "dupName": "安聯收益成長多重資產基金-A類型(累積)-新臺幣",
+    "masterId": "263b4e78-a9df-4011-aa0f-8481574e305b",
+    "masterName": "安聯收益成長多重資產基金-A類型(累積)-新臺幣(本基金有相當比重投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 20
+  },
+  {
+    "dupId": "0ffd7aef-d9a6-420a-970f-c26c7884fbdc",
+    "dupName": "瀚亞理財通基金B類型–新台幣",
+    "masterId": "35eeaf4d-3423-4f2b-9892-5b665f623b98",
+    "masterName": "瀚亞理財通基金B類型–新台幣(本基金配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "880fe541-611b-49db-895f-6c72fe1061da",
+    "dupName": "第一金全球不動產證券化基金B",
+    "masterId": "aa827b4a-2276-412b-805b-9a8016e7b993",
+    "masterName": "第一金全球不動產證券化基金B(本基金之配息來源可能為本金或收益平準金)",
+    "datesToBackfill": [],
+    "dupRowCount": 12
+  },
+  {
+    "dupId": "138415e6-df30-4dee-b2d9-e01d18953b31",
+    "dupName": "聯博美國傘型基金之聯博美國多重資產收益基金-AI類型(新台幣)",
+    "masterId": "87df397b-ec80-4bac-8abb-49a45f531a8e",
+    "masterName": "聯博美國傘型基金之聯博美國多重資產收益基金-AI類型(新台幣)(本基金得投資於非投資等級之高風險債券且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 20
+  },
+  {
+    "dupId": "00502326-8398-447f-8cef-57c8778d1d8a",
+    "dupName": "野村環球時機多重資產基金-月配類型新臺幣計價",
+    "masterId": "6bfd6fe3-8fae-4672-a19b-56bd27ee0415",
+    "masterName": "野村環球時機多重資產基金-月配類型新臺幣計價(本基金有相當比重投資於非投資等級之高風險債券且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 20
+  },
+  {
+    "dupId": "6cb92d8e-ffe6-4a67-8091-5c2157b16b48",
+    "dupName": "玉山中國好時平衡基金-新臺幣累積型",
+    "masterId": "766aa463-7ef4-4389-9f1e-18c82ce17165",
+    "masterName": "玉山中國好時平衡基金-新臺幣累積型(本基金有相當比重投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 11
+  },
+  {
+    "dupId": "0657880a-4f7d-4235-a426-b84e1ca90aae",
+    "dupName": "富蘭克林華美特別股收益基金-新台幣B分配型",
+    "masterId": "de838b46-873b-4b8c-a1b1-ebbf24b63cda",
+    "masterName": "富蘭克林華美特別股收益基金-新台幣B分配型(本基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 20
+  },
+  {
+    "dupId": "b34e11ec-c529-401f-9f2f-fd4f8e4a5a57",
+    "dupName": "宏利特別股息收益基金-NB類型(新臺幣)",
+    "masterId": "44b00f0a-ad5e-4ab5-9022-e6dc066a2793",
+    "masterName": "宏利特別股息收益基金-NB類型(新臺幣)(本基金配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "099af38d-08eb-4a92-929d-187e15292ef7",
+    "dupName": "摩根亞太高息平衡基金-季配息型",
+    "masterId": "8c357a85-30fa-4757-b6d1-5ae8bf544d90",
+    "masterName": "摩根亞太高息平衡基金-季配息型(本基金之配息來源可能為本金且並無保證收益及配息)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "375d081b-70ba-41e9-b261-05cc23da47e0",
+    "dupName": "聯博美國傘型基金之聯博美國多重資產收益基金-AD類型(新台幣)",
+    "masterId": "0ceb9dcd-363d-497b-b1d0-31436c387b31",
+    "masterName": "聯博美國傘型基金之聯博美國多重資產收益基金-AD類型(新台幣)(本基金得投資於非投資等級之高風險債券且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 20
+  },
+  {
+    "dupId": "30d5cc68-364e-4a9f-96b7-e130f0c50716",
+    "dupName": "安聯目標收益基金-A類型(累積)-新臺幣",
+    "masterId": "f8ede135-ec73-43bf-bdac-38b294d927ac",
+    "masterName": "安聯目標收益基金-A類型(累積)-新臺幣(本基金主要係投資於高風險非投資等級債券基金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "3a017bed-dce6-4d2a-b5c1-933b395b6988",
+    "dupName": "合庫入息優化多重資產基金-NB類(月配型)台幣",
+    "masterId": "a84dd85a-86b7-4455-a025-84f8fe316f36",
+    "masterName": "合庫入息優化多重資產基金-NB類(月配型)台幣(本基金有相當比重投資於非投資等級之高風險債券且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "407e385d-09be-4107-9010-4a1969077486",
+    "dupName": "富邦長照產業收益不動產證券化基金(新台幣NB)",
+    "masterId": "9345137e-0237-4645-87dd-c030c4ea210d",
+    "masterName": "富邦長照產業收益不動產證券化基金(新台幣NB)(本基金有相當比重得投資於非投資等級之高風險債券且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "477d97d9-d591-48e6-b1c3-2110f5fb35ce",
+    "dupName": "摩根大美國領先收成多重資產基金－累積後收型（新臺幣）",
+    "masterId": "4a8fa9c0-8b4b-4300-9a6c-e2fcc91b2dce",
+    "masterName": "摩根大美國領先收成多重資產基金－累積後收型（新臺幣）(本基金有相當比重投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 20
+  },
+  {
+    "dupId": "510373ab-9b6e-4fe1-a4bb-e40c6243d9e2",
+    "dupName": "貝萊德環球動態趨勢多元資產組合基金-N月配類型(新臺幣)",
+    "masterId": "d574b6f2-3dc1-42fe-ab8c-54efda89fd61",
+    "masterName": "貝萊德環球動態趨勢多元資產組合基金-N月配類型(新臺幣)(基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 20
+  },
+  {
+    "dupId": "52bb6d33-75ee-4a8f-844f-712fe46875b9",
+    "dupName": "富達亞洲總報酬基金I 股累積型新臺幣計價級別",
+    "masterId": "26298c72-dbc4-4a95-8869-af957e455660",
+    "masterName": "富達亞洲總報酬基金I 股累積型新臺幣計價級別(本基金有相當比重投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "131a9918-a0d5-4b11-9b4c-3da7e15ae1bf",
+    "dupName": "中國信託樂齡收益平衡基金-台幣B",
+    "masterId": "ac5614d3-d709-4427-8e39-8a3b3de3d568",
+    "masterName": "中國信託樂齡收益平衡基金-台幣B(本基金有相當比重投資於非投資等級之高風險債券且本基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "022321c0-2875-44bf-b8b0-1b9848f35c76",
+    "dupName": "玉山新興市場企業債券基金-新臺幣累積型",
+    "masterId": "30ac6b37-7b01-49ce-9e9e-9596d38de17a",
+    "masterName": "玉山新興市場企業債券基金-新臺幣累積型(本基金有相當比重投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "052d4a22-6bc3-4e9f-8233-499c7acbdc7b",
+    "dupName": "東方匯理CIO精選保守基金-A2 累積型(新臺幣)",
+    "masterId": "539e9fd5-4e87-421b-adb2-49e33738fc9d",
+    "masterName": "東方匯理CIO精選保守基金-A2 累積型(新臺幣)(本基金有相當比重投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "55bdc0a2-f805-4db1-9982-fd06156fc365",
+    "dupName": "國泰四年到期成熟市場投資等級債券基金-新台幣A(不配息)",
+    "masterId": "cf1995fe-85c2-44fa-ae91-9f328d5197e9",
+    "masterName": "國泰四年到期成熟市場投資等級債券基金-新台幣A(不配息)(本基金有相當比重投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 20
+  },
+  {
+    "dupId": "00af847b-a86d-48a0-b56d-890f46244f3f",
+    "dupName": "合庫AI多重資產基金－A類（累積型）台幣",
+    "masterId": "1c7be920-87fe-427c-b0ce-aa51016ad5a4",
+    "masterName": "合庫AI多重資產基金－A類（累積型）台幣(本基金有相當比重投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "07211498-953d-4728-bbdb-2352b5223a3e",
+    "dupName": "東方匯理全球非投資等級債券基金-ND 月配型(新臺幣)",
+    "masterId": "d8f446e6-6129-40f1-a9ff-1ec415c6aea7",
+    "masterName": "東方匯理全球非投資等級債券基金-ND 月配型(新臺幣)(本基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "509796a1-79fd-45af-80bb-009f177bad86",
+    "dupName": "野村全球金融收益基金-累積N類型新臺幣計價",
+    "masterId": "f2ebf2d5-3a62-4920-ac2f-d51b3cb2b98a",
+    "masterName": "野村全球金融收益基金-累積N類型新臺幣計價(本基金並無保證收益)",
+    "datesToBackfill": [],
+    "dupRowCount": 20
+  },
+  {
+    "dupId": "648e5d07-d97f-4e28-99da-d1b13b863461",
+    "dupName": "第一金美國100大企業債券基金-新臺幣-TISA類型",
+    "masterId": "e3d82ef9-fbe1-4609-9ded-7671433d29d7",
+    "masterName": "第一金美國100大企業債券基金-新臺幣-TISA類型(本基金有一定比重得投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "6ab56de3-fb88-48c9-83eb-59b0ac33b5a8",
+    "dupName": "路博邁優質企業債券基金T月配(新臺幣)",
+    "masterId": "00eadd7d-39ca-4ef9-9400-300a90a01c15",
+    "masterName": "路博邁優質企業債券基金T月配(新臺幣)(本基金有一定比重得投資於非投資等級之高風險債券且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "80c7b516-715f-4637-9139-fc2dcf1e5cd7",
+    "dupName": "國泰美國優質債券基金-新台幣B(配息)",
+    "masterId": "b19f7df9-76a4-48e2-93b7-9e3e5f14327c",
+    "masterName": "國泰美國優質債券基金-新台幣B(配息)(本基金有一定比重得投資於非投資等級之高風險債券且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 20
+  },
+  {
+    "dupId": "320d8357-4343-423c-8166-7ad475ba5a70",
+    "dupName": "安聯四季雙收入息組合基金-R類型(累積)-新臺幣",
+    "masterId": "ff3692d4-1311-4601-94f3-918a9d96b9fb",
+    "masterName": "安聯四季雙收入息組合基金-R類型(累積)-新臺幣(本基金並無保證收益及配息)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "9a515200-2c58-4d6b-a550-4388f66a33c2",
+    "dupName": "聯博多重資產傘型基金之聯博歐洲多重資產基金-AI類型(新台幣)",
+    "masterId": "77dc11bb-92c5-43a1-87a7-c63973b96751",
+    "masterName": "聯博多重資產傘型基金之聯博歐洲多重資產基金-AI類型(新台幣)(本基金得投資於非投資等級之高風險債券且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "0abdd825-f21a-4078-9153-f4d496c12ece",
+    "dupName": "統一全球動態多重資產基金-累積型(新台幣)",
+    "masterId": "a05304eb-f487-40db-8b3e-89cf3a330730",
+    "masterName": "統一全球動態多重資產基金-累積型(新台幣)(基金有相當比重投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "b85fc1f3-02f8-4134-b815-58ffb1b8b408",
+    "dupName": "永豐創新醫療多重資產基金-新台幣月配N類型",
+    "masterId": "af2c5fc9-177f-4078-940f-c8a0f84e261b",
+    "masterName": "永豐創新醫療多重資產基金-新台幣月配N類型(本基金有相當比重投資於非投資等級之高風險債券且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "7173b31d-8944-4981-bc30-dd6ff837589e",
+    "dupName": "富達永續減碳商機多重資產收益基金A股月配型新台幣計價級別",
+    "masterId": "a9c82653-aa99-4a31-9007-3a4c6e597b9b",
+    "masterName": "富達永續減碳商機多重資產收益基金A股月配型新台幣計價級別(本基金有相當比重投資於非投資等級之高風險債券且配息來源可能為本金或收益平準金)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "7cd51e3e-f5d3-4865-888d-9e543f347e0f",
+    "dupName": "第一金美國100大企業債券基金-累積型-新臺幣-N",
+    "masterId": "08078582-f500-46ec-b4ec-4f9b51733c6a",
+    "masterName": "第一金美國100大企業債券基金-累積型-新臺幣-N(本基金有一定比重得投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "6b2bd67e-5e37-40d2-b9fe-c65cafa71020",
+    "dupName": "東方匯理全球投資等級綠色債券基金-AD 月配型(新臺幣)",
+    "masterId": "fc9c60a2-a05a-47a7-a09d-005dd62448a2",
+    "masterName": "東方匯理全球投資等級綠色債券基金-AD 月配型(新臺幣)(本基金有一定比重得投資於非投資等級之高風險債券且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "6bdad8a0-31fa-4602-8609-a1b8b6e233f8",
+    "dupName": "瀚亞亞洲科技資本家股票基金S - 新台幣",
+    "masterId": "2627d7ac-40f7-491a-9a6d-588417164d80",
+    "masterName": "瀚亞亞洲科技資本家股票基金S - 新台幣(本基金配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "7079066c-8d9b-4c28-a0fa-4488d7a98910",
+    "dupName": "中國信託樂齡收益平衡基金-台幣NB",
+    "masterId": "954e7729-1875-4590-8bfa-f7ea7df8170e",
+    "masterName": "中國信託樂齡收益平衡基金-台幣NB(本基金有相當比重投資於非投資等級之高風險債券且本基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "7158b22d-9d70-40c2-bd3f-69fadc00e71b",
+    "dupName": "玉山四到六年機動到期新興金融基礎建設債券基金-新臺幣累積型",
+    "masterId": "be58b826-0b7b-4b11-8922-0e018faf1bcd",
+    "masterName": "玉山四到六年機動到期新興金融基礎建設債券基金-新臺幣累積型(本基金有相當比重投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "787a45be-bddf-40e9-8d5d-b12f2d951bad",
+    "dupName": "中國信託 ESG 碳商機多重資產基金-臺幣B",
+    "masterId": "b789828e-acc1-44a9-8f97-37b81ee35c21",
+    "masterName": "中國信託 ESG 碳商機多重資產基金-臺幣B(本基金有相當比重投資於非投資等級之高風險債券且本基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "7955d687-3e51-4d0c-b3e3-4c4b7ac1f5b7",
+    "dupName": "路博邁ESG新興市場債券基金T月配(新臺幣)",
+    "masterId": "2d9929df-4b02-4639-ba06-1ff7620696e7",
+    "masterName": "路博邁ESG新興市場債券基金T月配(新臺幣)(本基金有相當比重投資於非投資等級之高風險債券且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "f513e6d4-278b-46e9-aab3-2f3ea2e66c6a",
+    "dupName": "安聯四季回報債券組合基金-A類型(累積)-新臺幣",
+    "masterId": "32a978fe-a995-406a-bfd4-94ffd2ff1ef6",
+    "masterName": "安聯四季回報債券組合基金-A類型(累積)-新臺幣(本基金有相當比重之投資包含高風險非投資等級債券基金)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "7c76a447-1380-4c89-ae73-b8de6068717e",
+    "dupName": "東方匯理先進醫療科技多重資產基金-AD 月配型(新臺幣)",
+    "masterId": "84a96422-3d6c-496a-b23e-bf5f76b3239c",
+    "masterName": "東方匯理先進醫療科技多重資產基金-AD 月配型(新臺幣)(本基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "7cbffebf-02c0-414e-83fd-0dd1554b3248",
+    "dupName": "聯博多重資產傘型基金之聯博歐洲多重資產基金-AD類型(新台幣)",
+    "masterId": "db3735b7-c623-486b-9456-dd6f709615b0",
+    "masterName": "聯博多重資產傘型基金之聯博歐洲多重資產基金-AD類型(新台幣)(本基金得投資於非投資等級之高風險債券且配息來源可能為本金及收益平準金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "7d82365b-7826-4cb5-8090-0072fb759970",
+    "dupName": "玉山中國好時平衡基金-新臺幣配息型",
+    "masterId": "6cdbc0fe-3016-4d7d-b2f3-d2b1738c5c43",
+    "masterName": "玉山中國好時平衡基金-新臺幣配息型(本基金有相當比重投資於非投資等級之高風險債券且基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 11
+  },
+  {
+    "dupId": "7e51c4db-5f09-4d53-80b7-b21d9b200b3f",
+    "dupName": "復華美元非投資等級債券指數基金-新臺幣B",
+    "masterId": "c8ecc243-47ab-4e10-82ff-48b5ebe0791f",
+    "masterName": "復華美元非投資等級債券指數基金-新臺幣B(基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 20
+  },
+  {
+    "dupId": "48bd3c0a-6daa-439f-990e-98b4dbff27a6",
+    "dupName": "聯邦日本收益成長多重資產基金-B配息型(新臺幣)",
+    "masterId": "5699781c-bb73-44c2-9cc2-4b8b344ef68a",
+    "masterName": "聯邦日本收益成長多重資產基金-B配息型(新臺幣)(本基金配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 20
+  },
+  {
+    "dupId": "10583bd5-654d-4b4f-a3e1-a58e61c2b88a",
+    "dupName": "東方匯理CIO精選增長基金-AD 月配型(新臺幣)",
+    "masterId": "afdc1aff-3896-471a-8c77-3734fd678626",
+    "masterName": "東方匯理CIO精選增長基金-AD 月配型(新臺幣)(本基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "c681ddd9-b80f-495c-b949-984c98f99160",
+    "dupName": "凱基未來世代關鍵收息多重資產基金-新臺幣B(月配)",
+    "masterId": "ea1f4762-cec5-4d9e-8e60-7fec16edb62b",
+    "masterName": "凱基未來世代關鍵收息多重資產基金-新臺幣B(月配)(本基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "f91baeb0-a443-44ea-ae5d-34249644ed0e",
+    "dupName": "台新ESG新興市場債券基金(後收累積型)－新臺幣",
+    "masterId": "702db40b-a9ba-4f87-8dba-8fd64e40e806",
+    "masterName": "台新ESG新興市場債券基金(後收累積型)－新臺幣(本基金有相當比重投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 23
+  },
+  {
+    "dupId": "d08a65f0-ac7a-478f-82d4-8c86c65fa074",
+    "dupName": "東方匯理CIO精選均衡基金-N2 累積型(新臺幣)",
+    "masterId": "aaac024c-2ae7-4109-8881-dd4682aad9e6",
+    "masterName": "東方匯理CIO精選均衡基金-N2 累積型(新臺幣)(本基金有相當比重投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 23
+  },
+  {
+    "dupId": "107c2682-a1c7-49f6-8ad7-70dd951642ba",
+    "dupName": "柏瑞新興亞太策略債券基金-Ns類型",
+    "masterId": "2446b92c-0364-423f-b710-c640304c2e24",
+    "masterName": "柏瑞新興亞太策略債券基金-Ns類型(本基金有相當比重投資於非投資等級之高風險債券且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "20343415-ca6a-41e2-b8ba-596db5387e0b",
+    "dupName": "安聯四季雙收入息組合基金-B類型(月配息)-新臺幣",
+    "masterId": "807a4fdd-830a-46b1-8722-27b4bdbb965c",
+    "masterName": "安聯四季雙收入息組合基金-B類型(月配息)-新臺幣(本基金之配息來源可能為本金且無保證收益及配息)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "377bd5f1-7024-4c03-960c-00a9e00a30a1",
+    "dupName": "宏利實質多重資產基金NA類型(新臺幣)",
+    "masterId": "6948ccb5-077a-40c6-9821-369230720f97",
+    "masterName": "宏利實質多重資產基金NA類型(新臺幣)(本基金有相當比重投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "5e00c298-b024-4a0e-80ca-e4bde3b4f07d",
+    "dupName": "瀚亞環球智慧數據股息基金 B類型 - 新台幣",
+    "masterId": "911bdf26-0e6e-42bf-a418-ff7275ca8d2c",
+    "masterName": "瀚亞環球智慧數據股息基金 B類型 - 新台幣(本基金配息來源可能為本金且基金並無保證收益及配息)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "41ef7b2d-3702-43cc-ab25-497b9c3eba4f",
+    "dupName": "中國信託亞太實質收息多重資產基金-台幣B",
+    "masterId": "8a3193f9-41af-4a07-80b1-877489068f27",
+    "masterName": "中國信託亞太實質收息多重資產基金-台幣B(本基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "45830b40-5e56-4c6e-92cd-096997006846",
+    "dupName": "富達亞洲總報酬基金A股累積型新臺幣計價級別",
+    "masterId": "cd77bd4a-b3ed-4d48-a5d6-6c2bd5421ea9",
+    "masterName": "富達亞洲總報酬基金A股累積型新臺幣計價級別(本基金有相當比重投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "11a5d34e-40c5-4b4f-8060-512656b13b05",
+    "dupName": "東方匯理實質收息多重資產基金-ND 月配型(新臺幣)",
+    "masterId": "ab360e26-e641-45d0-971b-3f20e55729ad",
+    "masterName": "東方匯理實質收息多重資產基金-ND 月配型(新臺幣)(本基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "6ba515b6-aba6-45a0-9cda-96c68b368948",
+    "dupName": "聯博收益傘型基金之聯博多元資產收益組合基金-N類型(新台幣)",
+    "masterId": "dcfc1d25-0383-44ed-94d9-792a9d415af6",
+    "masterName": "聯博收益傘型基金之聯博多元資產收益組合基金-N類型(新台幣)(本基金得投資於非投資等級之高風險債券基金且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "164fe104-0567-4e70-9164-1bbc5fde199f",
+    "dupName": "中國信託趨勢領袖多重資產基金-臺幣B",
+    "masterId": "bde45351-2b9a-4a75-be73-224e3b699e51",
+    "masterName": "中國信託趨勢領袖多重資產基金-臺幣B(本基金有相當比重投資於非投資等級之高風險債券且基金配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "18928ef5-ef17-4b61-9841-baafcad1623f",
+    "dupName": "元大全球股票入息基金-新台幣B類型配息",
+    "masterId": "0b1b4405-595b-4b8b-867d-33e144e5d19a",
+    "masterName": "元大全球股票入息基金-新台幣B類型配息(本基金之配息來源可能為本金且並無保證收益及配息)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "8ae1cd77-69c4-4bea-b1ca-0550f35d6ea5",
+    "dupName": "安聯特別收益多重資產基金- HN類型(月配息)-新臺幣(避險)",
+    "masterId": "c8961b8d-19c9-419e-843d-68dfd30b5964",
+    "masterName": "安聯特別收益多重資產基金- HN類型(月配息)-新臺幣(避險)(本基金有相當比重投資於非投資等級之高風險債券且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 20
+  },
+  {
+    "dupId": "e09cd095-8585-42bf-b586-ace2cb153be0",
+    "dupName": "野村策略轉機多重資產基金-月配類型新臺幣計價",
+    "masterId": "b521a6ee-c009-4309-a7df-d68b16b12923",
+    "masterName": "野村策略轉機多重資產基金-月配類型新臺幣計價(本基金有相當比重投資於非投資等級之高風險債券且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "91dc2232-6a25-4943-bb13-7a0a254a9423",
+    "dupName": "合庫樂活安養ESG穩健成長組合基金B類型(新台幣)",
+    "masterId": "d82ab23c-1d23-4fdb-84c1-8948dc4cd86c",
+    "masterName": "合庫樂活安養ESG穩健成長組合基金B類型(新台幣)(本基金有相當比重投資於高風險非投資等級債券基金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "930d2174-576f-4b42-b415-bcddfa54e3f5",
+    "dupName": "聯邦高息策略多重資產基金-ND配息型(新臺幣)",
+    "masterId": "f6ebbc09-14aa-44af-9da9-9234a17c7deb",
+    "masterName": "聯邦高息策略多重資產基金-ND配息型(新臺幣)((本基金有相當比重投資於非投資等級之高風險債券且配息來源可能為本金))",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "93a73c4d-f2b0-457a-b460-54a88e5ad5e5",
+    "dupName": "兆豐收益增長多重資產基金-新台幣-後收累積型",
+    "masterId": "09dad965-6e57-4b6a-989e-ddaa44b25fb8",
+    "masterName": "兆豐收益增長多重資產基金-新台幣-後收累積型(本基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 20
+  },
+  {
+    "dupId": "962aed48-1f86-4933-920b-bcb9c23aa85d",
+    "dupName": "元大全球股票入息基金-新台幣A類型不配息",
+    "masterId": "669a7103-f694-4786-be18-339d105f79c2",
+    "masterName": "元大全球股票入息基金-新台幣A類型不配息(本基金之配息來源可能為本金且並無保證收益及配息)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "18d20f65-2c13-48a6-8146-2a0e9585dd41",
+    "dupName": "瀚亞多重收益優化組合基金A類型-新臺幣",
+    "masterId": "0e5dd877-54bf-4e92-b2cb-8b5ae0cb0b4b",
+    "masterName": "瀚亞多重收益優化組合基金A類型-新臺幣(本基金得投資於非投資等級之高風險債券基金)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "1ee84b16-4d12-4071-8f13-19f14cd57c65",
+    "dupName": "台新北美收益資產證券化基金(後收月配息型)—新臺幣",
+    "masterId": "87daa528-8fef-42a4-99f1-0f01ff16cd4f",
+    "masterName": "台新北美收益資產證券化基金(後收月配息型)—新臺幣(本基金配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "9890e26f-f6fc-4a4c-a217-b649f72b72c3",
+    "dupName": "野村動態配置多重資產基金-月配類型新臺幣計價",
+    "masterId": "da03338e-d473-4946-bda5-2592f1ceda6b",
+    "masterName": "野村動態配置多重資產基金-月配類型新臺幣計價(本基金有相當比重投資於非投資等級之高風險債券且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "297ff250-2478-460a-92a0-1ace2af0efa6",
+    "dupName": "富邦雙核心戰略多重資產基金-NA類型(新台幣)",
+    "masterId": "1716b52b-25b8-4822-81fd-20f7067161f8",
+    "masterName": "富邦雙核心戰略多重資產基金-NA類型(新台幣)(本基金有相當比重投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 20
+  },
+  {
+    "dupId": "9b291622-20de-4ba1-a5ae-6ce87849e4ef",
+    "dupName": "富邦長照產業收益不動產證券化基金(新台幣NA)",
+    "masterId": "f19365d8-96f4-495a-b97f-289134f080b1",
+    "masterName": "富邦長照產業收益不動產證券化基金(新台幣NA)(本基金有相當比重得投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "44cd7a1e-a65a-4627-a247-fbd8cfa77ab1",
+    "dupName": "宏利中國離岸債券基金-B類型(新臺幣)",
+    "masterId": "d29ce6ec-1c2e-47e8-8676-7fb75d83148f",
+    "masterName": "宏利中國離岸債券基金-B類型(新臺幣)(本基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "47853753-19cc-4e36-a1ff-e3503ef6fc93",
+    "dupName": "瀚亞精選傘型基金之債券精選組合基金B-新台幣",
+    "masterId": "f8886e51-2af6-41ad-8901-16fa145423d9",
+    "masterName": "瀚亞精選傘型基金之債券精選組合基金B-新台幣(本子基金配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "9c6e30f5-03de-4796-86dc-4b136e671b74",
+    "dupName": "東方匯理美元核心收益債券基金-A2 累積型(新臺幣)",
+    "masterId": "825b89c5-c769-4fc6-9184-f15fd4c6443f",
+    "masterName": "東方匯理美元核心收益債券基金-A2 累積型(新臺幣)(本基金有一定比重得投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "6f92191d-b792-4fbf-a2af-02a1d2b555be",
+    "dupName": "富蘭克林華美多重資產收益基金-新台幣NA累積型",
+    "masterId": "544f69d3-c64c-4d58-bf14-22577ac7e8b5",
+    "masterName": "富蘭克林華美多重資產收益基金-新台幣NA累積型(本基金有相當比重投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "a89a56e5-ab70-427e-98cf-11ed529527f3",
+    "dupName": "國泰亞洲非投資等級債券基金-新台幣A(不配息)",
+    "masterId": "297b6d05-894b-4ccf-9726-721e9ddae77e",
+    "masterName": "國泰亞洲非投資等級債券基金-新台幣A(不配息)(本基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 20
+  },
+  {
+    "dupId": "e4b4e9ba-fc1f-4170-b636-28c8f94381d3",
+    "dupName": "富邦亞洲非投資等級債券基金(新台幣NB)",
+    "masterId": "b9fda90d-ec6a-4419-9cf4-e142d9b3dd25",
+    "masterName": "富邦亞洲非投資等級債券基金(新台幣NB)(本基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "7d154ebd-75f8-45b6-9f4e-6627d1e7a9a1",
+    "dupName": "聯邦民生基礎建設股票入息基金-NA類型(新臺幣)",
+    "masterId": "4d58f157-bad0-4614-a2f1-6cb02dd73fee",
+    "masterName": "聯邦民生基礎建設股票入息基金-NA類型(新臺幣)((本基金配息來源可能為本金))",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "b35bd778-9e0b-4608-b4ac-09bff78e2310",
+    "dupName": "安聯四季豐收債券組合基金-N類型(月配息)-新臺幣",
+    "masterId": "f588485f-b062-46a9-ac3c-d0f964728f06",
+    "masterName": "安聯四季豐收債券組合基金-N類型(月配息)-新臺幣(本基金有一定比例之投資包含高風險非投資等級債券基金且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "b4e8fdaf-e19e-4a56-a1f5-e374a28e979c",
+    "dupName": "玉山四到六年機動到期新興金融基礎建設債券基金-新臺幣季配型",
+    "masterId": "50f89006-d617-4e38-93ee-e446ef128ae9",
+    "masterName": "玉山四到六年機動到期新興金融基礎建設債券基金-新臺幣季配型(本基金有相當比重投資於非投資等級之高風險債券且基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "b7160123-41b1-4fb3-8a56-470ae0f9f96f",
+    "dupName": "瀚亞精選傘型基金之債券精選組合基金S-新台幣",
+    "masterId": "2a5c2069-3e67-4567-8f27-8a5d751af80f",
+    "masterName": "瀚亞精選傘型基金之債券精選組合基金S-新台幣(本子基金配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "87c90d68-d854-42e1-a513-967585f1f82b",
+    "dupName": "東方匯理全球淨零碳排企業債券基金-A2 累積型(新臺幣)",
+    "masterId": "b392ebf3-671e-4a0e-afb0-b731e15cc056",
+    "masterName": "東方匯理全球淨零碳排企業債券基金-A2 累積型(新臺幣)(本基金有一定比重得投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "49f3dc1c-b409-404b-b9a3-b2796501f6f4",
+    "dupName": "宏利亞洲收益成長多重資產基金NA類型(新臺幣)",
+    "masterId": "0ebebb7b-0afd-4cc2-8bb9-1d850a748bb6",
+    "masterName": "宏利亞洲收益成長多重資產基金NA類型(新臺幣)(本基金有相當比重投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "1e73f1f1-255b-40d6-9eb4-76bcb1576837",
+    "dupName": "瀚亞策略印度傘型基金之印度策略收益平衡基金A類型新台幣",
+    "masterId": "763fef61-c79a-4b1a-9119-e05c219de781",
+    "masterName": "瀚亞策略印度傘型基金之印度策略收益平衡基金A類型新台幣(本子基金有相當比重投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 20
+  },
+  {
+    "dupId": "248d1cbb-8f08-4686-b8c3-cbf559b73399",
+    "dupName": "柏瑞新興亞太策略債券基金-N9類型(台幣)",
+    "masterId": "ebdf82bd-7604-4c6e-b2f4-659bbd628ac9",
+    "masterName": "柏瑞新興亞太策略債券基金-N9類型(台幣)(本基金有相當比重投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "7cea0f5f-369f-422e-ae09-9a80336f9b41",
+    "dupName": "玉山全球生態友善ESG多重資產基金-新臺幣累積型",
+    "masterId": "ad052713-4d04-41dd-96c9-8ae7acb8cc61",
+    "masterName": "玉山全球生態友善ESG多重資產基金-新臺幣累積型(本基金有相當比重投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "715f1334-ece6-4051-9fc2-83e6bfbd6ac0",
+    "dupName": "兆豐收益增長多重資產基金-新台幣-累積型",
+    "masterId": "bc06b317-ac68-4e4d-99a2-fb48aa8e89eb",
+    "masterName": "兆豐收益增長多重資產基金-新台幣-累積型(本基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 20
+  },
+  {
+    "dupId": "5b58e19a-1e17-40b7-82f9-6a3fc51b8448",
+    "dupName": "宏利全球非投資等級債券基金NA類型(新臺幣)",
+    "masterId": "bbe59802-fa69-4a26-b4c2-3ad6691a03c3",
+    "masterName": "宏利全球非投資等級債券基金NA類型(新臺幣)(本基金主要投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "8d4cbfac-9e54-4dc3-bd28-eb614d750771",
+    "dupName": "大華銀七年到期新興市場債券基金-TWD B",
+    "masterId": "b45535e6-683c-4022-9323-8ada52dc2601",
+    "masterName": "大華銀七年到期新興市場債券基金-TWD B(本基金有相當比重投資於非投資等級之高風險債券且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "86d39d2b-f756-4507-a5f6-64adabfd86a5",
+    "dupName": "野村全天候組合基金-月配類型新臺幣計價",
+    "masterId": "fd7c0f07-4cf0-4e6a-baed-779a18df80fe",
+    "masterName": "野村全天候組合基金-月配類型新臺幣計價(本基金有相當比重投資於非投資等級之高風險債券基金且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "a6857c4e-7738-4120-9883-6cb9ab71f489",
+    "dupName": "柏瑞ESG新興市場企業策略債券基金-N類型(台幣)",
+    "masterId": "7d9bcdb1-4fb3-44b6-b1a2-02c9d88a877b",
+    "masterName": "柏瑞ESG新興市場企業策略債券基金-N類型(台幣)(本基金有相當比重投資於非投資等級之高風險債券且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "5ecafc00-1811-475f-8e9e-939099c480c7",
+    "dupName": "匯豐資源豐富國家收益基金-台幣不配息N類型",
+    "masterId": "b564c899-b9f4-4ec9-91e2-b0478eb40049",
+    "masterName": "匯豐資源豐富國家收益基金-台幣不配息N類型(本基金有一定比重投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "67231a2e-1278-4142-9c06-b26f682032fe",
+    "dupName": "野村亞太複合非投資等級債券基金-月配N類型新臺幣計價",
+    "masterId": "6c8b11f9-75be-4876-8c89-f1729e9cc3a4",
+    "masterName": "野村亞太複合非投資等級債券基金-月配N類型新臺幣計價(本基金配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "313d57ad-105f-49de-9420-e46b641ce565",
+    "dupName": "大華銀四至六年機動到期新興市場優質主權債券基金-TWD A",
+    "masterId": "53785a15-c6c0-40ed-bd2e-d022502bbdf2",
+    "masterName": "大華銀四至六年機動到期新興市場優質主權債券基金-TWD A(本子基金有相當比重投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 1
+  },
+  {
+    "dupId": "f2692298-8c8f-45d1-adc8-3793ef197eb5",
+    "dupName": "富邦亞洲非投資等級債券基金(新台幣B)",
+    "masterId": "bf352349-67e6-45cf-ab75-d75af4e4337e",
+    "masterName": "富邦亞洲非投資等級債券基金(新台幣B)(本基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "f3595c8f-cad3-4d96-a520-1e807329f855",
+    "dupName": "宏利亞太入息債券基金-B類型(新臺幣)",
+    "masterId": "4385a581-187a-4916-baec-5aae4af3fe70",
+    "masterName": "宏利亞太入息債券基金-B類型(新臺幣)(本基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "44d4b239-0302-473d-b5a4-5ba552983726",
+    "dupName": "路博邁收益成長多重資產基金T累積(新臺幣)",
+    "masterId": "a9a60f42-a18c-4e46-9f68-c8b43894d2cb",
+    "masterName": "路博邁收益成長多重資產基金T累積(新臺幣)(本基金得投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "473c535c-ece1-4666-bae0-c64607ee4294",
+    "dupName": "台新美國策略時機非投資等級債券基金(月配)－新臺幣",
+    "masterId": "a109f233-1854-4958-bb56-f03b96938b81",
+    "masterName": "台新美國策略時機非投資等級債券基金(月配)－新臺幣(本基金配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 20
+  },
+  {
+    "dupId": "f5d82178-6e73-4784-983d-0e1765758235",
+    "dupName": "合庫標普利變特別股收益指數基金B(TWD配息)",
+    "masterId": "e055140a-86fb-4df2-a783-2667628d9a02",
+    "masterName": "合庫標普利變特別股收益指數基金B(TWD配息)(本基金之配息可能涉及本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "f71e10c3-b788-4df4-89b9-66762e8634e8",
+    "dupName": "東方匯理創新趨勢多重資產基金-ND 月配型(新臺幣)",
+    "masterId": "aee68ede-14ab-4d0c-8506-24a8f1f27375",
+    "masterName": "東方匯理創新趨勢多重資產基金-ND 月配型(新臺幣)(本基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "f7a6fcb2-b580-49ab-8b21-462d852d541d",
+    "dupName": "聯邦永騰亞洲非投資等級債券基金-B類型(新臺幣)",
+    "masterId": "870006dc-e4a5-445e-b4a8-20b00af4b213",
+    "masterName": "聯邦永騰亞洲非投資等級債券基金-B類型(新臺幣)((本基金之配息來源可能為本金))",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "65e9c689-efaa-4472-8172-cc37c5907916",
+    "dupName": "第一金全球非投資等級債券基金-配息型-新臺幣-N",
+    "masterId": "9f095f3f-6e45-4177-a7e5-ff02ca47eff8",
+    "masterName": "第一金全球非投資等級債券基金-配息型-新臺幣-N(本基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "670f3e9f-6c15-48e3-a84a-19ba07eaac67",
+    "dupName": "第一金四至六年機動到期全球富裕國家投資級債券基金-累積型-新臺幣",
+    "masterId": "cdd96723-74a3-48fa-a7ff-8950a5f8f9f8",
+    "masterName": "第一金四至六年機動到期全球富裕國家投資級債券基金-累積型-新臺幣(本基金有一定比重得投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "fd08ed49-a983-40d4-8318-263d3e64f4e1",
+    "dupName": "野村全球短期收益基金-新臺幣計價",
+    "masterId": "4dcda188-6d80-4714-98d4-b1aa776e7e84",
+    "masterName": "野村全球短期收益基金-新臺幣計價(本基金並無保證收益)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "84452a1b-e153-4135-809b-52984d037456",
+    "dupName": "安聯AI收益成長多重資產基金-HB類型(月配息)-新臺幣(避險)",
+    "masterId": "5a06cefe-20fb-429d-b140-95008a7baa70",
+    "masterName": "安聯AI收益成長多重資產基金-HB類型(月配息)-新臺幣(避險)(本基金有相當比重投資於非投資等級之高風險債券且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "7d71e8df-cc92-486d-a3fe-ce96099a72ed",
+    "dupName": "元大台灣高股息優質龍頭基金-新台幣R類型",
+    "masterId": "7d906f14-4afc-4b92-95ab-07519b39f21f",
+    "masterName": "元大台灣高股息優質龍頭基金-新台幣R類型(本基金之配息來源可能為收益平準金且並無保證收益及配息)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "32d6ad2d-1359-42cf-bc9c-55b277866992",
+    "dupName": "瑞銀精選債券收益組合基金 (台幣) A 類型 (累積)",
+    "masterId": "9f752e9b-5853-4dd6-8fae-1fb29259f06b",
+    "masterName": "瑞銀精選債券收益組合基金 (台幣) A 類型 (累積)(本基金有一定比重得投資於非投資等級之高風險債券基金)",
+    "datesToBackfill": [],
+    "dupRowCount": 20
+  },
+  {
+    "dupId": "7849eef3-03c9-448b-8f7d-c5b62728ab7e",
+    "dupName": "野村台灣高股息基金-S類型",
+    "masterId": "5579216c-06d2-41b2-bafd-16a011f1d4c9",
+    "masterName": "野村台灣高股息基金-S類型(本基金並無保證收益)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "4a90a446-bb01-4b2c-844d-c4e4a52208f0",
+    "dupName": "復華台灣科技高股息基金A類型",
+    "masterId": "2953d410-5d85-4ceb-afda-2c20465deb5d",
+    "masterName": "復華台灣科技高股息基金A類型(本基金並無保證收益及配息)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "eca291f2-8014-4c40-8bf7-1ad6d5d62e0b",
+    "dupName": "東方匯理美元核心收益債券基金-ND 月配型(新臺幣)",
+    "masterId": "652419f9-3fcd-4bef-a1f8-f4bbc93cd0f5",
+    "masterName": "東方匯理美元核心收益債券基金-ND 月配型(新臺幣)(本基金有一定比重得投資於非投資等級之高風險債券且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "ec72a092-7566-4153-91b9-0fe7edb1b7a1",
+    "dupName": "玉山金平衡基金-R級別",
+    "masterId": "3ab81785-b947-469f-b1e3-79255ddd7977",
+    "masterName": "玉山金平衡基金-R級別(本基金有相當比重投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 23
+  },
+  {
+    "dupId": "1f952d6b-f49f-4fd5-b897-3cc6cf54efed",
+    "dupName": "國泰亞太入息平衡基金-新台幣B(配息)",
+    "masterId": "66e19910-0b14-434c-a9a1-4018314d2192",
+    "masterName": "國泰亞太入息平衡基金-新台幣B(配息)(本基金有相當比重投資於非投資等級之高風險債券且基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 20
+  },
+  {
+    "dupId": "77863ee7-e399-406a-984d-9eb12bbc1826",
+    "dupName": "國泰亞太入息平衡基金-新台幣A(不配息)",
+    "masterId": "6c7ad86c-e41a-42cd-a1cb-f06475d9603b",
+    "masterName": "國泰亞太入息平衡基金-新台幣A(不配息)(本基金有相當比重投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 20
+  },
+  {
+    "dupId": "eda31c62-cae6-42f0-a365-3e90bd3ea74b",
+    "dupName": "景順2029到期精選新興債券基金年配型新台幣",
+    "masterId": "e8752425-57bf-4b87-92bd-3271a336b866",
+    "masterName": "景順2029到期精選新興債券基金年配型新台幣(本基金有相當比重投資於非投資等級之高風險債券，且基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "914fd18a-f222-4cf5-b727-c24761e00fc2",
+    "dupName": "安聯AI收益成長多重資產基金-HA類型(累積)-新臺幣(避險)",
+    "masterId": "991441ba-b668-4d29-b733-c83de3925f6e",
+    "masterName": "安聯AI收益成長多重資產基金-HA類型(累積)-新臺幣(避險)(本基金有相當比重投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "4cc22058-4337-49a4-b332-bf1d01ad23e0",
+    "dupName": "富蘭克林華美亞太平衡基金-新台幣(累積型)",
+    "masterId": "c84ad0e4-4809-4469-bc5f-05f188edeceb",
+    "masterName": "富蘭克林華美亞太平衡基金-新台幣(累積型)(本基金有相當比重投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "669d1434-e46b-457f-b444-f3337428a911",
+    "dupName": "野村全球高股息基金-S類型新臺幣計價",
+    "masterId": "2ae74808-d939-462c-a479-bb3697e802cc",
+    "masterName": "野村全球高股息基金-S類型新臺幣計價(本基金並無保證收益)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "88bdaddb-4518-4ff1-9b10-354294514f6a",
+    "dupName": "野村全球高股息基金季配型新臺幣計價",
+    "masterId": "8b37554f-aaaa-416a-90a3-71a28a2d62c4",
+    "masterName": "野村全球高股息基金季配型新臺幣計價(本基金之配息來源可能為本金且並無保證收益及配息)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "d5b50f6f-d121-4364-8879-3e8bd5a64316",
+    "dupName": "富邦AI智能新趨勢多重資產型基金-N類型(新台幣)",
+    "masterId": "47d4d839-fd4c-4d05-b988-0cf3f8d9d7c3",
+    "masterName": "富邦AI智能新趨勢多重資產型基金-N類型(新台幣)(本基金有相當比重投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "515f5f02-badb-4f3f-820b-6dff0be23ea0",
+    "dupName": "華南永昌精選非投資等級債券基金(B類新台幣)",
+    "masterId": "5c70c5fc-35d9-4d2c-a75b-f260e8e97e70",
+    "masterName": "華南永昌精選非投資等級債券基金(B類新台幣)(本基金主要投資於非投資等級之高風險債券且本基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 20
+  },
+  {
+    "dupId": "820edc34-588e-4fc4-a1d4-d4be9fda1639",
+    "dupName": "施羅德台美雙利多重資產基金(新台幣)－NB配息型",
+    "masterId": "c395cffa-e89b-4450-8bcb-b6a402d324c7",
+    "masterName": "施羅德台美雙利多重資產基金(新台幣)－NB配息型(本基金有相當比重投資於非投資等級之高風險債券且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "6e953970-b5db-442e-8f72-5a2a9c146719",
+    "dupName": "野村全球科技多重資產基金-月配N類型新臺幣",
+    "masterId": "90a28f9e-7b33-4f75-b303-733a89a2930d",
+    "masterName": "野村全球科技多重資產基金-月配N類型新臺幣(本基金有相當比重投資於非投資等級之高風險債券且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "7d0b94b1-f6ab-490c-b23e-f6139a3c95a8",
+    "dupName": "野村全球科技多重資產基金-累積N類型新臺幣",
+    "masterId": "04e05f62-a23d-41b8-9040-75f6573a19f7",
+    "masterName": "野村全球科技多重資產基金-累積N類型新臺幣(本基金有相當比重投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "8d0e3cd7-f929-4ac7-a999-953b48d39b05",
+    "dupName": "元大亞太優質高股息100指數基金-新台幣A類型不配息",
+    "masterId": "76a06c8f-2c1d-4017-83d2-dad77b265421",
+    "masterName": "元大亞太優質高股息100指數基金-新台幣A類型不配息(基金之收益分配由經理公司得依收益之情況自行決定當季配息型受益權單位配息與否及分配之金額，故每季分配之金額並非一定相同且並無保證收益及配息)",
+    "datesToBackfill": [],
+    "dupRowCount": 20
+  },
+  {
+    "dupId": "537b871c-9c00-4986-be2a-bc98dead0d2f",
+    "dupName": "野村亞太複合非投資等級債券基金-月配型新臺幣計價",
+    "masterId": "3e92ef1c-d042-42ae-abbf-7f90667dd65f",
+    "masterName": "野村亞太複合非投資等級債券基金-月配型新臺幣計價(本基金配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "58f7d1f1-5254-4c06-9cfa-36a5022bc5f6",
+    "dupName": "野村全球科技多重資產基金-月配類型新臺幣",
+    "masterId": "9e7753a2-fe3d-41f4-870a-9260f85aaf07",
+    "masterName": "野村全球科技多重資產基金-月配類型新臺幣(本基金有相當比重投資於非投資等級之高風險債券且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "4c81c31a-a6df-48a3-8ed7-2c50308c8f81",
+    "dupName": "富蘭克林華美多重資產收益基金-新台幣NB分配型",
+    "masterId": "e1d5a5af-3b8f-4a65-a89d-fd31655236b5",
+    "masterName": "富蘭克林華美多重資產收益基金-新台幣NB分配型(本基金有相當比重投資於非投資等級之高風險債券且基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "6667574f-669a-4037-9d46-2c451e6c0eae",
+    "dupName": "富邦全球抗暖化基金",
+    "masterId": "1db501b5-3a31-4ee2-80dd-8ad86a1ddd46",
+    "masterName": "富邦全球抗暖化基金(本基金非屬環境、社會及治理相關主題基金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "678125f3-a9c4-494b-937a-faa153065e87",
+    "dupName": "合庫全球醫療照護產業多重資產收益基金B(TWD配息)",
+    "masterId": "5bfba777-972d-4dd0-9f9c-e12d6b15949e",
+    "masterName": "合庫全球醫療照護產業多重資產收益基金B(TWD配息)(本基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "8f402bdb-1a40-4a9d-aebd-4e1c72ba1c45",
+    "dupName": "富邦台美雙星多重資產基金-NA類型(新台幣)",
+    "masterId": "237720b1-5808-434b-8cbb-beaef3902d57",
+    "masterName": "富邦台美雙星多重資產基金-NA類型(新台幣)(本基金有相當比重投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 20
+  },
+  {
+    "dupId": "68631992-6bec-4e6a-ace0-720ed340f2e7",
+    "dupName": "摩根亞太高息平衡基金-累積型",
+    "masterId": "6e42afe7-3781-40f9-8943-5b58969dd51c",
+    "masterName": "摩根亞太高息平衡基金-累積型(本基金並無保證收益及配息)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "26861407-62b8-41b7-bc10-11fd4972d15d",
+    "dupName": "路博邁全球策略收益債券基金N月配(新臺幣)",
+    "masterId": "82aa2cde-8c3e-4512-9e1c-eabbf4f3d9fb",
+    "masterName": "路博邁全球策略收益債券基金N月配(新臺幣)(本基金有一定比重得投資於非投資等級之高風險債券且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "9efe837c-d4b3-444d-9399-236fa68606a0",
+    "dupName": "野村全球金融收益基金-累積類型新臺幣計價",
+    "masterId": "fa6fa155-f561-4652-92fd-303d8cebf3bc",
+    "masterName": "野村全球金融收益基金-累積類型新臺幣計價(本基金並無保證收益)",
+    "datesToBackfill": [],
+    "dupRowCount": 20
+  },
+  {
+    "dupId": "26d0525b-6881-4f83-9db4-c003b1b264de",
+    "dupName": "元大台灣高股息優質龍頭基金-新台幣B類型配息",
+    "masterId": "deb01157-8e9c-483e-8ce0-a59663633391",
+    "masterName": "元大台灣高股息優質龍頭基金-新台幣B類型配息(本基金之配息來源可能為收益平準金且並無保證收益及配息)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "b2f96960-c6a6-4492-bb21-d1885d2ab28c",
+    "dupName": "元大全球地產建設入息基金-新台幣B類型配息",
+    "masterId": "15d15e93-91bf-46fd-a421-654b0181be40",
+    "masterName": "元大全球地產建設入息基金-新台幣B類型配息(本基金之配息來源可能為本金且並無保證收益及配息)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "d753c10a-306b-4e31-ae75-f24743c006b7",
+    "dupName": "野村多元收益多重資產基金-累積N類型新臺幣計價",
+    "masterId": "6aa86b40-bea1-4ba7-8f6d-dbb2c118682e",
+    "masterName": "野村多元收益多重資產基金-累積N類型新臺幣計價(本基金有相當比重投資於非投資等級之高風險債券且並無保證收益)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "dfe7f854-ba64-47e6-b7ff-a1f7de575f68",
+    "dupName": "合庫入息優化多重資產基金-B類(月配型)台幣",
+    "masterId": "2c1e894e-c16c-47e2-ad44-6728f11e92b5",
+    "masterName": "合庫入息優化多重資產基金-B類(月配型)台幣(本基金有相當比重投資於非投資等級之高風險債券且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "2837329e-708d-4e04-9085-19c39ef791ce",
+    "dupName": "富蘭克林華美多重資產收益基金-新台幣累積型",
+    "masterId": "5e7f0ec7-fe6a-4d8e-9c1a-e24009322517",
+    "masterName": "富蘭克林華美多重資產收益基金-新台幣累積型(本基金有相當比重投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "831e4e95-b286-48af-ade9-a34112413884",
+    "dupName": "安聯特別收益多重資產基金- A類型(累積)-新臺幣",
+    "masterId": "0baeb9eb-ea85-421a-81a0-3beefa45cef9",
+    "masterName": "安聯特別收益多重資產基金- A類型(累積)-新臺幣(本基金有相當比重投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 20
+  },
+  {
+    "dupId": "2acaf3cc-d7aa-4058-b2e1-6d31bf887aff",
+    "dupName": "瀚亞多重收益優化組合基金SA類型-新臺幣",
+    "masterId": "3cd170a0-e66b-41e3-9593-d1c4654dcc25",
+    "masterName": "瀚亞多重收益優化組合基金SA類型-新臺幣(本基金得投資於非投資等級之高風險債券基金)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "2b07869b-c957-42e2-be63-b3eed46a631a",
+    "dupName": "路博邁收益成長多重資產基金N月配(新臺幣)",
+    "masterId": "db7a20e7-17bc-4c03-b7bb-0efa27d3ad1f",
+    "masterName": "路博邁收益成長多重資產基金N月配(新臺幣)(本基金得投資於非投資等級之高風險債券且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "7d78c642-d37b-43c1-abfe-71d24049c28a",
+    "dupName": "宏利全球非投資等級債券基金NB類型(新臺幣)",
+    "masterId": "1bc9f93d-221d-45c1-ba0a-a8817ff3e3de",
+    "masterName": "宏利全球非投資等級債券基金NB類型(新臺幣)(本基金主要投資於非投資等級之高風險債券且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "a048bd6c-244c-4548-bd61-333852fdb349",
+    "dupName": "中國信託ESG金融收益多重資產基金-臺幣B",
+    "masterId": "404e8545-3b07-488e-8582-928771fbd584",
+    "masterName": "中國信託ESG金融收益多重資產基金-臺幣B(本基金有相當比重投資於非投資等級之高風險債券且本基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "5c4c440d-82ad-4b25-a125-58ee0ef7f6ad",
+    "dupName": "東方匯理CIO精選增長基金-ND 月配型(新臺幣)",
+    "masterId": "df2c8580-9b72-41d1-becd-fb27e16298e7",
+    "masterName": "東方匯理CIO精選增長基金-ND 月配型(新臺幣)(本基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "2e97b9c8-aa98-425f-bb25-3e59f288ca22",
+    "dupName": "野村台灣高股息基金-月配類型",
+    "masterId": "0414cce1-1ace-4b93-8b28-420463af7c83",
+    "masterName": "野村台灣高股息基金-月配類型(本基金之配息來源可能為本金且並無保證收益及配息)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "2d37fc79-7055-4b48-8a2b-4631439e6c11",
+    "dupName": "台新美國策略時機非投資等級債券基金(後收月配息型)－新臺幣",
+    "masterId": "b42c09b0-b821-4d25-ba6a-e3b30c47362b",
+    "masterName": "台新美國策略時機非投資等級債券基金(後收月配息型)－新臺幣(本基金配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 20
+  },
+  {
+    "dupId": "ac494f8f-9a03-4b37-bcdf-738f10a7c02a",
+    "dupName": "野村動態配置多重資產基金-S類型新臺幣計價",
+    "masterId": "82c249fd-86f7-4245-80fe-571dd3dbb762",
+    "masterName": "野村動態配置多重資產基金-S類型新臺幣計價(本基金有相當比重投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "acb9def5-4318-425f-be7d-d8bed576f96e",
+    "dupName": "路博邁收益成長多重資產基金N累積(新臺幣)",
+    "masterId": "819c88c6-95c8-476e-a412-6b35f261fb00",
+    "masterName": "路博邁收益成長多重資產基金N累積(新臺幣)(本基金得投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "c85fd7e4-5937-448b-8ebb-4ba5ce0a5076",
+    "dupName": "安聯新興債券收益組合基金- HN類型(月配息)-新臺幣(避險)",
+    "masterId": "5f04ac72-0193-4e93-8ab0-d764bd1b08c0",
+    "masterName": "安聯新興債券收益組合基金- HN類型(月配息)-新臺幣(避險)(本基金有一定比例之投資包含高風險非投資等級債券基金且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 23
+  },
+  {
+    "dupId": "fee508d1-98bf-46dc-8a21-721a44d692ac",
+    "dupName": "東方匯理CIO精選均衡基金-A2 累積型(新臺幣)",
+    "masterId": "33f34cb5-c83c-430a-a7e3-4426a2dff34a",
+    "masterName": "東方匯理CIO精選均衡基金-A2 累積型(新臺幣)(本基金有相當比重投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "953aa6fe-30af-406e-8b73-05f3eeb5eb7f",
+    "dupName": "富達永續減碳商機多重資產收益基金N股月配型新台幣計價級別",
+    "masterId": "f4590291-7b9d-40b3-8051-41daa7de6398",
+    "masterName": "富達永續減碳商機多重資產收益基金N股月配型新台幣計價級別(本基金有相當比重投資於非投資等級之高風險債券且配息來源可能為本金或收益平準金)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "9cc6ebba-3d34-46e3-a7f9-7f18489be865",
+    "dupName": "東方匯理CIO精選均衡基金-AD 月配型(新臺幣)",
+    "masterId": "8b95416f-0f67-4c7b-a35d-d5cc2622e78f",
+    "masterName": "東方匯理CIO精選均衡基金-AD 月配型(新臺幣)(本基金有相當比重投資於非投資等級之高風險債券且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "a5d88222-f0f6-43fb-874a-8f7ceafa1ce4",
+    "dupName": "安聯四季雙收入息組合基金-P類型(累積)-新臺幣",
+    "masterId": "3938cd96-702b-43ea-ad4b-ed923baea25f",
+    "masterName": "安聯四季雙收入息組合基金-P類型(累積)-新臺幣(本基金並無保證收益及配息)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "a552547a-d309-41f4-be26-f74a3b7356a6",
+    "dupName": "安聯美國短年期非投資等級債券基金-B類型(月配息)-新臺幣",
+    "masterId": "d5fc30da-ebcf-42be-aed3-ae4fad0bbbce",
+    "masterName": "安聯美國短年期非投資等級債券基金-B類型(月配息)-新臺幣(本基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 20
+  },
+  {
+    "dupId": "41f50ac8-4383-4084-8902-642dca38c121",
+    "dupName": "匯豐ESG永續多元資產組合基金(台幣不配息)_N",
+    "masterId": "c56846e5-66e2-4867-b8ec-1d23faeb91f2",
+    "masterName": "匯豐ESG永續多元資產組合基金(台幣不配息)_N(本基金有相當比重投資於非投資等級之高風險債券基金)",
+    "datesToBackfill": [],
+    "dupRowCount": 20
+  },
+  {
+    "dupId": "cf74db7a-80c4-4709-8cfc-8e8d3d84df76",
+    "dupName": "景順2031年樂活資產豐益組合基金月配型新台幣",
+    "masterId": "5d33d363-1bfd-4578-89b8-bfd744c712f4",
+    "masterName": "景順2031年樂活資產豐益組合基金月配型新台幣(本基金有一定比重得投資於非投資等級之高風險債券基金且基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "b6589c6e-ffb1-49a5-830d-bc25e89532e4",
+    "dupName": "永豐全球多元入息基金-新臺幣月配類型",
+    "masterId": "7d258f70-b67c-4915-8fab-822ac3a69706",
+    "masterName": "永豐全球多元入息基金-新臺幣月配類型(本基金有相當比重投資於非投資等級之高風險債券基金且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "458199fd-6ad5-46df-8516-0ce407d87f9b",
+    "dupName": "富蘭克林華美全球基礎建設收益基金-新臺幣NB分配型",
+    "masterId": "b6cde575-8c50-4c4b-af4b-5ce93a33fd17",
+    "masterName": "富蘭克林華美全球基礎建設收益基金-新臺幣NB分配型(本基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "a784c9c6-cd41-4c9a-b7ac-48518c2ddc5e",
+    "dupName": "富蘭克林華美全球基礎建設收益基金-新臺幣B分配型",
+    "masterId": "a4d307e6-12b3-496c-b774-18e9d11ecd09",
+    "masterName": "富蘭克林華美全球基礎建設收益基金-新臺幣B分配型(本基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "77a9ec99-b476-45d2-9f09-b2b7e85f39c2",
+    "dupName": "大華銀七年到期新興市場債券基金-TWD A",
+    "masterId": "5341b4a0-994d-45de-8e61-5d7bbc647de1",
+    "masterName": "大華銀七年到期新興市場債券基金-TWD A(本基金有相當比重投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "a294d6df-0f6f-4b57-a4b3-e4385b781208",
+    "dupName": "凱基收益成長多重資產基金-新臺幣NB(月配)",
+    "masterId": "a36f7955-71db-4660-a762-3fa60789bfeb",
+    "masterName": "凱基收益成長多重資產基金-新臺幣NB(月配)(本基金有相當比重投資於非投資等級之高風險債券且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "ca42ad82-3e2f-4a8d-b15a-f3c398d36caa",
+    "dupName": "凱基收益成長多重資產基金-新臺幣B(月配)",
+    "masterId": "fbd0d370-5301-4221-aa83-3c116dfab5df",
+    "masterName": "凱基收益成長多重資產基金-新臺幣B(月配)(本基金有相當比重投資於非投資等級之高風險債券且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "a6471fd4-107e-4c2c-8fed-11ccfed6d28f",
+    "dupName": "復華奧林匹克全球組合基金",
+    "masterId": "7e385d72-31e1-4726-84f0-8e5cda453937",
+    "masterName": "復華奧林匹克全球組合基金(本基金有相當比重投資於持有非投資等級高風險債券之基金)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "acb3ceb0-2959-4cf9-ad4a-255d36c2697f",
+    "dupName": "凱基收益成長多重資產基金-新臺幣A(累積)",
+    "masterId": "6f2e0cd9-2a4f-471c-9864-6c7d6807f956",
+    "masterName": "凱基收益成長多重資產基金-新臺幣A(累積)(本基金有相當比重投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "b70494ac-f7a5-4dba-bc2b-981dddf2ded5",
+    "dupName": "凱基收益成長多重資產基金-新臺幣NA(累積)",
+    "masterId": "d0a2c442-cb94-465c-b651-f8a40089e2f5",
+    "masterName": "凱基收益成長多重資產基金-新臺幣NA(累積)(本基金有相當比重投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "e62e61a3-9aa9-4be0-b62f-362de5d0207b",
+    "dupName": "大華銀全球短年期投資等級債券基金-TWD B",
+    "masterId": "890cd563-fab1-4003-8717-eee9266ca07b",
+    "masterName": "大華銀全球短年期投資等級債券基金-TWD B(本基金有一定比重投資於非投資等級之高風險債券且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 23
+  },
+  {
+    "dupId": "b9fdcd78-acf9-4660-97a7-680c9769dc0d",
+    "dupName": "大華銀全球短年期投資等級債券基金-TWD NA",
+    "masterId": "348fe60d-793e-4b24-9a0c-340f8722e0c9",
+    "masterName": "大華銀全球短年期投資等級債券基金-TWD NA(本基金有一定比重投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "870e3aad-4e3e-4c1e-b196-69e848a7172e",
+    "dupName": "台新新興短期非投資等級債券基金(月配息型)－新臺幣",
+    "masterId": "1978e41c-1bf8-41f3-9b9c-3d155ffa64a5",
+    "masterName": "台新新興短期非投資等級債券基金(月配息型)－新臺幣(本基金配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "74e82607-d51b-49ca-99ca-af0fd9a5cf5a",
+    "dupName": "台新策略優選總回報非投資等級債券基金(後收月配息型)—新臺幣",
+    "masterId": "0b97a3c3-039d-4061-9eda-892f3173be9d",
+    "masterName": "台新策略優選總回報非投資等級債券基金(後收月配息型)—新臺幣(本基金配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "974b08f4-dbc3-4204-adf9-86e701c21886",
+    "dupName": "大華銀全球短年期投資等級債券基金-TWD NB",
+    "masterId": "c7403a65-9a96-436e-9ae8-12e1d8e61d10",
+    "masterName": "大華銀全球短年期投資等級債券基金-TWD NB(本基金有一定比重投資於非投資等級之高風險債券且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "7fc33f85-9c43-46f1-acdb-92655ffb2115",
+    "dupName": "凱基實質收息多重資產基金-新臺幣B(月配)",
+    "masterId": "17ff0933-60fd-4caa-bdfe-ba8c61a7ada3",
+    "masterName": "凱基實質收息多重資產基金-新臺幣B(月配)(本基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "b09a6f7a-5864-4961-8022-6fd4989c3d98",
+    "dupName": "凱基實質收息多重資產基金-新臺幣NB(月配)",
+    "masterId": "47925874-46df-4fac-a6d3-fc75ce5df2be",
+    "masterName": "凱基實質收息多重資產基金-新臺幣NB(月配)(本基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "a1b301b9-d313-4fae-8d96-05f1cd5aa274",
+    "dupName": "國泰美國優質債券基金-新台幣A(不配息)",
+    "masterId": "c34c23a0-d33c-4d3c-a591-ad3433962e8a",
+    "masterName": "國泰美國優質債券基金-新台幣A(不配息)(本基金有一定比重得投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 20
+  },
+  {
+    "dupId": "f46aa067-8716-450f-a1d6-74d289939f06",
+    "dupName": "東方匯理美國非投資等級債券基金-AD 月配型(新臺幣)",
+    "masterId": "8270a536-224c-40c1-9524-32f2b732a0a3",
+    "masterName": "東方匯理美國非投資等級債券基金-AD 月配型(新臺幣)(本基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "f6cbd31c-c796-4416-af1b-a92f413171de",
+    "dupName": "元大新興印尼機會債券基金-新台幣B類型配息",
+    "masterId": "05d621b8-95ea-4386-aa02-6e40bc4b64d4",
+    "masterName": "元大新興印尼機會債券基金-新台幣B類型配息(本基金有相當比重投資於非投資等級之高風險債券且基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 23
+  },
+  {
+    "dupId": "a62c20f4-0ccc-4baa-832c-2369e94ec004",
+    "dupName": "路博邁全球策略收益債券基金T累積(新臺幣)",
+    "masterId": "7ba13d5c-e432-44de-ad39-87ed49728248",
+    "masterName": "路博邁全球策略收益債券基金T累積(新臺幣)(本基金有一定比重得投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "f7c73e17-4d55-4827-8501-e8dcaaa17d75",
+    "dupName": "施羅德全週期成長多重資產基金(新台幣)－配息型",
+    "masterId": "e7f43aff-6ec3-4a42-ba64-74d095d2c743",
+    "masterName": "施羅德全週期成長多重資產基金(新台幣)－配息型(本基金有相當比重投資於非投資等級之高風險債券且基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 23
+  },
+  {
+    "dupId": "fe2c5901-6c23-4b6c-a2e9-830364de2069",
+    "dupName": "瑞銀2027年到期優選新興市場債券基金 (台幣) B 類型 (月配息)",
+    "masterId": "7d27c5d9-fc83-4af6-937d-a2dd211495a0",
+    "masterName": "瑞銀2027年到期優選新興市場債券基金 (台幣) B 類型 (月配息)(本基金有相當比重投資於非投資等級之高風險債券且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "1d502b0f-cca9-40f1-9f08-0c447e4eaf02",
+    "dupName": "宏利全球非投資等級債券基金A類型(新臺幣)",
+    "masterId": "8909134a-815c-4816-8e6b-d7ddd89c3eb9",
+    "masterName": "宏利全球非投資等級債券基金A類型(新臺幣)(本基金主要投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "50939339-298e-4cff-99b6-592030cc31a3",
+    "dupName": "東方匯理新興市場非投資等級債券基金-AD 月配型(新臺幣)",
+    "masterId": "59c402c9-66e2-435b-8d4e-d863a02c6823",
+    "masterName": "東方匯理新興市場非投資等級債券基金-AD 月配型(新臺幣)(本基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 20
+  },
+  {
+    "dupId": "aa61baec-c963-4ff7-b17d-180c92629696",
+    "dupName": "野村全天候組合基金-S類型新臺幣計價",
+    "masterId": "1cb7fb2e-1630-42ab-b67c-2ca9f604437b",
+    "masterName": "野村全天候組合基金-S類型新臺幣計價(本基金有相當比重投資於非投資等級之高風險債券基金)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "5d3b072d-6522-4111-a1c0-6ecb2c4030a1",
+    "dupName": "永豐全球多元入息基金-新臺幣累積類型",
+    "masterId": "71fab093-2c9e-4325-8578-9135e47b523c",
+    "masterName": "永豐全球多元入息基金-新臺幣累積類型(本基金有相當比重投資於非投資等級之高風險債券基金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "91e3b990-b1bd-4339-b28c-4126b18a3924",
+    "dupName": "宏利七年階梯到期新興市場債券基金B類型(台幣)",
+    "masterId": "7dfb72e8-63ac-4b80-8ebc-9895b1813b97",
+    "masterName": "宏利七年階梯到期新興市場債券基金B類型(台幣)(本基金有相當比重投資於非投資等級之高風險債券且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "b00cc920-2aa9-4b2b-aa92-3a29a105fed5",
+    "dupName": "野村多元收益多重資產基金-月配類型新臺幣計價",
+    "masterId": "2fe9cfa7-c35b-48b2-a849-ee60d6ba964b",
+    "masterName": "野村多元收益多重資產基金-月配類型新臺幣計價(本基金有相當比重投資於非投資等級之高風險債券且配息來源可能為本金且並無保證收益及配息)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "b1135ed1-119e-4d8f-8be3-41e9e8938583",
+    "dupName": "聯邦環太平洋平衡基金-ND類型(新臺幣)",
+    "masterId": "49fef286-bc05-443d-8ebf-2e31210105c2",
+    "masterName": "聯邦環太平洋平衡基金-ND類型(新臺幣)((本基金有相當比重投資於非投資等級之高風險債券且基金之配息來源可能為本金))",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "d4284a76-cb77-42ca-a61c-f4cce6a1df01",
+    "dupName": "安聯新興債券收益組合基金- B類型(月配息)-新臺幣",
+    "masterId": "0c67a666-e40b-4cbd-9493-baeebef1f555",
+    "masterName": "安聯新興債券收益組合基金- B類型(月配息)-新臺幣(本基金有一定比例之投資包含高風險非投資等級債券基金且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 23
+  },
+  {
+    "dupId": "ad3604c5-5f6a-4079-abf0-115f18f3ad89",
+    "dupName": "安聯四季豐收債券組合基金-B類型(月配息)-新臺幣",
+    "masterId": "77cf0275-a47a-4140-a3ae-e69b57951eda",
+    "masterName": "安聯四季豐收債券組合基金-B類型(月配息)-新臺幣(本基金有一定比例之投資包含高風險非投資等級債券基金且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "c3cecb28-42d0-4ed7-aa82-88426b9c2a02",
+    "dupName": "瀚亞策略印度傘型基金之印度策略收益平衡基金S類型-新臺幣",
+    "masterId": "362025f8-79d7-401f-9fe8-c73776339bf2",
+    "masterName": "瀚亞策略印度傘型基金之印度策略收益平衡基金S類型-新臺幣(本子基金有相當比重投資於非投資等級之高風險債券且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "56e10c0b-7c9b-4861-a8d0-16901bf0e7f7",
+    "dupName": "宏利數位基礎設施多重資產基金NB類型(新臺幣)",
+    "masterId": "0a973fd4-dc44-4030-9449-2906e66869ca",
+    "masterName": "宏利數位基礎設施多重資產基金NB類型(新臺幣)(本基金有相當比重投資於非投資等級之高風險債券且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "2f8b532b-f2b6-4a42-aa25-18faa720adc6",
+    "dupName": "柏瑞全球策略非投資等級債券基金-Bt類型",
+    "masterId": "38e8f2c5-99bd-4923-8d6d-4c70940f3954",
+    "masterName": "柏瑞全球策略非投資等級債券基金-Bt類型(本基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "85d0e858-aeec-4828-ad93-d563b7c3baaa",
+    "dupName": "安聯四季回報債券組合基金-P類型(累積)-新臺幣",
+    "masterId": "6ca085c3-4bdd-45b6-a820-e6bb82b8b676",
+    "masterName": "安聯四季回報債券組合基金-P類型(累積)-新臺幣(本基金有相當比重之投資包含高風險非投資等級債券基金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "d6ef27b1-1688-4ce4-97e7-043816aa1f9b",
+    "dupName": "安聯新興債券收益組合基金- A類型(累積)-新臺幣",
+    "masterId": "c1755b01-300d-4656-bc0d-234a77054185",
+    "masterName": "安聯新興債券收益組合基金- A類型(累積)-新臺幣(本基金有一定比例之投資包含高風險非投資等級債券基金)",
+    "datesToBackfill": [],
+    "dupRowCount": 23
+  },
+  {
+    "dupId": "c7edfe92-54c7-48df-ace7-3e4137c298a5",
+    "dupName": "富達全球多重資產收益組合基金A股累積型新臺幣計價級別",
+    "masterId": "a26018f4-4c49-4f6e-a771-59f7adeab0ae",
+    "masterName": "富達全球多重資產收益組合基金A股累積型新臺幣計價級別(本基金得投資於非投資等級之高風險債券基金)",
+    "datesToBackfill": [],
+    "dupRowCount": 23
+  },
+  {
+    "dupId": "cfaa36a4-f486-4f35-aed8-5f8ff6bc7dc9",
+    "dupName": "大華銀亞洲ESG債券基金-TWD NB",
+    "masterId": "4501a27a-56f8-4866-a601-cf7eb729c88d",
+    "masterName": "大華銀亞洲ESG債券基金-TWD NB(本基金有一定比重投資於非投資等級之高風險債券且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 23
+  },
+  {
+    "dupId": "d2d6b2ac-1124-43c1-8492-92b90c897cac",
+    "dupName": "宏利全球非投資等級債券基金B類型(新臺幣)",
+    "masterId": "fb4d307c-7bd5-4668-9ebc-7c3c3490d375",
+    "masterName": "宏利全球非投資等級債券基金B類型(新臺幣)(本基金主要投資於非投資等級之高風險債券且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "d5dfc9c9-0408-4c0b-97d0-91ab019e458b",
+    "dupName": "永豐三至六年機動到期成熟市場優先順位投資級債券基金-新台幣季配類型",
+    "masterId": "85c7d7ad-0c59-4161-8a71-756f67797e45",
+    "masterName": "永豐三至六年機動到期成熟市場優先順位投資級債券基金-新台幣季配類型(本基金配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "d72987c7-1dfd-415b-9ac0-ed8635dff301",
+    "dupName": "台新靈活入息債券基金(累積)－新臺幣",
+    "masterId": "3a6de1c4-e660-4eaf-b72d-2cd64643dd0e",
+    "masterName": "台新靈活入息債券基金(累積)－新臺幣(本基金有一定比重得投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "d72e0189-fbab-44c8-a93a-2edb8921d524",
+    "dupName": "富邦雙核心戰略多重資產基金-B類型(新台幣)",
+    "masterId": "b60e22a0-7f92-40e0-8647-096e454a15b3",
+    "masterName": "富邦雙核心戰略多重資產基金-B類型(新台幣)(本基金有相當比重投資於非投資等級之高風險債券且配息來源可能為本金及收益平準金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "9e0be961-5245-49d2-9123-ff3c45f43109",
+    "dupName": "野村全球正向效應成長基金-累積類型新臺幣",
+    "masterId": "e00ff779-0035-4753-bc46-cadf4c847cec",
+    "masterName": "野村全球正向效應成長基金-累積類型新臺幣(本基金非屬環境、社會及治理相關主題基金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "a6d48647-e9e2-4c47-bd6f-1e4580552187",
+    "dupName": "大華銀新加坡房地產收益基金-TWD NA",
+    "masterId": "2f70d0b8-765d-42ce-828e-4b22a6ec944d",
+    "masterName": "大華銀新加坡房地產收益基金-TWD NA(本基金有相當比重投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "9c885331-8d4d-4d0a-8101-c1597a1777b8",
+    "dupName": "凱基新興市場ESG永續主題債券基金-新臺幣NA(累積)",
+    "masterId": "3097e3ee-e2a3-45b5-b02c-0ce3825ecd2c",
+    "masterName": "凱基新興市場ESG永續主題債券基金-新臺幣NA(累積)(本基金有相當比重投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "8fa0d771-4ac1-465f-877a-ed27e0e88ed1",
+    "dupName": "合庫樂活安養ESG穩健成長組合基金A類型(新台幣)",
+    "masterId": "ae6fa38c-bf6e-41f8-8b80-c6df9389f12d",
+    "masterName": "合庫樂活安養ESG穩健成長組合基金A類型(新台幣)(本基金有相當比重投資於高風險非投資等級債券基金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "bb5cd070-4412-4cbc-9250-fffcd7f10d0e",
+    "dupName": "匯豐資源豐富國家收益基金-台幣月配型AM2",
+    "masterId": "d8cfefef-7bfc-465e-b43c-69e0f6187b84",
+    "masterName": "匯豐資源豐富國家收益基金-台幣月配型AM2(本基金有一定比重投資於非投資等級之高風險債券且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "b316f23c-1fb8-4cbd-b907-330914191cb8",
+    "dupName": "凱基全球ESG永續非投資等級債券基金-新臺幣NB(月配)",
+    "masterId": "857d58f1-333f-4c63-99ba-8d04cda7031a",
+    "masterName": "凱基全球ESG永續非投資等級債券基金-新臺幣NB(月配)(本基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 23
+  },
+  {
+    "dupId": "ac0e078d-d93f-4409-b48f-15df550a5c23",
+    "dupName": "富達亞洲總報酬基金A股月配息型新臺幣計價級別",
+    "masterId": "4c9a1af3-53fa-45c4-8da5-c5916f3f168e",
+    "masterName": "富達亞洲總報酬基金A股月配息型新臺幣計價級別(本基金有相當比重投資於非投資等級之高風險債券且基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "44cd5835-ab55-437c-9d6c-177f43f2eefa",
+    "dupName": "合庫2032目標日期多重資產收益基金B類型(新台幣)",
+    "masterId": "022eec60-d177-4b5a-b985-4d9e780e116b",
+    "masterName": "合庫2032目標日期多重資產收益基金B類型(新台幣)(本基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "45e6e3d5-e188-4058-8f64-746fb543082b",
+    "dupName": "宏利實質多重資產基金A類型(新臺幣)",
+    "masterId": "c6554a11-7140-4dd8-beca-e4d1e0eeef52",
+    "masterName": "宏利實質多重資產基金A類型(新臺幣)(本基金有相當比重投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "a012ae6f-8ae6-4601-ad52-b5bde9048442",
+    "dupName": "野村全天候環球債券基金-累積類型新臺幣計價",
+    "masterId": "c92b789f-b796-4c11-8c47-d52c0ea8e860",
+    "masterName": "野村全天候環球債券基金-累積類型新臺幣計價(本基金有一定比重投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 20
+  },
+  {
+    "dupId": "d4b93e4f-0e8d-4189-aed1-859c01684b53",
+    "dupName": "宏利數位基礎設施多重資產基金NA類型(新臺幣)",
+    "masterId": "a6b2c974-aba5-4bbc-b8a3-3613b91b02e1",
+    "masterName": "宏利數位基礎設施多重資產基金NA類型(新臺幣)(本基金有相當比重投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "a66ce8fb-daee-4b1e-aa61-97d2205251ce",
+    "dupName": "宏利數位基礎設施多重資產基金A類型(新臺幣)",
+    "masterId": "e0b2a519-1437-4718-b6c6-67500b0e3480",
+    "masterName": "宏利數位基礎設施多重資產基金A類型(新臺幣)(本基金有相當比重投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 20
+  },
+  {
+    "dupId": "cbc87406-450b-40a6-8175-0c7cc1a03bf0",
+    "dupName": "瑞銀精選債券收益組合基金 (台幣) B 類型 (月配息)",
+    "masterId": "dcc5d7f2-ba93-406f-8f12-51537f4825ea",
+    "masterName": "瑞銀精選債券收益組合基金 (台幣) B 類型 (月配息)(本基金有一定比重得投資於非投資等級之高風險債券基金且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "47b3da6e-a211-4676-a7f2-f7e646014f4d",
+    "dupName": "合庫AI多重資產基金－NB類（月配型）台幣",
+    "masterId": "3b66a4a8-68e8-4862-9dc4-67ffeb5ee374",
+    "masterName": "合庫AI多重資產基金－NB類（月配型）台幣(本基金有相當比重投資於非投資等級之高風險債券且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "c300739f-5866-40eb-84f2-7c19e5752630",
+    "dupName": "安聯新興債券收益組合基金- HB類型(月配息)-新臺幣(避險)",
+    "masterId": "42877a5f-3dee-453c-978d-5fda51bab832",
+    "masterName": "安聯新興債券收益組合基金- HB類型(月配息)-新臺幣(避險)(本基金有一定比例之投資包含高風險非投資等級債券基金且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 23
+  },
+  {
+    "dupId": "7bdab857-768b-4db0-8923-94bc3fb3bcf0",
+    "dupName": "合庫標普利變特別股收益指數基金NB(TWD配息)",
+    "masterId": "d060b043-e2ec-45db-a2cc-3257981bc383",
+    "masterName": "合庫標普利變特別股收益指數基金NB(TWD配息)(本基金之配息可能涉及本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "473df8d3-b51b-4479-9ce3-8cec8aa460b7",
+    "dupName": "元大新興印尼機會債券基金-新台幣A類型不配息",
+    "masterId": "5345d7d9-6939-4c84-988a-d13b6eaf22c7",
+    "masterName": "元大新興印尼機會債券基金-新台幣A類型不配息(本基金有相當比重投資於非投資等級之高風險債券且基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "c139ea16-ccf2-47fe-a4ce-d02566b65d53",
+    "dupName": "路博邁優質企業債券基金N月配(新臺幣)",
+    "masterId": "4c7d6b71-4e55-48cf-bff1-80b816050e28",
+    "masterName": "路博邁優質企業債券基金N月配(新臺幣)(本基金有一定比重得投資於非投資等級之高風險債券且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "593226bd-e674-4fb5-9866-6da4bd0ccb86",
+    "dupName": "合庫全球複合收益債券基金-B月配型新台幣",
+    "masterId": "a490d557-fe2f-438a-b729-3bded518da52",
+    "masterName": "合庫全球複合收益債券基金-B月配型新台幣(本基金有一定比重投資於非投資等級之高風險債券且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "bfe42702-c54a-4045-8943-5cdb126e25b4",
+    "dupName": "兆豐全球尖端科技多重資產基金(新台幣)-配息型",
+    "masterId": "07cff2b1-4e63-40f6-977c-110daca9609a",
+    "masterName": "兆豐全球尖端科技多重資產基金(新台幣)-配息型(本基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "fc18ec53-b3ff-4cfe-8f34-b1164bfc6645",
+    "dupName": "瀚亞多重收益優化組合基金B類型-新臺幣",
+    "masterId": "0672cf91-eedb-43d6-bd7e-6a0a107b71ca",
+    "masterName": "瀚亞多重收益優化組合基金B類型-新臺幣(本基金得投資於非投資等級之高風險債券基金且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 23
+  },
+  {
+    "dupId": "aeb376ea-5811-421a-a017-29520c21510b",
+    "dupName": "富達智慧醫療多重資產收益基金N股月配息型新臺幣計價級別",
+    "masterId": "0fc432f7-a773-41f7-b414-55bc12a80a81",
+    "masterName": "富達智慧醫療多重資產收益基金N股月配息型新臺幣計價級別(本基金有相當比重投資於非投資等級之高風險債券且配息來源可能為本金或收益平準金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "bfbef83d-08c6-4915-a15e-ff4c6c374264",
+    "dupName": "路博邁全球策略收益債券基金I累積(新臺幣)",
+    "masterId": "2501b6be-e178-4f8e-b453-5812160a948a",
+    "masterName": "路博邁全球策略收益債券基金I累積(新臺幣)(本基金有一定比重得投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "2cf29bf4-2f07-4abe-a169-5087e7324593",
+    "dupName": "路博邁全球策略收益債券基金I月配(新臺幣)",
+    "masterId": "87219ef4-7976-45a3-a3cc-762759206f54",
+    "masterName": "路博邁全球策略收益債券基金I月配(新臺幣)(本基金有一定比重得投資於非投資等級之高風險債券且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "d4656e74-96ee-4011-b78a-b61d88e14945",
+    "dupName": "富蘭克林華美全球投資級債券基金-分配型",
+    "masterId": "ed46fa65-8e42-4f3b-960d-5c145c48103d",
+    "masterName": "富蘭克林華美全球投資級債券基金-分配型(本基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "f3bf9354-6e52-45da-986d-7e42b976cb7d",
+    "dupName": "宏利實質多重資產基金NB類型(新臺幣)",
+    "masterId": "11a1c0f0-d7f1-4e5f-bcc6-376d476cbaac",
+    "masterName": "宏利實質多重資產基金NB類型(新臺幣)(本基金有相當比重投資於非投資等級之高風險債券且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "2aea24a7-3cad-40f8-a235-e76e6bb6c68f",
+    "dupName": "聯博多重資產傘型基金之聯博歐洲多重資產基金-A2類型(新台幣)",
+    "masterId": "34d801cf-0e66-4618-915a-fb4753ef3c3f",
+    "masterName": "聯博多重資產傘型基金之聯博歐洲多重資產基金-A2類型(新台幣)(本基金得投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "5d08fc91-90a1-4dc5-88ce-e9ed3a22e5b5",
+    "dupName": "路博邁全球策略收益債券基金N累積(新臺幣)",
+    "masterId": "92c8c1ff-5c1a-4234-b57d-8a094a644558",
+    "masterName": "路博邁全球策略收益債券基金N累積(新臺幣)(本基金有一定比重得投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "c87c0165-fd11-451a-aa2a-a7129ad64b67",
+    "dupName": "兆豐收益增長多重資產基金-新台幣-後收配息型",
+    "masterId": "4bee4dc3-ad43-49f6-bbf3-8dc1d30c69d4",
+    "masterName": "兆豐收益增長多重資產基金-新台幣-後收配息型(本基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "d211c319-2a58-4132-af22-d78ce5fe98c6",
+    "dupName": "路博邁台灣5G股票基金N月配級別(新臺幣)",
+    "masterId": "9c1da93f-414a-415d-bd61-1356eab23dee",
+    "masterName": "路博邁台灣5G股票基金N月配級別(新臺幣)(基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 23
+  },
+  {
+    "dupId": "b0c3f373-35d7-4ea8-8db3-6d5834ffb2f2",
+    "dupName": "野村全球科技多重資產基金-累積類型新臺幣",
+    "masterId": "0f5ffecd-0697-4ba9-8dad-b2861424efea",
+    "masterName": "野村全球科技多重資產基金-累積類型新臺幣(本基金有相當比重投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "baba740b-87d4-485d-b82b-a87d49833f90",
+    "dupName": "兆豐新興市場短期非投資等級債券基金-台幣-配息型",
+    "masterId": "3a372a33-9fa0-4a8a-9aa4-d94e9f2e0262",
+    "masterName": "兆豐新興市場短期非投資等級債券基金-台幣-配息型(本基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 20
+  },
+  {
+    "dupId": "b8be652f-e3d2-46dd-bc1b-61f2af223d26",
+    "dupName": "統一優選低波多重資產基金-月配型",
+    "masterId": "eb6f1dbb-0c76-41b5-8c3a-cac75bc55b7e",
+    "masterName": "統一優選低波多重資產基金-月配型(基金之配息來源可能為本金及收益平準金)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "bbf41aa0-8753-43d0-98e9-5a34a09b8d58",
+    "dupName": "匯豐超核心多重資產基金-台幣月配息AM1",
+    "masterId": "c450df0a-a032-4920-a1c7-311367fb75a6",
+    "masterName": "匯豐超核心多重資產基金-台幣月配息AM1(本基金有相當比重投資於非投資等級之高風險債券且本基金配息來源可能為本金及收益平準金)",
+    "datesToBackfill": [],
+    "dupRowCount": 20
+  },
+  {
+    "dupId": "d9ad454c-8e12-4aaa-b65c-13bbfef379dd",
+    "dupName": "野村全天候組合基金-累積N類型新臺幣計價",
+    "masterId": "58e0db45-ef64-4718-a4c2-eefbce660076",
+    "masterName": "野村全天候組合基金-累積N類型新臺幣計價(本基金有相當比重投資於非投資等級之高風險債券基金)",
+    "datesToBackfill": [],
+    "dupRowCount": 23
+  },
+  {
+    "dupId": "c3e2a135-8452-4844-8292-beff27c6f8ba",
+    "dupName": "施羅德全週期成長多重資產基金(新台幣)－累積型",
+    "masterId": "c1dddbb0-5e9b-468d-98f1-82a4d48096ec",
+    "masterName": "施羅德全週期成長多重資產基金(新台幣)－累積型(本基金有相當比重投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 23
+  },
+  {
+    "dupId": "beb63740-b568-427d-8b0f-94f79e5e181f",
+    "dupName": "富邦AI智能新趨勢多重資產型基金-A類型(新台幣)",
+    "masterId": "7c7106f4-438b-4fa7-8c83-2f840ca94315",
+    "masterName": "富邦AI智能新趨勢多重資產型基金-A類型(新台幣)(本基金有相當比重投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "4a6de08a-d30e-41cb-8794-7693ee98558c",
+    "dupName": "凱基全球ESG永續非投資等級債券基金-新臺幣B(月配)",
+    "masterId": "2fa3d73b-cc22-4dd1-949b-666c141382f3",
+    "masterName": "凱基全球ESG永續非投資等級債券基金-新臺幣B(月配)(本基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "c7214667-206e-44d6-a3ab-9a3e7f37c4a4",
+    "dupName": "富邦長照產業收益不動產證券化基金(新台幣A)",
+    "masterId": "c6100ced-f0b0-4fb2-8777-089e6680e1f8",
+    "masterName": "富邦長照產業收益不動產證券化基金(新台幣A)(本基金有相當比重得投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "c88aab39-5b1d-454c-874a-3e21a3030e61",
+    "dupName": "元大新東協平衡基金-新台幣",
+    "masterId": "6d35f4d4-feac-4986-bfab-f827c18bd463",
+    "masterName": "元大新東協平衡基金-新台幣(本基金有相當比重投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "caae4e09-1a1f-47e8-a402-55f7345f2137",
+    "dupName": "野村多元收益多重資產基金-月配N類型新臺幣計價",
+    "masterId": "fc4cb37d-fa2e-4517-85d2-2221dc645012",
+    "masterName": "野村多元收益多重資產基金-月配N類型新臺幣計價(本基金有相當比重投資於非投資等級之高風險債券且配息來源可能為本金且並無保證收益及配息)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "cb463a43-0216-4bfd-9544-43dfd270ef5e",
+    "dupName": "東方匯理全球淨零碳排企業債券基金-N2 累積型(新臺幣)",
+    "masterId": "cd631655-20f7-4e3c-abc8-5a35df92fa95",
+    "masterName": "東方匯理全球淨零碳排企業債券基金-N2 累積型(新臺幣)(本基金有一定比重得投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "cd00dfe5-3e4c-47ac-b9f4-c766a5fa57a4",
+    "dupName": "台新靈活入息債券基金(月配)－新臺幣",
+    "masterId": "f199a2fc-d73d-4e05-8470-72d3e8caab50",
+    "masterName": "台新靈活入息債券基金(月配)－新臺幣(本基金有一定比重得投資於非投資等級之高風險債券且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "e2282990-6c96-4b25-aa69-a33870b5cc1b",
+    "dupName": "安聯特別收益多重資產基金- B類型(月配息)-新臺幣",
+    "masterId": "dcf210a5-a5f6-45f1-a77b-086744d9f110",
+    "masterName": "安聯特別收益多重資產基金- B類型(月配息)-新臺幣(本基金有相當比重投資於非投資等級之高風險債券且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "e301534c-55ae-48e9-a444-d3d8d94e4fbb",
+    "dupName": "聯博美國傘型基金之聯博美國成長入息基金-AI類型(新台幣)",
+    "masterId": "7e0effb6-6804-4f34-9a28-372d31bf872d",
+    "masterName": "聯博美國傘型基金之聯博美國成長入息基金-AI類型(新台幣)(本基金配息來源可能為本金且並無保證收益及配息)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "e3fb7ff1-3179-4a33-ad02-c1aae00e26ca",
+    "dupName": "第一金美國100大企業債券基金-配息型-新臺幣-N",
+    "masterId": "43ba911a-a26e-43aa-8f4a-ebbfbfe55dd5",
+    "masterName": "第一金美國100大企業債券基金-配息型-新臺幣-N(本基金有一定比重得投資於非投資等級之高風險債券且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "e720bf85-0015-4833-ab47-747022de1e68",
+    "dupName": "東方匯理美元核心收益債券基金-N2 累積型(新臺幣)",
+    "masterId": "3512b5a7-ce39-443f-9090-952f7d80707b",
+    "masterName": "東方匯理美元核心收益債券基金-N2 累積型(新臺幣)(本基金有一定比重得投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "ed131f34-40e3-4a01-954c-00829a0f1d76",
+    "dupName": "野村全球金融收益基金-S類型新臺幣計價",
+    "masterId": "59616a40-dee4-4099-b819-5e293da52c33",
+    "masterName": "野村全球金融收益基金-S類型新臺幣計價(本基金並無保證收益)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "7f127a9c-e262-4ac6-ae09-d1cffd7d077a",
+    "dupName": "安聯新興債券收益組合基金- N類型(月配息)-新臺幣",
+    "masterId": "67239d84-6877-4ed8-9f88-9b8c148e35f1",
+    "masterName": "安聯新興債券收益組合基金- N類型(月配息)-新臺幣(本基金有一定比例之投資包含高風險非投資等級債券基金且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "fecca060-49c6-4ae2-b2d0-8856432ee9e1",
+    "dupName": "東方匯理CIO精選保守基金-AD 月配型(新臺幣)",
+    "masterId": "d4e33954-d0cb-482d-973a-e143ced3e7af",
+    "masterName": "東方匯理CIO精選保守基金-AD 月配型(新臺幣)(本基金有相當比重投資於非投資等級之高風險債券且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "322c573e-5c01-4c17-8ff0-1d00878c9434",
+    "dupName": "第一金全球永續影響力投資多重資產基金-配息型-新臺幣",
+    "masterId": "5b00da46-63d4-4297-a957-b6523d9951d6",
+    "masterName": "第一金全球永續影響力投資多重資產基金-配息型-新臺幣(本基金有一定比重得投資於非投資等級之高風險債券且配息來源可能為本金或收益平準金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "ff5bf25c-0663-4fb7-a980-b834efe24ea7",
+    "dupName": "玉山美元非投資等級債券基金-新臺幣N月配息型",
+    "masterId": "c9e2beb4-1d1e-4b45-bf88-97596e23ce23",
+    "masterName": "玉山美元非投資等級債券基金-新臺幣N月配息型(本基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "14bb822d-8990-4bb8-925a-12ead083b7e7",
+    "dupName": "富蘭克林華美新興國家固定收益基金-新台幣B分配型",
+    "masterId": "3498c8d1-13f9-42b0-9f11-545c8ad6fdf0",
+    "masterName": "富蘭克林華美新興國家固定收益基金-新台幣B分配型(本基金有相當比重投資於非投資等級之高風險債券且基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 20
+  },
+  {
+    "dupId": "487f102f-7b67-4464-a1e2-eca3c87db8bb",
+    "dupName": "富達永續減碳商機多重資產收益基金N股累積型新台幣計價級別",
+    "masterId": "87e7c0f4-ed48-4210-8b24-9e7197232464",
+    "masterName": "富達永續減碳商機多重資產收益基金N股累積型新台幣計價級別(本基金有相當比重投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "3585b59a-2390-4644-ab84-f52142e45fde",
+    "dupName": "施羅德台美雙利多重資產基金(新台幣)－B配息型",
+    "masterId": "4c29c973-eed2-4c3a-b112-a9d055acb35e",
+    "masterName": "施羅德台美雙利多重資產基金(新台幣)－B配息型(本基金有相當比重投資於非投資等級之高風險債券且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "37d08673-657e-40e6-a7db-7dfab33994fc",
+    "dupName": "復華台灣科技高股息基金B類型",
+    "masterId": "cb061ccd-2779-4027-8b85-e89b37254254",
+    "masterName": "復華台灣科技高股息基金B類型(基金之配息來源可能為本金及收益平準金且本基金並無保證收益及配息)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "17811932-70a0-49cd-9674-f796ebf1e822",
+    "dupName": "聯博收益傘型基金之聯博多元資產收益組合基金-AD類型(新台幣)",
+    "masterId": "641f3185-891c-4277-9086-89475c605308",
+    "masterName": "聯博收益傘型基金之聯博多元資產收益組合基金-AD類型(新台幣)(本基金得投資於非投資等級之高風險債券基金且配息來源可能為本金及收益平準金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "196c2fb2-89e1-4556-afd5-1115c6b734cf",
+    "dupName": "富達永續減碳商機多重資產收益基金A股累積型新台幣計價級別",
+    "masterId": "b6615388-8d04-42c4-83e2-759f4a45e2e8",
+    "masterName": "富達永續減碳商機多重資產收益基金A股累積型新台幣計價級別(本基金有相當比重投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "36c0e3d2-3c1d-4eee-8287-709f4ca49d93",
+    "dupName": "宏利亞洲收益成長多重資產基金A類型(新臺幣)",
+    "masterId": "ad026f11-868e-4048-a1fd-16f414004fe4",
+    "masterName": "宏利亞洲收益成長多重資產基金A類型(新臺幣)(本基金有相當比重投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "3cfbce56-d3ee-4a96-99cc-0c6e0db0ddfc",
+    "dupName": "復華奧林匹克全球優勢組合基金-新臺幣A",
+    "masterId": "05609a7b-ddad-4e9b-aa85-90c04ed0a5c8",
+    "masterName": "復華奧林匹克全球優勢組合基金-新臺幣A(本基金有相當比重投資於持有非投資等級高風險債券之基金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "e755375c-856f-4364-932b-a4f993e69797",
+    "dupName": "聯邦日本收益成長多重資產基金-ND配息型(新臺幣)",
+    "masterId": "cae0845f-9090-4787-b57b-b707640dced4",
+    "masterName": "聯邦日本收益成長多重資產基金-ND配息型(新臺幣)(本基金配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "2f590671-63d5-41a3-ae53-dda6506edd83",
+    "dupName": "國泰豐益債券組合基金-新台幣B(配息)",
+    "masterId": "d4b3c36b-e268-454b-9b44-885bc3d64912",
+    "masterName": "國泰豐益債券組合基金-新台幣B(配息)(本基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "2f7e4448-e3e9-4931-9ef8-7d34f52738c3",
+    "dupName": "施羅德台美雙利多重資產基金(新台幣)－NA累積型",
+    "masterId": "c8b04886-83c4-4e46-8297-98f99b553f82",
+    "masterName": "施羅德台美雙利多重資產基金(新台幣)－NA累積型(本基金有相當比重投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "3aba4da7-f2fc-440b-96f8-2bf6d6f7c887",
+    "dupName": "富邦長照產業收益不動產證券化基金(新台幣B)",
+    "masterId": "29038e8a-b8f1-4437-8a22-0ca0c29824f1",
+    "masterName": "富邦長照產業收益不動產證券化基金(新台幣B)(本基金有相當比重得投資於非投資等級之高風險債券且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "fe4db5c0-4f4c-4b90-b315-0ee01c231b38",
+    "dupName": "野村特別時機非投資等級債券基金-月配N類型新臺幣計價",
+    "masterId": "652464eb-0d81-4a34-b1a9-cabe2b341bf6",
+    "masterName": "野村特別時機非投資等級債券基金-月配N類型新臺幣計價(本基金配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 20
+  },
+  {
+    "dupId": "3dcc88c1-06ec-49ee-b3f1-19be97c27eb2",
+    "dupName": "台新靈活入息債券基金(後收累積)－新臺幣",
+    "masterId": "6642e7b1-57eb-45eb-bed9-fe1591729fa5",
+    "masterName": "台新靈活入息債券基金(後收累積)－新臺幣(本基金有一定比重得投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 20
+  },
+  {
+    "dupId": "505f8672-8ae5-4620-b127-fdd71e41c6f9",
+    "dupName": "野村亞太高股息基金-S類型新臺幣計價",
+    "masterId": "8c27660c-475f-4ed0-a9aa-d2eb0bef0c7c",
+    "masterName": "野村亞太高股息基金-S類型新臺幣計價(本基金並無保證收益)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "54373a65-8706-4c88-a77b-f0496eebed25",
+    "dupName": "聯邦環太平洋平衡基金-B類型(新臺幣)",
+    "masterId": "1ba20093-5215-4e29-89da-ba118d635336",
+    "masterName": "聯邦環太平洋平衡基金-B類型(新臺幣)((本基金有相當比重投資於非投資等級之高風險債券且基金之配息來源可能為本金))",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "0c84a457-9858-4e8f-8a0b-9e613c6388b8",
+    "dupName": "聯博收益傘型基金之聯博多元資產收益組合基金-AI類型(新台幣)",
+    "masterId": "fbe4c216-bdae-471e-8c45-1108bb44c4e5",
+    "masterName": "聯博收益傘型基金之聯博多元資產收益組合基金-AI類型(新台幣)(本基金得投資於非投資等級之高風險債券基金且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "5ba5bb40-8179-4378-a947-1233543098b3",
+    "dupName": "合庫AI電力創新多重資產基金－NB類（月配型）台幣",
+    "masterId": "cee26133-f3f6-409a-a9a5-3a73961a2691",
+    "masterName": "合庫AI電力創新多重資產基金－NB類（月配型）台幣(本基金有相當比重投資於非投資等級之高風險債券且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "1254f9d2-bd78-40da-8d26-c4fa7b739a00",
+    "dupName": "富達未來通訊多重資產收益基金N股月配息型新臺幣計價級別",
+    "masterId": "3550daae-3da6-4214-b51c-956e5040c390",
+    "masterName": "富達未來通訊多重資產收益基金N股月配息型新臺幣計價級別(本基金有相當比重投資於非投資等級之高風險債券且配息來源可能為本金或收益平準金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "61cf8c24-48d3-4cff-b917-2a3f2389a275",
+    "dupName": "路博邁ESG新興市場債券基金N累積(新臺幣)",
+    "masterId": "2c5e625d-4efd-43d3-85b5-c2296a940889",
+    "masterName": "路博邁ESG新興市場債券基金N累積(新臺幣)(本基金有相當比重投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "627e2750-b159-4c7a-9c70-03d173f05672",
+    "dupName": "聯邦美國優選投資等級債券基金-NA累積(新臺幣)",
+    "masterId": "e9f814e3-284e-448f-a594-68c489009320",
+    "masterName": "聯邦美國優選投資等級債券基金-NA累積(新臺幣)(本基金有一定比重得投資於非投資等級債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 20
+  },
+  {
+    "dupId": "2121b41f-99ab-4e59-a35c-273232e3e99c",
+    "dupName": "景順三至六年機動到期優選新興債券基金季配型新台幣",
+    "masterId": "ee177aec-54b0-4023-b866-ce0075526b94",
+    "masterName": "景順三至六年機動到期優選新興債券基金季配型新台幣(本基金有相當比重投資於非投資等級之高風險債券且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "2dbef913-7241-4923-88b7-a5823ae7cb97",
+    "dupName": "復華十年到期精選新興市場債券基金(新臺幣)",
+    "masterId": "d948cbe7-92f2-4404-b312-eb2571c3f972",
+    "masterName": "復華十年到期精選新興市場債券基金(新臺幣)(本基金有相當比重投資於非投資等級之高風險債券且基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "077ea28e-d5ca-4acf-9d08-39de35af47e3",
+    "dupName": "安聯特別收益多重資產基金- HB類型(月配息)-新臺幣(避險)",
+    "masterId": "2ef02caa-3fc4-41d5-bae9-9a2cf67ffb7f",
+    "masterName": "安聯特別收益多重資產基金- HB類型(月配息)-新臺幣(避險)(本基金有相當比重投資於非投資等級之高風險債券且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 20
+  },
+  {
+    "dupId": "3691cbe6-a898-4690-a176-08b04955e88f",
+    "dupName": "永豐全球基礎建設及公用事業投資等級債券基金-新台幣累積I類型",
+    "masterId": "d7c16d2e-b54d-45c6-b97f-867733d4bf25",
+    "masterName": "永豐全球基礎建設及公用事業投資等級債券基金-新台幣累積I類型(本基金有一定比重得投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 20
+  },
+  {
+    "dupId": "4741b7fa-1a74-4d94-8b1a-05c46d5833ed",
+    "dupName": "聯邦美國優選投資等級債券基金-B配息(新臺幣)",
+    "masterId": "23e8d86f-6f9a-4f3c-8466-8711de626f05",
+    "masterName": "聯邦美國優選投資等級債券基金-B配息(新臺幣)(本基金有一定比重得投資於非投資等級債券且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 20
+  },
+  {
+    "dupId": "ccd5f574-ee7e-4070-820e-dd5a0b3206a5",
+    "dupName": "聯邦美國優選投資等級債券基金-ND配息(新臺幣)",
+    "masterId": "93050267-f1fe-41d0-87ba-e6097f6a41fd",
+    "masterName": "聯邦美國優選投資等級債券基金-ND配息(新臺幣)(本基金有一定比重得投資於非投資等級債券且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "3d284983-c6c6-40de-912d-2df4577d060d",
+    "dupName": "復華全球平衡基金-新臺幣",
+    "masterId": "63ffcc3e-1ab6-46eb-9114-cbb1c37bea78",
+    "masterName": "復華全球平衡基金-新臺幣(本基金有相當比重投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "89bd8ac4-7ccf-4725-afe3-8340f270a7f3",
+    "dupName": "東方匯理先進醫療科技多重資產基金-ND 月配型(新臺幣)",
+    "masterId": "5f6bc255-6536-4210-94da-e3fc129b6cef",
+    "masterName": "東方匯理先進醫療科技多重資產基金-ND 月配型(新臺幣)(本基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "a1c36e0a-80d9-4c28-9f7e-4eecdd773833",
+    "dupName": "兆豐全球尖端科技多重資產基金(新台幣)-後收配息型",
+    "masterId": "4d535e8c-542f-40e7-aadc-0b8e883fac52",
+    "masterName": "兆豐全球尖端科技多重資產基金(新台幣)-後收配息型(本基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 20
+  },
+  {
+    "dupId": "9a608b07-9603-4ccf-9d86-371767d227cf",
+    "dupName": "安聯目標收益基金-N類型(月配息)-新臺幣",
+    "masterId": "a232cd64-ad9f-4798-a05a-ca75d265e2fc",
+    "masterName": "安聯目標收益基金-N類型(月配息)-新臺幣(本基金主要係投資於高風險非投資等級債券基金且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "5d7fa8db-e234-4f93-a73c-27a184a180a0",
+    "dupName": "聯邦環太平洋平衡基金-A類型(新臺幣)",
+    "masterId": "384fd0b1-b0bb-4442-aac5-4e2f75c2a9ca",
+    "masterName": "聯邦環太平洋平衡基金-A類型(新臺幣)((本基金有相當比重投資於非投資等級之高風險債券))",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "b9a105ad-c09b-41d3-a162-d836b138b7ce",
+    "dupName": "中國信託 ESG 碳商機多重資產基金-臺幣NB",
+    "masterId": "f9b343e4-e3ed-4142-a89f-d96b4460a454",
+    "masterName": "中國信託 ESG 碳商機多重資產基金-臺幣NB(本基金有相當比重投資於非投資等級之高風險債券且本基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "54d58833-3d8a-4d29-a947-ccbea7ab81f0",
+    "dupName": "匯豐資源豐富國家收益基金-台幣月配型NM2",
+    "masterId": "ba631a0b-0911-4f2e-8a51-9787fd2e399b",
+    "masterName": "匯豐資源豐富國家收益基金-台幣月配型NM2(本基金有一定比重投資於非投資等級之高風險債券且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "c4c70ecf-3d61-4ac4-b91e-6c581f5cf0ab",
+    "dupName": "兆豐ESG台美永續雙盈多重資產基金(新台幣)-配息型",
+    "masterId": "9cd72687-707d-4633-a648-4be399806b82",
+    "masterName": "兆豐ESG台美永續雙盈多重資產基金(新台幣)-配息型(本基金有相當比重投資於非投資等級之高風險債券且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "e43bd525-b1c3-4ade-b6b7-2582da5aeb99",
+    "dupName": "兆豐ESG台美永續雙盈多重資產基金(新台幣)-後收配息型",
+    "masterId": "af4fe44e-6257-4a79-87bf-41d1ee20fcf3",
+    "masterName": "兆豐ESG台美永續雙盈多重資產基金(新台幣)-後收配息型(本基金有相當比重投資於非投資等級之高風險債券且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "467498b1-c938-4ca7-991d-7fbbcff4e9f2",
+    "dupName": "台中銀數位時代基金B(配息型-新台幣)",
+    "masterId": "2af4659a-ad7c-4e94-a9c6-cad0a7f2284b",
+    "masterName": "台中銀數位時代基金B(配息型-新台幣)(本基金配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "ef69ef05-21c4-493d-a2d9-9680f026f9d5",
+    "dupName": "台新全球傘型基金之台新收益領航多重資產基金(後收月配)-新臺幣NB",
+    "masterId": "cde674f6-8025-4843-ad90-8a335f13aa81",
+    "masterName": "台新全球傘型基金之台新收益領航多重資產基金(後收月配)-新臺幣NB(本基金有相當比重投資於非投資等級之高風險債券且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "f87d073b-8e0e-424a-9397-b3b542925e8d",
+    "dupName": "瀚亞亞太高股息基金B-新台幣",
+    "masterId": "07c6b4cd-4ccb-4e4b-8a5c-01ece7991d42",
+    "masterName": "瀚亞亞太高股息基金B-新台幣(本基金配息來源可能為本金且基金並無保證收益及配息)",
+    "datesToBackfill": [],
+    "dupRowCount": 23
+  },
+  {
+    "dupId": "af67fd13-0846-4284-b36f-ebccbb444140",
+    "dupName": "富邦台美雙星多重資產基金-NB類型(新台幣)",
+    "masterId": "f3071b80-e963-4e13-bef8-632b3c3d3dce",
+    "masterName": "富邦台美雙星多重資產基金-NB類型(新台幣)(本基金有相當比重投資於非投資等級之高風險債券且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 20
+  },
+  {
+    "dupId": "f97a23f6-a0ba-4f9b-8267-e01076d7bfdd",
+    "dupName": "台新全球多元資產組合基金(月配息型)-新臺幣",
+    "masterId": "600ab08d-0109-4bc1-a2cb-21bdfd72cedb",
+    "masterName": "台新全球多元資產組合基金(月配息型)-新臺幣(本基金得投資於非投資等級之高風險債券基金且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 23
+  },
+  {
+    "dupId": "5da444b8-12aa-476c-a3fa-a855eb2919aa",
+    "dupName": "兆豐日本優勢多重資產基金-新台幣-累積型",
+    "masterId": "2334bb22-2a44-4ff6-8719-e4000172308a",
+    "masterName": "兆豐日本優勢多重資產基金-新台幣-累積型(本基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 20
+  },
+  {
+    "dupId": "2b400837-01ff-4e71-ba79-e9b5a9cc4ad3",
+    "dupName": "匯豐超核心多重資產基金-台幣不配息N",
+    "masterId": "ea18b536-9c9c-42d1-abf4-70c33d558b30",
+    "masterName": "匯豐超核心多重資產基金-台幣不配息N(本基金有一定比重投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "a96f56e7-cb23-4ee7-a820-27539357a144",
+    "dupName": "元大全球地產建設入息基金-新台幣A類型不配息",
+    "masterId": "0ce6cb8a-6373-43f8-8845-d53f778fa294",
+    "masterName": "元大全球地產建設入息基金-新台幣A類型不配息(本基金之配息來源可能為本金且並無保證收益及配息)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "cc33245d-e72c-4674-9c68-6a104f8013de",
+    "dupName": "元大全球不動產證券化基金-新台幣A類型不配息",
+    "masterId": "a5402ea8-9b69-4411-ab26-23f2eb9582c8",
+    "masterName": "元大全球不動產證券化基金-新台幣A類型不配息(基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "b15009c9-b4db-4587-8b0f-3e502fa76813",
+    "dupName": "東方匯理創新趨勢多重資產基金-AD 月配型(新臺幣)",
+    "masterId": "83cc9dbb-eb65-49ce-bf10-3e8fba8ca6c1",
+    "masterName": "東方匯理創新趨勢多重資產基金-AD 月配型(新臺幣)(本基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "7512438d-c482-4422-9ca0-b708731cc9ca",
+    "dupName": "中國信託ESG金融收益多重資產基金-臺幣NB",
+    "masterId": "c225d685-9585-4943-be90-319ec94f486a",
+    "masterName": "中國信託ESG金融收益多重資產基金-臺幣NB(本基金有相當比重投資於非投資等級之高風險債券且本基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "56e88723-9268-4d36-9766-1a5255ce03c1",
+    "dupName": "野村動態配置多重資產基金-累積類型新臺幣計價",
+    "masterId": "10a88097-cce7-409c-a9f2-9e0e9aaceb70",
+    "masterName": "野村動態配置多重資產基金-累積類型新臺幣計價(本基金有相當比重投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "cd1cfb8c-fd4a-4f4d-99b2-93c1af7bde51",
+    "dupName": "東方匯理CIO精選收益基金-ND 月配型(新臺幣)",
+    "masterId": "5d1a985a-83cd-4ccd-9d09-89f8057a7391",
+    "masterName": "東方匯理CIO精選收益基金-ND 月配型(新臺幣)(本基金有相當比重投資於非投資等級之高風險債券且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 23
+  },
+  {
+    "dupId": "4e5f59ec-dfec-4cab-b0d1-0c264a125f43",
+    "dupName": "安聯收益成長多重資產基金- N類型(月配息)-新臺幣",
+    "masterId": "7763071f-440c-4078-b337-1b26cf84ee12",
+    "masterName": "安聯收益成長多重資產基金- N類型(月配息)-新臺幣(本基金有相當比重投資於非投資等級之高風險債券且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 20
+  },
+  {
+    "dupId": "92e8a132-e036-49a3-bdd1-a1663ebd835a",
+    "dupName": "野村多元收益多重資產基金-S類型新臺幣計價",
+    "masterId": "f2e366dc-f7dd-41f7-8aba-0cce9f1c1ca3",
+    "masterName": "野村多元收益多重資產基金-S類型新臺幣計價(本基金有相當比重投資於非投資等級之高風險債券且並無保證收益)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "dd6fa1fc-00b3-434b-9ac4-61eae2113d99",
+    "dupName": "景順2031年樂活資產豐益組合基金累積型新台幣",
+    "masterId": "a3ab4f8f-07af-4589-ae23-e35a83a7c89a",
+    "masterName": "景順2031年樂活資產豐益組合基金累積型新台幣(本基金有一定比重得投資於非投資等級之高風險債券基金)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "1e8c5252-089b-4ea0-ac07-7bb41bcb68c5",
+    "dupName": "凱基未來樂活多重資產基金-新臺幣B(月配)",
+    "masterId": "f01ea8d3-ffe4-410f-a8f9-120dfbdbfd72",
+    "masterName": "凱基未來樂活多重資產基金-新臺幣B(月配)(本基金有相當比重投資於非投資等級之高風險債券且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "b2dc5388-c7a2-4852-9908-09e5a169b4bd",
+    "dupName": "路博邁台日雙星股票基金N月配(新臺幣)",
+    "masterId": "3a923b0b-cf08-41da-831c-fedf42b4a94a",
+    "masterName": "路博邁台日雙星股票基金N月配(新臺幣)(本基金配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 20
+  },
+  {
+    "dupId": "ada57a6b-def4-43b6-a6f5-ed64e02e02b5",
+    "dupName": "玉山多元收益組合基金-新台幣月配息型",
+    "masterId": "5b283c65-6e7a-41e7-8fa8-28bd661ba87c",
+    "masterName": "玉山多元收益組合基金-新台幣月配息型(本基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "69579ff2-1758-4145-8e92-b5536daed7a3",
+    "dupName": "野村亞太高股息基金季配型新臺幣計價",
+    "masterId": "4a719a32-fa46-41d0-b9ec-57e4324c8ef5",
+    "masterName": "野村亞太高股息基金季配型新臺幣計價(本基金之配息來源可能為本金且並無保證收益及配息)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "9ce2214e-598f-4a60-8ee6-f6eb7ea127be",
+    "dupName": "聯邦民生基礎建設股票入息基金-B類型(新臺幣)",
+    "masterId": "f1b65e57-0d58-43e2-b572-47961e85ff34",
+    "masterName": "聯邦民生基礎建設股票入息基金-B類型(新臺幣)((本基金配息來源可能為本金))",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "a2447ead-1be3-451d-92d9-4f2f614ad4f7",
+    "dupName": "野村環球時機多重資產基金-累積類型新臺幣計價",
+    "masterId": "11486379-9aed-41e1-9075-f6d39c22a19c",
+    "masterName": "野村環球時機多重資產基金-累積類型新臺幣計價(本基金有相當比重投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 20
+  },
+  {
+    "dupId": "5eb4770c-43d4-4cf9-a160-f45882c85c75",
+    "dupName": "兆豐收益增長多重資產基金-新台幣-配息型",
+    "masterId": "165f8079-708e-4312-8b74-d515c9b3d2c5",
+    "masterName": "兆豐收益增長多重資產基金-新台幣-配息型(本基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 20
+  },
+  {
+    "dupId": "6c527c21-7795-49f0-a3ff-cb07c2bb4bfb",
+    "dupName": "台新ESG新興市場債券基金(月配息型)－新臺幣",
+    "masterId": "3fd25ad0-31a5-4be9-9436-2e10726cf7b4",
+    "masterName": "台新ESG新興市場債券基金(月配息型)－新臺幣(本基金有相當比重投資於非投資等級之高風險債券且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "b39cd4d8-421b-4b6f-95ba-f8985bbb828a",
+    "dupName": "安聯收益成長多重資產基金- C類型(累積)-新臺幣",
+    "masterId": "041acd74-dc6f-4f3f-9b17-c34c951fd7d9",
+    "masterName": "安聯收益成長多重資產基金- C類型(累積)-新臺幣(本基金有相當比重投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "cf0b6f7c-9d97-4b5b-95a9-e1c8d9a57b0b",
+    "dupName": "瀚亞印度基金S類型-新臺幣",
+    "masterId": "19332bed-a3db-4a2b-a3c2-dd8bd644cbd4",
+    "masterName": "瀚亞印度基金S類型-新臺幣(本基金配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "6cde5bd2-ac7d-42af-a121-fab6735addb7",
+    "dupName": "復華全球短期收益基金-新臺幣",
+    "masterId": "6b4ad068-7191-4af7-a0e8-f642756bd0d8",
+    "masterName": "復華全球短期收益基金-新臺幣(本基金有一定比重得投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "44521fa7-2dec-466b-9f0e-b6858ab67566",
+    "dupName": "景順十年到期特選新興債券基金年配型新台幣",
+    "masterId": "64f4194a-5dc8-4b44-8851-672488d41122",
+    "masterName": "景順十年到期特選新興債券基金年配型新台幣(本基金有相當比重投資於非投資等級之高風險債券，且基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "9fdaf2d4-6b65-4cad-8fca-1b80e73a0c77",
+    "dupName": "玉山瑞騰基金",
+    "masterId": "244b1ec3-eea4-4515-ab2c-1e958663a331",
+    "masterName": "玉山瑞騰基金(本基金有相當比重投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "5f1c2d1f-aabd-4530-8beb-032e4dcf7c11",
+    "dupName": "路博邁優質企業債券基金N累積(新臺幣)",
+    "masterId": "23c6dc00-1951-45c8-a79c-56de96110c18",
+    "masterName": "路博邁優質企業債券基金N累積(新臺幣)(本基金有一定比重得投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "71f9ae55-deec-4027-993a-00fe1c696584",
+    "dupName": "宏利特別股息收益基金-B類型(新臺幣)",
+    "masterId": "c029ad06-948c-4a96-a50e-230baa6382f0",
+    "masterName": "宏利特別股息收益基金-B類型(新臺幣)(本基金配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "df783a95-5c2c-4ece-924a-4511b4e25e2a",
+    "dupName": "路博邁優質企業債券基金T累積(新臺幣)",
+    "masterId": "be1c5896-4a69-4952-a3ff-a666565bf2b7",
+    "masterName": "路博邁優質企業債券基金T累積(新臺幣)(本基金有一定比重得投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "e52ceaf3-36a6-42ec-b60f-dd7a01461dac",
+    "dupName": "統一全球動態多重資產基金-月配型(新台幣)",
+    "masterId": "fc21dbab-88cb-4785-8fc7-4470c0ab41dc",
+    "masterName": "統一全球動態多重資產基金-月配型(新台幣)(基金有相當比重投資於非投資等級之高風險債券且基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 23
+  },
+  {
+    "dupId": "d9c87d88-3e67-48c9-bc8a-97094a439db7",
+    "dupName": "復華全球債券基金",
+    "masterId": "106331ce-f488-4342-b1a9-9eddcb47b12a",
+    "masterName": "復華全球債券基金(本基金有一定比重得投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "4844b951-0ed4-4d00-a436-446be62eba93",
+    "dupName": "宏利亞太入息債券基金-C類型(新臺幣)",
+    "masterId": "a31a04c8-5c41-41cc-93df-e5da1844575c",
+    "masterName": "宏利亞太入息債券基金-C類型(新臺幣)(本基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "ffee49b7-2ecf-439d-b5ec-e54c8cfe58e1",
+    "dupName": "富達智慧醫療多重資產收益基金A股月配息型新臺幣計價級別",
+    "masterId": "9e215cde-79ca-4386-ad9e-c25883d3d862",
+    "masterName": "富達智慧醫療多重資產收益基金A股月配息型新臺幣計價級別(本基金有相當比重投資於非投資等級之高風險債券且配息來源可能為本金或收益平準金)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "ebf8a57a-c3b4-4749-9c57-bee38a0fab89",
+    "dupName": "合庫全球複合收益債券基金- NB月配型新台幣",
+    "masterId": "953f4862-8b12-4e63-9ce9-a6e1136a4e38",
+    "masterName": "合庫全球複合收益債券基金- NB月配型新台幣(本基金有一定比重投資於非投資等級之高風險債券且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "6387cfdc-c7c0-4303-97c2-8376a9fa0a47",
+    "dupName": "野村全球科技多重資產基金-S類型新臺幣",
+    "masterId": "59c30a02-4e74-4073-8412-50a57813b4e8",
+    "masterName": "野村全球科技多重資產基金-S類型新臺幣(本基金有相當比重投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "eeacd40b-8346-42ba-a44e-02242b015839",
+    "dupName": "宏利實質多重資產基金B類型(新臺幣)",
+    "masterId": "906ad7db-df4c-4bc0-81af-c4ecb072681c",
+    "masterName": "宏利實質多重資產基金B類型(新臺幣)(本基金有相當比重投資於非投資等級之高風險債券且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "9ff141de-50d0-4235-834e-dc91be75a62f",
+    "dupName": "大華銀新加坡房地產收益基金-TWD B",
+    "masterId": "202f2225-663b-4791-b76f-baf13df1034a",
+    "masterName": "大華銀新加坡房地產收益基金-TWD B(本基金有相當比重投資於非投資等級之高風險債券且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "7a6f3eff-2d36-40df-828b-055e36c7e7c3",
+    "dupName": "貝萊德全方位資產收益組合基金－新台幣累積類型",
+    "masterId": "56baa73f-81f6-4568-8769-079a7dd0f8eb",
+    "masterName": "貝萊德全方位資產收益組合基金－新台幣累積類型(基金有相當比重投資於非投資等級之高風險債券基金)",
+    "datesToBackfill": [],
+    "dupRowCount": 20
+  },
+  {
+    "dupId": "dcb1d7c7-0d6c-4382-9957-e11445b538d3",
+    "dupName": "安聯AI收益成長多重資產基金-A類型(累積)-新臺幣",
+    "masterId": "3740efe2-3c43-406f-9ad9-4808ddfc7794",
+    "masterName": "安聯AI收益成長多重資產基金-A類型(累積)-新臺幣(本基金有相當比重投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "6cdfe687-3837-4dd9-9707-33d0bcdc9fcd",
+    "dupName": "凱基未來樂活多重資產基金-新臺幣A(累積)",
+    "masterId": "e403b09f-02d1-477a-bd6e-2210e079c334",
+    "masterName": "凱基未來樂活多重資產基金-新臺幣A(累積)(本基金有相當比重投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "b3e06c21-bf08-44f7-ae94-c1a872775e4a",
+    "dupName": "富蘭克林華美多重資產收益基金-新臺幣TISA",
+    "masterId": "aad3c3e5-9be7-471e-b79a-99c90e25a91d",
+    "masterName": "富蘭克林華美多重資產收益基金-新臺幣TISA(本基金有相當比重投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "dfd6dfc7-a1e7-43c6-8a39-e851dee52e4f",
+    "dupName": "中國信託高評級策略收益債券基金- 臺幣NB",
+    "masterId": "c29bf08f-a3dd-47fe-8520-eb89fbba5c6f",
+    "masterName": "中國信託高評級策略收益債券基金- 臺幣NB(本基金有相當比重投資於非投資等級之高風險債券且本基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "7cf9a24c-286c-4c25-a9fd-cab1082a22c3",
+    "dupName": "野村全球短期收益基金-月配類型新臺幣計價",
+    "masterId": "2a57c422-a9d7-44ad-a055-e2e2388b9496",
+    "masterName": "野村全球短期收益基金-月配類型新臺幣計價(本基金之配息來源可能為本金且並無保證收益及配息)",
+    "datesToBackfill": [],
+    "dupRowCount": 20
+  },
+  {
+    "dupId": "8007ae1f-d9d9-439d-8cf8-a3307bf9ea50",
+    "dupName": "瀚亞印度基金B類型-新臺幣",
+    "masterId": "9eb192e4-ead0-432d-9753-e05c2ee5c735",
+    "masterName": "瀚亞印度基金B類型-新臺幣(本基金配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 20
+  },
+  {
+    "dupId": "d87dc147-6fec-43c3-9278-c5a11cace3ac",
+    "dupName": "摩根泛亞太股票入息基金-累積型",
+    "masterId": "2b3e497c-7d1f-42de-8933-6f2b8fd6deb6",
+    "masterName": "摩根泛亞太股票入息基金-累積型(本基金並無保證收益及配息)",
+    "datesToBackfill": [],
+    "dupRowCount": 23
+  },
+  {
+    "dupId": "70164ae7-c6ef-4fa7-a8a6-554441c1b329",
+    "dupName": "匯豐超核心優化多重資產基金-台幣不配息N",
+    "masterId": "ce90b2ee-67af-4191-a072-16df4de5cc62",
+    "masterName": "匯豐超核心優化多重資產基金-台幣不配息N(本基金有相當比重投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 20
+  },
+  {
+    "dupId": "74d96c54-b0d7-4952-b919-470755c38382",
+    "dupName": "富蘭克林華美多重資產收益基金-新台幣分配型",
+    "masterId": "9cdd7edf-98d4-462b-9df2-7dcaecba68dc",
+    "masterName": "富蘭克林華美多重資產收益基金-新台幣分配型(本基金有相當比重投資於非投資等級之高風險債券且基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "cb76ca07-4ade-4855-a800-f938136975a5",
+    "dupName": "宏利新興市場非投資等級債券基金-B類型(新臺幣)",
+    "masterId": "bf14e60e-7d43-403a-90df-b17df1b1e70c",
+    "masterName": "宏利新興市場非投資等級債券基金-B類型(新臺幣)(本基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "e0ab374d-7861-4ea4-aac1-5b708e95cd34",
+    "dupName": "聯邦高息策略多重資產基金-A累積型(新臺幣)",
+    "masterId": "df215eff-33db-4ec2-b57d-dfb7d5dca979",
+    "masterName": "聯邦高息策略多重資產基金-A累積型(新臺幣)((本基金有相當比重投資於非投資等級之高風險債券))",
+    "datesToBackfill": [],
+    "dupRowCount": 23
+  },
+  {
+    "dupId": "e321c497-d1c4-4c30-97d5-3742015c3753",
+    "dupName": "野村全球金融收益基金-月配類型新臺幣計價",
+    "masterId": "1aee6698-c350-4e27-a51a-f5814fb50b1e",
+    "masterName": "野村全球金融收益基金-月配類型新臺幣計價(本基金之配息來源可能為本金且並無保證收益及配息)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "abd0825e-bcee-4cef-9ba7-f99fb6b1ef16",
+    "dupName": "大華銀全球短年期投資等級債券基金-TWD A",
+    "masterId": "ae83e2b1-a969-4f69-9875-bbf6872b3f6b",
+    "masterName": "大華銀全球短年期投資等級債券基金-TWD A(本基金有一定比重投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "dbc9ebfd-8723-4aed-b5dc-b7e12dc835dc",
+    "dupName": "台新靈活入息債券基金(法人累積)－新臺幣",
+    "masterId": "21663067-d9d6-464e-8fba-bfad2381ad8c",
+    "masterName": "台新靈活入息債券基金(法人累積)－新臺幣(本基金有一定比重得投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "4460665c-6cae-4b26-a99e-46803fe5a32a",
+    "dupName": "台新全球傘型基金之台新收益領航多重資產基金(累積)-新臺幣A",
+    "masterId": "0b24b92a-e24f-4e71-ba51-16c20fc24b3f",
+    "masterName": "台新全球傘型基金之台新收益領航多重資產基金(累積)-新臺幣A(本基金有相當比重投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "1131e34e-bfbe-401e-a9ac-908dae5f5ada",
+    "dupName": "第一金全球富裕國家債券基金-累積型-新臺幣-I",
+    "masterId": "bbf411b5-d493-44dc-a9d9-58f310db6978",
+    "masterName": "第一金全球富裕國家債券基金-累積型-新臺幣-I(本基金有一定比重得投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "c0cd536b-a4e2-4b37-9f33-def1d947abe6",
+    "dupName": "聯邦環太平洋平衡基金-NA類型(新臺幣)",
+    "masterId": "7c48b719-5a54-4b49-96c1-221788cb4c38",
+    "masterName": "聯邦環太平洋平衡基金-NA類型(新臺幣)((本基金有相當比重投資於非投資等級之高風險債券))",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "c98f9718-132d-4a55-b842-c236e799822e",
+    "dupName": "施羅德台美雙利多重資產基金(新台幣)－A累積型",
+    "masterId": "80bea828-aec5-4d93-93ae-f8cf825125f8",
+    "masterName": "施羅德台美雙利多重資產基金(新台幣)－A累積型(本基金有相當比重投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 23
+  },
+  {
+    "dupId": "c9a34365-e7af-4bae-8ec8-5194c4e7e79f",
+    "dupName": "聯博全球非投資等級債券基金-N類型(新台幣)",
+    "masterId": "a0585b55-0ae6-4604-b571-b42132204617",
+    "masterName": "聯博全球非投資等級債券基金-N類型(新台幣)(基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "16c45420-07d5-4784-81ff-91c04134f229",
+    "dupName": "野村全球正向效應成長基金-累積N類型新臺幣",
+    "masterId": "c2df94c9-2c9e-47d4-ac15-6ec8de77a541",
+    "masterName": "野村全球正向效應成長基金-累積N類型新臺幣(本基金非屬環境、社會及治理相關主題基金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "18189d57-2595-44b1-a406-0e82f1f1e752",
+    "dupName": "復華高益策略組合基金",
+    "masterId": "5ff126bf-c64e-4250-b3e9-5bff3230334d",
+    "masterName": "復華高益策略組合基金(本基金有相當比重投資於持有非投資等級高風險債券之基金)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "215a050a-aeff-44bc-bc63-df8452cd0804",
+    "dupName": "富邦台美雙星多重資產基金-B類型(新台幣)",
+    "masterId": "d4be47af-9b4a-430c-b266-f181dda12cac",
+    "masterName": "富邦台美雙星多重資產基金-B類型(新台幣)(本基金有相當比重投資於非投資等級之高風險債券且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 20
+  },
+  {
+    "dupId": "1b958df0-84d9-4c9a-946e-7be10dee6a77",
+    "dupName": "富蘭克林華美全球非投資等級債券基金-新台幣B分配型",
+    "masterId": "fd067540-bece-4740-8e3b-a75ce6b8663b",
+    "masterName": "富蘭克林華美全球非投資等級債券基金-新台幣B分配型(本基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "1c87c243-7fda-441d-bda4-de839f3104b7",
+    "dupName": "野村全天候組合基金-累積類型新臺幣計價",
+    "masterId": "ac6ec7fb-b006-4c80-9b3f-5fbc97acd3c7",
+    "masterName": "野村全天候組合基金-累積類型新臺幣計價(本基金有相當比重投資於非投資等級之高風險債券基金)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "7893ae35-10a5-4e3e-95ed-45504169c349",
+    "dupName": "野村亞太高股息基金累積型新臺幣計價",
+    "masterId": "b49f9101-c7df-4c92-b48a-24d0386d7a1b",
+    "masterName": "野村亞太高股息基金累積型新臺幣計價(本基金並無保證收益)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "22c64579-b1bc-4349-8360-5292e812b98b",
+    "dupName": "摩根大美國領先收成多重資產基金－累積數位型（新臺幣）",
+    "masterId": "53a6511a-e88e-46ce-9c6e-1d91eb8122ab",
+    "masterName": "摩根大美國領先收成多重資產基金－累積數位型（新臺幣）(本基金有相當比重投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 20
+  },
+  {
+    "dupId": "85e4ad7d-8a35-4e01-a7e8-0ffa3c94fd18",
+    "dupName": "瀚亞多重收益優化組合基金S類型-新臺幣",
+    "masterId": "99cf4081-7966-4431-8e55-8f86d16f1bc6",
+    "masterName": "瀚亞多重收益優化組合基金S類型-新臺幣(本基金得投資於非投資等級之高風險債券基金且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "a325d74a-c7be-45ee-919a-f1f1c137716b",
+    "dupName": "富蘭克林華美亞太平衡基金-新台幣(分配型)",
+    "masterId": "460b257a-f9d3-435d-901f-04edc5f45914",
+    "masterName": "富蘭克林華美亞太平衡基金-新台幣(分配型)(本基金有相當比重投資於非投資等級之高風險債券且基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "dddce472-7254-4767-9309-8a74267c9919",
+    "dupName": "玉山美國投資級企業債券基金-新臺幣累積型",
+    "masterId": "485580b3-71fc-4385-8ced-a9061d034112",
+    "masterName": "玉山美國投資級企業債券基金-新臺幣累積型(本基金有一定比重得投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "2804b311-a7ba-4659-9d82-401cfaa6f0b3",
+    "dupName": "聯邦高息策略多重資產基金-B配息型(新臺幣)",
+    "masterId": "bde052c4-1bc3-46a7-b0c8-8817186fde3c",
+    "masterName": "聯邦高息策略多重資產基金-B配息型(新臺幣)((本基金有相當比重投資於非投資等級之高風險債券且配息來源可能為本金))",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "f0984296-03f5-4d20-971d-2272596ce487",
+    "dupName": "華南永昌多重資產入息平衡基金(月配新台幣)",
+    "masterId": "57038d2e-acbd-42cb-9dec-a5513a850244",
+    "masterName": "華南永昌多重資產入息平衡基金(月配新台幣)(本基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "e373063d-0eff-468c-a350-ff4bf81acb34",
+    "dupName": "富蘭克林華美優選非投資等級債券基金-新臺幣NB分配型",
+    "masterId": "9ef19d2f-8c33-4e55-a475-eba50b31b701",
+    "masterName": "富蘭克林華美優選非投資等級債券基金-新臺幣NB分配型(本基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "8381c320-f032-41c4-8f02-164244170ca3",
+    "dupName": "野村全天候環球債券基金-S類型新臺幣計價",
+    "masterId": "a933bbe8-96bb-42ed-9d57-2e060756518f",
+    "masterName": "野村全天候環球債券基金-S類型新臺幣計價(本基金有一定比重投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 20
+  },
+  {
+    "dupId": "f6667ce7-fc86-48db-b73d-75cdf7742e4d",
+    "dupName": "聯博美國傘型基金之聯博美國多重資產收益基金-A2類型(新台幣)",
+    "masterId": "96ee9fb2-107d-4945-9cb0-19c167ee953f",
+    "masterName": "聯博美國傘型基金之聯博美國多重資產收益基金-A2類型(新台幣)(本基金得投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "86cb69bc-6751-43e6-8a06-8ef19f2d9be8",
+    "dupName": "合庫全球核心基礎建設收益基金-NB類(月配型)新台幣",
+    "masterId": "00449985-a840-492e-9d2b-d2a029e0c049",
+    "masterName": "合庫全球核心基礎建設收益基金-NB類(月配型)新台幣(本基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "eccb9513-2ace-4f4e-b43a-6e216b0fbab1",
+    "dupName": "中國信託科技趨勢多重資產基金-臺幣A",
+    "masterId": "f5cbc964-4a05-41a6-94c5-5626ddac0cf9",
+    "masterName": "中國信託科技趨勢多重資產基金-臺幣A(本基金有相當比重投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "8f232a2f-ec0e-481f-aaac-0fd2d61cbec1",
+    "dupName": "安聯AI收益成長多重資產基金-HN類型(月配息)-新臺幣(避險)",
+    "masterId": "0a47f658-ff28-461c-aff1-8a6b5684d2f2",
+    "masterName": "安聯AI收益成長多重資產基金-HN類型(月配息)-新臺幣(避險)(本基金有相當比重投資於非投資等級之高風險債券且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "9191e22b-4317-42f2-9001-ac7f1ae7c8f6",
+    "dupName": "瑞銀優質精選收益基金 (台幣) B 類型 (月配息)",
+    "masterId": "365b1d39-24d6-4864-8609-1b2abf151445",
+    "masterName": "瑞銀優質精選收益基金 (台幣) B 類型 (月配息)(本基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 20
+  },
+  {
+    "dupId": "1414161f-9d28-4fcc-995d-e85a230422dd",
+    "dupName": "路博邁全球策略收益債券基金T月配(新臺幣)",
+    "masterId": "89b440da-130c-4be8-8287-75ca61ea1638",
+    "masterName": "路博邁全球策略收益債券基金T月配(新臺幣)(本基金有一定比重得投資於非投資等級之高風險債券且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "9fb64dcc-2f9b-4b6a-87b3-de80e19c7310",
+    "dupName": "野村全球正向效應成長基金-季配N類型新臺幣",
+    "masterId": "a1fbef5e-5cc8-4d3c-94a2-9781907f1d9b",
+    "masterName": "野村全球正向效應成長基金-季配N類型新臺幣(本基金配息來源可能為本金且非屬環境、社會及治理相關主題基金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "621044a7-f9e2-40b0-b800-a24bbd436cf4",
+    "dupName": "富達全球多重資產收益組合基金A股月配息型新臺幣計價級別",
+    "masterId": "515883d2-3348-4044-8ef2-90f3919ba405",
+    "masterName": "富達全球多重資產收益組合基金A股月配息型新臺幣計價級別(本基金得投資於非投資等級之高風險債券基金且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "74e6fae1-ec80-4ff9-9bd0-54f67f7a5862",
+    "dupName": "台新全球多元資產組合基金(累積型)-新臺幣",
+    "masterId": "87fdd56e-d383-4adc-9549-37fd7d2fe0f1",
+    "masterName": "台新全球多元資產組合基金(累積型)-新臺幣(本基金得投資於非投資等級之高風險債券基金)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "a8ac86a7-b532-4c80-a949-ba773fcb3ed2",
+    "dupName": "永豐創新醫療多重資產基金-新台幣月配類型",
+    "masterId": "40631215-0b81-4738-9560-9cbc91d69120",
+    "masterName": "永豐創新醫療多重資產基金-新台幣月配類型(本基金有相當比重投資於非投資等級之高風險債券且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "a9558bc8-0094-4fd9-bce9-c7c71c577d1b",
+    "dupName": "兆豐日本優勢多重資產基金-新台幣-配息型",
+    "masterId": "ef3815a6-47c6-4228-b3ca-144113bc86c0",
+    "masterName": "兆豐日本優勢多重資產基金-新台幣-配息型(本基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 20
+  },
+  {
+    "dupId": "422d766f-b9ac-442b-94bc-b86af21c0dba",
+    "dupName": "台新全球傘型基金之台新收益領航多重資產基金(月配)-新臺幣B",
+    "masterId": "59707707-c5af-464e-bc8c-bcb91154255a",
+    "masterName": "台新全球傘型基金之台新收益領航多重資產基金(月配)-新臺幣B(本基金有相當比重投資於非投資等級之高風險債券且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "e44ee3ab-208e-4605-b057-4420ef87545e",
+    "dupName": "安聯新興債券收益組合基金- HA類型(累積)-新臺幣(避險)",
+    "masterId": "d49f819e-27b1-4965-b244-8dbdb86c3dc2",
+    "masterName": "安聯新興債券收益組合基金- HA類型(累積)-新臺幣(避險)(本基金有一定比例之投資包含高風險非投資等級債券基金)",
+    "datesToBackfill": [],
+    "dupRowCount": 23
+  },
+  {
+    "dupId": "5b1e6443-02c5-4e32-9d69-4ca60d6214b6",
+    "dupName": "安聯目標收益基金-B類型(月配息)-新臺幣",
+    "masterId": "35c36e3b-ce37-4042-8aae-600a97a58290",
+    "masterName": "安聯目標收益基金-B類型(月配息)-新臺幣(本基金主要係投資於高風險非投資等級債券基金且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "df89b954-1724-4106-96d9-3f957caec7d0",
+    "dupName": "台中銀大發基金B(配息型-新台幣)",
+    "masterId": "2a12bb53-8889-4c6b-a3ab-62d17474b061",
+    "masterName": "台中銀大發基金B(配息型-新台幣)(本基金配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 23
+  },
+  {
+    "dupId": "60ebb416-57b8-4591-95c2-ec2030d77516",
+    "dupName": "富蘭克林華美特別股收益基金-新台幣NB分配型",
+    "masterId": "9b33053c-73df-453a-b756-a0d685931442",
+    "masterName": "富蘭克林華美特別股收益基金-新台幣NB分配型(本基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 20
+  },
+  {
+    "dupId": "61805382-b5d6-4c8f-a0b6-a2c98b953b53",
+    "dupName": "永豐ESG全球數位基礎建設基金-新台幣月配類型",
+    "masterId": "1b11b4d3-ce23-4988-b4ce-d8c05c2bbf66",
+    "masterName": "永豐ESG全球數位基礎建設基金-新台幣月配類型(本基金配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "ea9f9737-99ff-422e-96e2-aa00f0db205d",
+    "dupName": "野村多元收益多重資產基金-TISA類型新臺幣計價",
+    "masterId": "e33d6f5c-7807-4f7f-9e60-9fe5306522e4",
+    "masterName": "野村多元收益多重資產基金-TISA類型新臺幣計價(本基金有相當比重投資於非投資等級之高風險債券且並無保證收益)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "e68976e9-f333-4971-9d5c-c4fd5669b720",
+    "dupName": "聯博美國傘型基金之聯博美國成長入息基金-A2類型(新台幣)",
+    "masterId": "2332eb85-977b-4ee1-b0be-89a2da7ff7c2",
+    "masterName": "聯博美國傘型基金之聯博美國成長入息基金-A2類型(新台幣)(本基金並無保證收益及配息)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "6f19b899-8777-4f5f-acf9-ae60d11278a5",
+    "dupName": "聯邦永騰亞洲非投資等級債券基金-A類型(新臺幣)",
+    "masterId": "e0031b4f-17d6-46f6-b833-cfde919c8544",
+    "masterName": "聯邦永騰亞洲非投資等級債券基金-A類型(新臺幣)((本基金之配息來源可能為本金))",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "ebda908b-7899-4d89-94b5-400654058803",
+    "dupName": "富蘭克林華美全球非投資等級債券基金-新台幣NC分配型",
+    "masterId": "dad62bbf-d5e8-411d-b7dd-6bbb1e219fa9",
+    "masterName": "富蘭克林華美全球非投資等級債券基金-新台幣NC分配型(本基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "571bfd3d-870e-46f1-8f14-ac346f928756",
+    "dupName": "野村全球正向效應成長基金-季配類型新臺幣",
+    "masterId": "22eb38b3-df2a-457c-a97a-8cb607ff1642",
+    "masterName": "野村全球正向效應成長基金-季配類型新臺幣(本基金配息來源可能為本金且非屬環境、社會及治理相關主題基金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "6387b07a-850c-4ab4-bcc0-9bbdf63f6c6c",
+    "dupName": "中國信託科技趨勢多重資產基金-臺幣NB",
+    "masterId": "6d6aa19b-b2e8-4ef4-8f59-c8b0b8c27f9b",
+    "masterName": "中國信託科技趨勢多重資產基金-臺幣NB(本基金有相當比重投資於非投資等級之高風險債券且本基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "6756f361-0bc3-48db-9c87-463c5c160261",
+    "dupName": "富邦雙核心戰略多重資產基金-NB類型(新台幣)",
+    "masterId": "bf9a387b-c5ae-4469-9fd9-14dffebd311c",
+    "masterName": "富邦雙核心戰略多重資產基金-NB類型(新台幣)(本基金有相當比重投資於非投資等級之高風險債券且配息來源可能為本金及收益平準金)",
+    "datesToBackfill": [],
+    "dupRowCount": 20
+  },
+  {
+    "dupId": "697b34c0-82dd-404e-a838-ab525330aaa2",
+    "dupName": "野村美利堅非投資等級債券基金-月配N類型新臺幣計價",
+    "masterId": "871913f0-957a-4cad-9318-363877bf7162",
+    "masterName": "野村美利堅非投資等級債券基金-月配N類型新臺幣計價(本基金配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 20
+  },
+  {
+    "dupId": "f792816e-2f36-4767-be15-ead5d59ffd6d",
+    "dupName": "景順三至六年機動到期優選新興債券基金累積型新台幣",
+    "masterId": "bf492ee7-d6b6-4f87-b218-497b1f7b2d2a",
+    "masterName": "景順三至六年機動到期優選新興債券基金累積型新台幣(本基金有相當比重投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "544c440e-435f-4dd0-ad25-67a6a3421c83",
+    "dupName": "宏利新興市場非投資等級債券基金-C類型(新臺幣)",
+    "masterId": "c27aca80-0f89-47ce-bc2a-b3d961f8a540",
+    "masterName": "宏利新興市場非投資等級債券基金-C類型(新臺幣)(本基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "4be2b927-ab2f-4240-9584-945c28e8735d",
+    "dupName": "永豐全球基礎建設及公用事業投資等級債券基金-新台幣月配類型",
+    "masterId": "5cf0e14e-980e-4a62-b03c-333841acfa01",
+    "masterName": "永豐全球基礎建設及公用事業投資等級債券基金-新台幣月配類型(本基金有一定比重得投資於非投資等級之高風險債券且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 20
+  },
+  {
+    "dupId": "06832271-47f2-46e0-b287-4e5e7a8836d0",
+    "dupName": "凱基未來世代關鍵收息多重資產基金-新臺幣NB(月配)",
+    "masterId": "5c8eb965-c638-4c0a-8ff3-28ed5f32915a",
+    "masterName": "凱基未來世代關鍵收息多重資產基金-新臺幣NB(月配)(本基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "991f4bc4-6250-46cd-9ba1-47bcc0305a9a",
+    "dupName": "匯豐超核心優化多重資產基金-台幣月配息AM2",
+    "masterId": "336df78a-e6b2-4747-9638-027e1381d1a0",
+    "masterName": "匯豐超核心優化多重資產基金-台幣月配息AM2(本基金有相當比重投資於非投資等級之高風險債券且本基金配息來源可能為本金及收益平準金)",
+    "datesToBackfill": [],
+    "dupRowCount": 20
+  },
+  {
+    "dupId": "b25e908b-77df-4813-971e-e2088f4ac97e",
+    "dupName": "聯博全球非投資等級債券基金-TT類型(新台幣)",
+    "masterId": "2b849385-0eed-4e68-875c-9c76b2b8f8df",
+    "masterName": "聯博全球非投資等級債券基金-TT類型(新台幣)(基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 20
+  },
+  {
+    "dupId": "0d2845f7-dd28-4eaa-8c18-edc8284177c4",
+    "dupName": "大華銀新加坡房地產收益基金-TWD NB",
+    "masterId": "c8b343af-231d-4e4b-9392-505991ed45f6",
+    "masterName": "大華銀新加坡房地產收益基金-TWD NB(本基金有相當比重投資於非投資等級之高風險債券且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "c9bcd922-8fce-4189-a75c-9612d465d701",
+    "dupName": "東方匯理CIO精選保守基金-N2 累積型(新臺幣)",
+    "masterId": "577a1dee-ca11-4611-8059-5f7c8fbfefeb",
+    "masterName": "東方匯理CIO精選保守基金-N2 累積型(新臺幣)(本基金有相當比重投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 23
+  },
+  {
+    "dupId": "d498e3b4-c1d7-405d-8122-db4a79c21b09",
+    "dupName": "東方匯理CIO精選收益基金-A2 累積型(新臺幣)",
+    "masterId": "d37f0813-74e4-456f-80a2-ecabaff28937",
+    "masterName": "東方匯理CIO精選收益基金-A2 累積型(新臺幣)(本基金有相當比重投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 23
+  },
+  {
+    "dupId": "e3181a05-fecf-44fb-8699-3f5fcc1315d7",
+    "dupName": "台新靈活入息債券基金(後收月配)－新臺幣",
+    "masterId": "ab663024-b2d4-4512-b176-c5e53c85f2b3",
+    "masterName": "台新靈活入息債券基金(後收月配)－新臺幣(本基金有一定比重得投資於非投資等級之高風險債券且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "d44ba79e-2910-49a5-969f-542d539e3920",
+    "dupName": "瀚亞策略印度傘型基金之印度策略收益平衡基金B類型新台幣",
+    "masterId": "3f754404-4097-49f1-9129-c8fccd6750e3",
+    "masterName": "瀚亞策略印度傘型基金之印度策略收益平衡基金B類型新台幣(本子基金有相當比重投資於非投資等級之高風險債券且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "950b7675-9ae7-4e6f-bd5a-2cba20c56308",
+    "dupName": "野村台灣高股息基金-累積類型",
+    "masterId": "4fe4e1de-f19e-4e81-a275-731d78e35e38",
+    "masterName": "野村台灣高股息基金-累積類型(本基金並無保證收益)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "184d6900-da6d-48f8-a3e7-61f2c157a7db",
+    "dupName": "富邦歐亞絲路多重資產型基金-B類型(新台幣)",
+    "masterId": "4705a07c-6dbd-4903-aa96-1bfb1ec4eabe",
+    "masterName": "富邦歐亞絲路多重資產型基金-B類型(新台幣)(本基金有相當比重投資於非投資等級之高風險債券且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "a3748059-6b64-411a-8e00-a8468f7e823f",
+    "dupName": "安聯四季豐收債券組合基金-A類型(累積)-新臺幣",
+    "masterId": "175cc8c5-9033-4db0-83a6-cc27451680cf",
+    "masterName": "安聯四季豐收債券組合基金-A類型(累積)-新臺幣(本基金有一定比例之投資包含高風險非投資等級債券基金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "a9c98c3a-caf2-4a61-8c84-0a3f3623eec9",
+    "dupName": "富達未來通訊多重資產收益基金A股月配息型新臺幣計價級別",
+    "masterId": "41779c82-d365-4812-8c00-a464e55abdef",
+    "masterName": "富達未來通訊多重資產收益基金A股月配息型新臺幣計價級別(本基金有相當比重投資於非投資等級之高風險債券且配息來源可能為本金或收益平準金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "0b78b0f3-45f8-4e07-8704-a0c86933ef3a",
+    "dupName": "施羅德中國非投資等級債券基金-分配型",
+    "masterId": "0965cb32-1288-42c1-b18d-6b49421ce82a",
+    "masterName": "施羅德中國非投資等級債券基金-分配型(基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "ad7fa4a8-efdc-4762-ad5e-c16c4f59ac1f",
+    "dupName": "中國信託高評級策略收益債券基金- 臺幣A",
+    "masterId": "2defd85d-179a-4482-adf4-12f727141c6c",
+    "masterName": "中國信託高評級策略收益債券基金- 臺幣A(本基金有相當比重投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 20
+  },
+  {
+    "dupId": "ab36ded7-c8c7-4ef8-9050-1673deb0b2d9",
+    "dupName": "復華全球戰略配置強基金-新臺幣",
+    "masterId": "6896b899-90a4-4678-a634-5bcbfbbe6a71",
+    "masterName": "復華全球戰略配置強基金-新臺幣(本基金有相當比重投資於持有非投資等級高風險債券之基金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "b642ad11-2a50-4810-8239-a24362e39897",
+    "dupName": "宏利澳洲優選債券收益基金B類型(新臺幣)",
+    "masterId": "1ba432b6-5fbe-4760-a966-b3c1987397b9",
+    "masterName": "宏利澳洲優選債券收益基金B類型(新臺幣)(本基金有一定比重得投資於非投資等級之高風險債券且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "0f79e4b8-f4de-4257-b022-c3d3a1c3642a",
+    "dupName": "聯博多重資產傘型基金之聯博亞太多重資產基金-AD類型(新台幣)",
+    "masterId": "c18551db-7141-40b8-a0d5-b847d010f35a",
+    "masterName": "聯博多重資產傘型基金之聯博亞太多重資產基金-AD類型(新台幣)(本基金得投資於非投資等級之高風險債券且配息來源可能為本金及收益平準金)",
+    "datesToBackfill": [],
+    "dupRowCount": 23
+  },
+  {
+    "dupId": "987f6969-609e-4105-bf3a-6ca24128483e",
+    "dupName": "瀚亞環球智慧數據股息基金 S類型 - 新台幣",
+    "masterId": "ef83fd35-f70c-402f-81f0-28f296883044",
+    "masterName": "瀚亞環球智慧數據股息基金 S類型 - 新台幣(本基金配息來源可能為本金且基金並無保證收益及配息)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "46ac99ed-7219-467a-8d5b-e3ae7903755b",
+    "dupName": "野村環球時機多重資產基金-累積N類型新臺幣計價",
+    "masterId": "6e526dba-3c7d-49fe-9b0a-3eae46a87c33",
+    "masterName": "野村環球時機多重資產基金-累積N類型新臺幣計價(本基金有相當比重投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 20
+  },
+  {
+    "dupId": "6817492e-3e58-4fb1-8b4f-5ee53bafa382",
+    "dupName": "路博邁ESG新興市場債券基金N月配(新臺幣)",
+    "masterId": "ca277126-9a7f-4113-8370-66938017d7e1",
+    "masterName": "路博邁ESG新興市場債券基金N月配(新臺幣)(本基金有相當比重投資於非投資等級之高風險債券且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "46f0299b-986f-41ca-8974-b214a43bdf72",
+    "dupName": "東方匯理實質收息多重資產基金-AD 月配型(新臺幣)",
+    "masterId": "3acd4b5c-d245-4b25-8ce1-d3d7cc9acf2d",
+    "masterName": "東方匯理實質收息多重資產基金-AD 月配型(新臺幣)(本基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "6b6dc68f-d38b-45a0-91ab-fda85e32ac33",
+    "dupName": "富達亞洲非投資等級債券基金I股月配息型新臺幣計價級別",
+    "masterId": "e92d6c61-3f54-430e-af55-53ee9220a820",
+    "masterName": "富達亞洲非投資等級債券基金I股月配息型新臺幣計價級別(本基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "718cc151-dcf0-4da8-8da6-ec30852aeb8d",
+    "dupName": "台新ESG新興市場債券基金(法人累積型)－新臺幣",
+    "masterId": "e1e42c9f-99cb-4982-8cb3-cd996b470807",
+    "masterName": "台新ESG新興市場債券基金(法人累積型)－新臺幣(本基金有相當比重投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "1d9751f8-ee93-4c75-af40-5989d1e1bf88",
+    "dupName": "野村策略轉機多重資產基金-月配N類型新臺幣計價",
+    "masterId": "ee4f00aa-2f40-419f-bacc-d38aaf9a20b5",
+    "masterName": "野村策略轉機多重資產基金-月配N類型新臺幣計價(本基金有相當比重投資於非投資等級之高風險債券且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "207be21f-53c4-4e56-add8-ff33c2fc2ec2",
+    "dupName": "玉山美國投資級企業債券基金-新臺幣月配息型",
+    "masterId": "616132c6-0c3e-4c99-bfe7-9feaccdc9a1f",
+    "masterName": "玉山美國投資級企業債券基金-新臺幣月配息型(本基金有一定比重得投資於非投資等級之高風險債券且基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 20
+  },
+  {
+    "dupId": "6db63599-c69a-418b-a920-b2abb77e197b",
+    "dupName": "安聯四季雙收入息組合基金-A類型(累積)-新臺幣",
+    "masterId": "9c6a2d6e-172f-43c7-914f-2dfe3ffc6858",
+    "masterName": "安聯四季雙收入息組合基金-A類型(累積)-新臺幣(本基金並無保證收益及配息)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "eb162c30-f10c-4fb0-bd08-e51d33eae3b7",
+    "dupName": "宏利七年階梯到期新興市場債券基金A類型(台幣)",
+    "masterId": "ef690029-c6ec-4799-8ef1-4eb650b55b36",
+    "masterName": "宏利七年階梯到期新興市場債券基金A類型(台幣)(本基金有相當比重投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "51d24118-40c0-4103-9a75-8c60c2b071c6",
+    "dupName": "野村環球非投資等級債券基金-月配類型新臺幣計價",
+    "masterId": "2e9cb0ec-13f6-45f9-9b14-5b78242bdbd8",
+    "masterName": "野村環球非投資等級債券基金-月配類型新臺幣計價(本基金配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 20
+  },
+  {
+    "dupId": "56069b95-6ab4-40b7-8ead-22169c83d2ac",
+    "dupName": "合庫AI多重資產基金－B類（月配型）台幣",
+    "masterId": "5abf80b9-c993-4d64-b463-02d53aaf35f2",
+    "masterName": "合庫AI多重資產基金－B類（月配型）台幣(本基金有相當比重投資於非投資等級之高風險債券且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "5745637c-e8c0-4c9d-b73a-2407a08d0d87",
+    "dupName": "玉山全球生態友善ESG多重資產基金-新臺幣N月配息型",
+    "masterId": "0128fda6-6c43-457f-a7aa-9d86275fd6c0",
+    "masterName": "玉山全球生態友善ESG多重資產基金-新臺幣N月配息型(本基金有相當比重投資於非投資等級之高風險債券且基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "6dd210eb-6862-4c63-b54e-f87d53a5e4b3",
+    "dupName": "宏利亞洲收益成長多重資產基金NB類型(新臺幣)",
+    "masterId": "d9d16123-b969-4e6e-a5d5-a6beeea49843",
+    "masterName": "宏利亞洲收益成長多重資產基金NB類型(新臺幣)(本基金有相當比重投資於非投資等級之高風險債券且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "6dc06bfb-4812-4023-87b2-e6c25f300751",
+    "dupName": "東方匯理全球淨零碳排企業債券基金-ND 月配型(新臺幣)",
+    "masterId": "5eb941cf-23b4-4478-8bcf-1d2e80e23402",
+    "masterName": "東方匯理全球淨零碳排企業債券基金-ND 月配型(新臺幣)(本基金有一定比重得投資於非投資等級之高風險債券且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "72cbe08f-6a83-4402-8a87-4eb960a2d08a",
+    "dupName": "瑞銀2027年到期優選新興市場債券基金 (台幣) A 類型 (累積)",
+    "masterId": "a871fbd6-a194-46b0-9203-61b2f9dcff98",
+    "masterName": "瑞銀2027年到期優選新興市場債券基金 (台幣) A 類型 (累積)(本基金有相當比重投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 20
+  },
+  {
+    "dupId": "502e7040-5857-4583-9836-e2aded3d2488",
+    "dupName": "元大全球不動產證券化基金-新台幣B類型配息",
+    "masterId": "6b7ad26a-7ba5-47be-b0c3-41973c5aa1bf",
+    "masterName": "元大全球不動產證券化基金-新台幣B類型配息(基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "54d7ca9b-f532-42f4-9fab-93d6ea1e4421",
+    "dupName": "合庫全球核心基礎建設收益基金-B類(月配型)新台幣",
+    "masterId": "32edad58-ece9-4ab8-bf1d-5c8c24d50222",
+    "masterName": "合庫全球核心基礎建設收益基金-B類(月配型)新台幣(本基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "c2abf3cb-7ec5-4536-af7c-5a3ddb0428df",
+    "dupName": "東方匯理美元核心收益債券基金-AD 月配型(新臺幣)",
+    "masterId": "6c83812e-c312-4162-a7f8-56450bd40b05",
+    "masterName": "東方匯理美元核心收益債券基金-AD 月配型(新臺幣)(本基金有一定比重得投資於非投資等級之高風險債券且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "24771a85-0bb2-4ad4-bfa5-85346bbda934",
+    "dupName": "宏利澳洲優選債券收益基金A類型(新臺幣)",
+    "masterId": "23027c74-a272-4afe-893d-9f251d1219be",
+    "masterName": "宏利澳洲優選債券收益基金A類型(新臺幣)(本基金有一定比重得投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "497cc11c-b010-44d6-bb0b-d3d2d1b1f5a8",
+    "dupName": "野村環球時機多重資產基金-S類型新臺幣計價",
+    "masterId": "75533552-33b2-48b9-9cae-cbb27bb087a7",
+    "masterName": "野村環球時機多重資產基金-S類型新臺幣計價(本基金有相當比重投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 20
+  },
+  {
+    "dupId": "761e17a3-3d7f-43dc-882a-3e7be91c484f",
+    "dupName": "安聯特別收益多重資產基金- HA類型(累積)-新臺幣(避險)",
+    "masterId": "6f3175ed-a371-4ef0-b62c-ff5b725bd334",
+    "masterName": "安聯特別收益多重資產基金- HA類型(累積)-新臺幣(避險)(本基金有相當比重投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 20
+  },
+  {
+    "dupId": "48fe4fd4-a040-4467-a074-b2c06fa9c60a",
+    "dupName": "安聯收益成長多重資產基金-B類型(月配息)-新臺幣",
+    "masterId": "661ac143-4938-449e-b892-80588b8e0b7a",
+    "masterName": "安聯收益成長多重資產基金-B類型(月配息)-新臺幣(本基金有相當比重投資於非投資等級之高風險債券且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 20
+  },
+  {
+    "dupId": "2ebb9b44-0c4a-4955-8a9f-8fc240a57cae",
+    "dupName": "路博邁台灣5G股票基金T月配級別(新臺幣)",
+    "masterId": "7497007d-6343-4006-a6a1-5635077cc5e9",
+    "masterName": "路博邁台灣5G股票基金T月配級別(新臺幣)(基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "4900e08e-d04e-48f2-be52-fbdc5436a36d",
+    "dupName": "復華奧林匹克全球優勢組合基金-新臺幣B",
+    "masterId": "95120d2b-df87-4d01-8c47-35d7a59535dc",
+    "masterName": "復華奧林匹克全球優勢組合基金-新臺幣B(本基金有相當比重投資於持有非投資等級高風險債券之基金且基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "95020c64-d62c-44a9-8238-82e307828307",
+    "dupName": "聯邦民生基礎建設股票入息基金-A類型(新臺幣)",
+    "masterId": "aaa76525-8b9c-40c6-be68-34799bdcc9d2",
+    "masterName": "聯邦民生基礎建設股票入息基金-A類型(新臺幣)((本基金配息來源可能為本金))",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "28665422-e1a2-4d0c-bbe8-79b631ffe145",
+    "dupName": "富蘭克林華美全球投資級債券基金-NB分配型",
+    "masterId": "2af706bc-925f-4f17-ae9b-041d61b22114",
+    "masterName": "富蘭克林華美全球投資級債券基金-NB分配型(本基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "28ea3a58-6f62-4e98-97cf-c864a9ef40d3",
+    "dupName": "瑞銀優質精選收益基金 (台幣) NB 類型 (月配息)",
+    "masterId": "a7ffe987-b1d1-4b78-a4c5-a7757b501df4",
+    "masterName": "瑞銀優質精選收益基金 (台幣) NB 類型 (月配息)(本基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 20
+  },
+  {
+    "dupId": "58cd8cac-b8e8-414f-994b-4a4cb8621607",
+    "dupName": "富邦雙核心戰略多重資產基金-A類型(新台幣)",
+    "masterId": "c78db6f4-666a-490c-837f-f9ccbcc50df9",
+    "masterName": "富邦雙核心戰略多重資產基金-A類型(新台幣)(本基金有相當比重投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 20
+  },
+  {
+    "dupId": "99a1b04e-4e18-4713-af88-9def1b1283ea",
+    "dupName": "統一亞洲非投資等級債券基金-月配型(新台幣)",
+    "masterId": "2e165167-3ef1-4287-a23d-f5ac8dfc8868",
+    "masterName": "統一亞洲非投資等級債券基金-月配型(新台幣)(基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "34e65ab3-c855-4c5a-ba66-76faa3bc5afd",
+    "dupName": "復華新興市場3年期以上美元主權及類主權債券指數基金-新臺幣",
+    "masterId": "8da5a503-c466-498d-a37a-8770ae032a9a",
+    "masterName": "復華新興市場3年期以上美元主權及類主權債券指數基金-新臺幣(本基金有相當比重投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 20
+  },
+  {
+    "dupId": "b7d5c583-fb35-4909-a649-f21e20619d90",
+    "dupName": "路博邁ESG新興市場債券基金T累積(新臺幣)",
+    "masterId": "10cc5ada-628c-4413-a0bd-11a86afb2486",
+    "masterName": "路博邁ESG新興市場債券基金T累積(新臺幣)(本基金有相當比重投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "9c9f9a7e-94dc-4292-bec6-85fe944b3a65",
+    "dupName": "國泰美國優質債券基金-新台幣NB(配息)",
+    "masterId": "3df74dfd-b445-4f22-a461-b3982024dc6a",
+    "masterName": "國泰美國優質債券基金-新台幣NB(配息)(本基金有一定比重得投資於非投資等級之高風險債券且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 20
+  },
+  {
+    "dupId": "41088fcf-5a5e-46af-905a-d74ede99cfeb",
+    "dupName": "聯博多重資產傘型基金之聯博亞太多重資產基金-A2類型(新台幣)",
+    "masterId": "e7524892-984e-4432-81e5-04238c6bc3d0",
+    "masterName": "聯博多重資產傘型基金之聯博亞太多重資產基金-A2類型(新台幣)(本基金得投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "8ced545a-26d8-4872-ab4f-6c2b518117ba",
+    "dupName": "安聯特別收益多重資產基金- N類型(月配息)-新臺幣",
+    "masterId": "ace85291-2b73-4a08-80d6-8013dd970d3e",
+    "masterName": "安聯特別收益多重資產基金- N類型(月配息)-新臺幣(本基金有相當比重投資於非投資等級之高風險債券且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 20
+  },
+  {
+    "dupId": "63e525a2-76ec-4669-aed1-3211c89a58e6",
+    "dupName": "永豐ESG全球數位基礎建設基金-新台幣月配N類型",
+    "masterId": "e58fe633-946f-4544-9e81-b58f61675b8a",
+    "masterName": "永豐ESG全球數位基礎建設基金-新台幣月配N類型(本基金配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "6ad33543-57ff-4fa9-86df-4dc7381f2b54",
+    "dupName": "中國信託亞太實質收息多重資產基金-台幣A",
+    "masterId": "b43d1dce-c2a3-4598-b592-ebb63e6df558",
+    "masterName": "中國信託亞太實質收息多重資產基金-台幣A(本基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "1af2efff-9b42-4166-bd2f-11671864d5bf",
+    "dupName": "東方匯理全球投資等級綠色債券基金-A2 累積型(新臺幣)",
+    "masterId": "8b0304b4-41a7-493d-a309-602fef89c73d",
+    "masterName": "東方匯理全球投資等級綠色債券基金-A2 累積型(新臺幣)(本基金有一定比重得投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "2bfdd3e1-a8d8-48a6-82e8-c3aec4250310",
+    "dupName": "中國信託趨勢領袖多重資產基金-臺幣NB",
+    "masterId": "b2f6dbf8-0913-4f86-bc1d-b521ff33bfcd",
+    "masterName": "中國信託趨勢領袖多重資產基金-臺幣NB(本基金有相當比重投資於非投資等級之高風險債券且基金配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "2e62ea1c-2a2a-47ed-aa92-5b0729de6a8b",
+    "dupName": "台新ESG新興市場債券基金(後收月配息型)－新臺幣",
+    "masterId": "0fa612ac-a7fd-468c-855a-2864d595f1be",
+    "masterName": "台新ESG新興市場債券基金(後收月配息型)－新臺幣(本基金有相當比重投資於非投資等級之高風險債券且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "700bd1db-a9c5-4186-b8e3-4d6079711492",
+    "dupName": "國泰亞洲非投資等級債券基金-新台幣B(配息)",
+    "masterId": "f2d84b62-d62f-4d2c-9acd-f08d3dee3530",
+    "masterName": "國泰亞洲非投資等級債券基金-新台幣B(配息)(本基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 20
+  },
+  {
+    "dupId": "86051107-7c38-4b11-a7b3-343c203fa611",
+    "dupName": "凱基新興市場ESG永續主題債券基金-新臺幣I",
+    "masterId": "bc0f75ba-1b51-459c-a56d-97735760dd71",
+    "masterName": "凱基新興市場ESG永續主題債券基金-新臺幣I(本基金有相當比重投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "726c7ed9-9963-469d-866c-1910a04e4b4a",
+    "dupName": "合庫核心趨勢多重資產基金B類型(新台幣)",
+    "masterId": "6fc84f01-6a3f-4564-acbd-6f44eb85f206",
+    "masterName": "合庫核心趨勢多重資產基金B類型(新台幣)(本基金有相當比重投資於非投資等級之高風險債券且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "7404eca9-62b2-4e08-875e-5c3f6078cfb9",
+    "dupName": "富蘭克林華美新興國家固定收益基金-新台幣A累積型",
+    "masterId": "53cb57aa-efb3-47e3-a9d9-b4c87e03387f",
+    "masterName": "富蘭克林華美新興國家固定收益基金-新台幣A累積型(本基金有相當比重投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 20
+  },
+  {
+    "dupId": "31a82fc3-cc45-4597-ad68-8639443bdf32",
+    "dupName": "東方匯理CIO精選保守基金-ND 月配型(新臺幣)",
+    "masterId": "ccbd33a4-b562-4a47-8c34-c98d558d7adf",
+    "masterName": "東方匯理CIO精選保守基金-ND 月配型(新臺幣)(本基金有相當比重投資於非投資等級之高風險債券且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "8d56102a-8e44-46bc-b801-f1f109a73c66",
+    "dupName": "聯博美國傘型基金之聯博美國成長入息基金-N類型(新台幣)",
+    "masterId": "ef5cbd38-6608-4bc3-994c-f6b43e3d2388",
+    "masterName": "聯博美國傘型基金之聯博美國成長入息基金-N類型(新台幣)(本基金配息來源可能為本金且並無保證收益及配息)",
+    "datesToBackfill": [],
+    "dupRowCount": 20
+  },
+  {
+    "dupId": "453fcb71-1959-43a6-93a9-deaae3498b07",
+    "dupName": "合庫全球醫療照護產業多重資產收益基金NB(TWD配息)",
+    "masterId": "0f269b24-28a4-422b-b00f-41a30cad7ec7",
+    "masterName": "合庫全球醫療照護產業多重資產收益基金NB(TWD配息)(本基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "4138f75b-1e06-4d35-aa42-2794a6e5cee0",
+    "dupName": "玉山美元非投資等級債券基金-新臺幣月配息型",
+    "masterId": "e487618d-226c-46f3-b5d8-583487362c94",
+    "masterName": "玉山美元非投資等級債券基金-新臺幣月配息型(本基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 20
+  },
+  {
+    "dupId": "f08bc899-ed25-4e14-bf80-2002fd164c4a",
+    "dupName": "合庫AI電力創新多重資產基金－B類（月配型）台幣",
+    "masterId": "badf3409-a530-41be-af25-3ef8b2af2252",
+    "masterName": "合庫AI電力創新多重資產基金－B類（月配型）台幣(本基金有相當比重投資於非投資等級之高風險債券且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "7d8889e9-a4d0-47e8-8687-ec59b9d133da",
+    "dupName": "合庫入息優化多重資產基金-A類(累積型)台幣",
+    "masterId": "eb9b6900-8228-42b5-a0a8-b55a0d365c14",
+    "masterName": "合庫入息優化多重資產基金-A類(累積型)台幣(本基金有相當比重投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "966ebd77-e077-467c-900d-f4deda987e94",
+    "dupName": "路博邁全球非投資等級債券基金N月配(新臺幣)",
+    "masterId": "f403ffd6-71da-4b14-b325-d82e3c66c97e",
+    "masterName": "路博邁全球非投資等級債券基金N月配(新臺幣)(本基金配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "8a85563a-f7e7-4711-8ed5-73986499044f",
+    "dupName": "野村全天候環球債券基金-累積N類型新臺幣計價",
+    "masterId": "2dfb8dce-f779-4efd-a196-5569e0f46659",
+    "masterName": "野村全天候環球債券基金-累積N類型新臺幣計價(本基金有一定比重投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 20
+  },
+  {
+    "dupId": "889f8992-59c1-4385-bb1f-d43bca33412a",
+    "dupName": "永豐全球基礎建設及公用事業投資等級債券基金-新台幣累積N類型",
+    "masterId": "4367b2eb-2835-4405-9059-8c74beed9e48",
+    "masterName": "永豐全球基礎建設及公用事業投資等級債券基金-新台幣累積N類型(本基金有一定比重得投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 20
+  },
+  {
+    "dupId": "9dd5123a-b799-4fa6-8431-3e9f87137383",
+    "dupName": "兆豐新興市場短期非投資等級債券基金-台幣-後收配息型",
+    "masterId": "78441daf-204a-47c7-abd1-c42611f7a197",
+    "masterName": "兆豐新興市場短期非投資等級債券基金-台幣-後收配息型(本基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 20
+  },
+  {
+    "dupId": "c4ed0182-8a83-41c3-b2c7-689547adc603",
+    "dupName": "永豐新興市場企業債券基金-新臺幣累積類型",
+    "masterId": "e3931b35-4e2f-4347-b859-5b4b404e8010",
+    "masterName": "永豐新興市場企業債券基金-新臺幣累積類型(本基金可投資於相當比例非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "b696ff9f-6543-48df-a88f-c3dd7ddabd9e",
+    "dupName": "瀚亞2030目標日期收益優化多重資產基金B類型-新臺幣",
+    "masterId": "c46ff9b8-6be9-4d23-90df-71e2cfd8d9e3",
+    "masterName": "瀚亞2030目標日期收益優化多重資產基金B類型-新臺幣(本基金配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "b728aa33-d8cf-47ad-b168-f7bebeab82ec",
+    "dupName": "永豐新興市場企業債券基金-新臺幣月配類型",
+    "masterId": "ad23c76d-42b4-4579-b56f-5baa9c2dcf72",
+    "masterName": "永豐新興市場企業債券基金-新臺幣月配類型(本基金可投資於相當比例非投資等級之高風險債券且基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 20
+  },
+  {
+    "dupId": "c595a986-86f7-4120-a3f8-6593bc0266c2",
+    "dupName": "中國信託 ESG 碳商機多重資產基金-臺幣A",
+    "masterId": "b6ae6775-df56-43b6-b5b0-508a22f899fb",
+    "masterName": "中國信託 ESG 碳商機多重資產基金-臺幣A(本基金有相當比重投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "ad10f7bd-8aba-4188-9a9f-129f11ed943d",
+    "dupName": "聯邦民生基礎建設股票入息基金-ND類型(新臺幣)",
+    "masterId": "bdb675d7-e40e-4e45-b9b6-6b12452d8425",
+    "masterName": "聯邦民生基礎建設股票入息基金-ND類型(新臺幣)((本基金配息來源可能為本金))",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "9c171bf8-38a1-47d5-a26b-646bfc25d433",
+    "dupName": "富達未來通訊多重資產收益基金A股累積型新臺幣計價級別",
+    "masterId": "97a40be3-36fd-4d44-8170-ee0251adeb3e",
+    "masterName": "富達未來通訊多重資產收益基金A股累積型新臺幣計價級別(本基金有相當比重投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "9f07d495-e535-434a-8837-c85d97adf5ee",
+    "dupName": "柏瑞ESG新興市場企業策略債券基金-N9類型(台幣)",
+    "masterId": "0371b099-3f72-487d-b053-6fb84190e561",
+    "masterName": "柏瑞ESG新興市場企業策略債券基金-N9類型(台幣)(本基金有相當比重投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "c1d9119a-5a98-4e6d-94c7-7ad83983bbe7",
+    "dupName": "台新ESG新興市場債券基金(累積型)－新臺幣",
+    "masterId": "72823b0d-706e-4023-8e9d-b536910d159f",
+    "masterName": "台新ESG新興市場債券基金(累積型)－新臺幣(本基金有相當比重投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 23
+  },
+  {
+    "dupId": "cd75616e-c23d-4f73-bf5b-232e80fcbb12",
+    "dupName": "柏瑞ESG量化多重資產基金-TISA類型",
+    "masterId": "e23abe05-da50-4cea-9480-7cc56c45c703",
+    "masterName": "柏瑞ESG量化多重資產基金-TISA類型(本基金有相當比重投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "e409bb55-4d3c-4b4b-8067-e663e68ba5d0",
+    "dupName": "聯博全球非投資等級債券基金-TA類型(新台幣)",
+    "masterId": "8d93c765-6af9-41c5-92bb-63b3728b0c8b",
+    "masterName": "聯博全球非投資等級債券基金-TA類型(新台幣)(基金之配息來源可能為本金及收益平準金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "db643377-1714-4c5e-bd9c-6c84b42a356e",
+    "dupName": "玉山全球生態友善ESG多重資產基金-新臺幣月配息型",
+    "masterId": "2a8430de-9f59-4528-8105-e045df8bdf76",
+    "masterName": "玉山全球生態友善ESG多重資產基金-新臺幣月配息型(本基金有相當比重投資於非投資等級之高風險債券且基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "e733dde1-3039-402b-aead-43c4c9f55b81",
+    "dupName": "統一全球債券組合基金",
+    "masterId": "9d158488-2a0d-40f6-8a1b-c09249c9b2bd",
+    "masterName": "統一全球債券組合基金(基金有一定比例投資非投資等級債券基金)",
+    "datesToBackfill": [],
+    "dupRowCount": 23
+  },
+  {
+    "dupId": "f2f28ba6-dc62-4ab1-b215-6964b3610a8c",
+    "dupName": "玉山全球生態友善ESG多重資產基金-新臺幣N累積型",
+    "masterId": "bef12a10-a05e-48f3-9404-5abb2cfa1faf",
+    "masterName": "玉山全球生態友善ESG多重資產基金-新臺幣N累積型(本基金有相當比重投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "fe922399-4368-4ab2-b258-446ae3ea9778",
+    "dupName": "聯邦美國優選投資等級債券基金-A累積(新臺幣)",
+    "masterId": "1a7e7443-c462-4152-883a-43723360fe39",
+    "masterName": "聯邦美國優選投資等級債券基金-A累積(新臺幣)(本基金有一定比重得投資於非投資等級債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 20
+  },
+  {
+    "dupId": "f5e121a7-20a5-4c44-941f-74f5f83e0951",
+    "dupName": "摩根大美國領先收成多重資產基金－月配息數位型（新臺幣）",
+    "masterId": "1d0b5121-7e7a-4d42-8f46-1dae0e8d8b40",
+    "masterName": "摩根大美國領先收成多重資產基金－月配息數位型（新臺幣）(本基金有相當比重投資於非投資等級之高風險債券且配息來源可能為本金或收益平準金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "0b055392-c857-4010-8909-307ee1cdb082",
+    "dupName": "華南永昌全球科技多重資產基金(B類新台幣)",
+    "masterId": "7999cef0-e6f0-4dcd-a51c-57f7e3e7e839",
+    "masterName": "華南永昌全球科技多重資產基金(B類新台幣)(本基金有相當比重投資於非投資等級之高風險債券且本基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 20
+  },
+  {
+    "dupId": "11d2649a-2ac5-4043-abc9-42d6244ac771",
+    "dupName": "安聯四季回報債券組合基金-R類型(累積)-新臺幣",
+    "masterId": "dc0349db-6ff8-4266-9e57-7f18f54766ae",
+    "masterName": "安聯四季回報債券組合基金-R類型(累積)-新臺幣(本基金有相當比重之投資包含高風險非投資等級債券基金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "125db5de-db9a-4014-9076-be3d5b346b83",
+    "dupName": "元大亞太優質高股息100指數基金-新台幣B類型配息",
+    "masterId": "c11e2e31-ef38-45b8-a4b7-1118238b01f2",
+    "masterName": "元大亞太優質高股息100指數基金-新台幣B類型配息(基金之收益分配由經理公司得依收益之情況自行決定當季配息型受益權單位配息與否及分配之金額，故每季分配之金額並非一定相同且並無保證收益及配息)",
+    "datesToBackfill": [],
+    "dupRowCount": 20
+  },
+  {
+    "dupId": "13de910a-fabf-4355-81bf-6975c1c858a3",
+    "dupName": "中國信託科技趨勢多重資產基金-臺幣B",
+    "masterId": "218e66aa-5240-4ff2-bbf2-ad04b8231152",
+    "masterName": "中國信託科技趨勢多重資產基金-臺幣B(本基金有相當比重投資於非投資等級之高風險債券且本基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "1a02b13c-ad96-46de-b134-c0ec701d37f8",
+    "dupName": "路博邁全球非投資等級債券基金T月配(新臺幣)",
+    "masterId": "409de31c-c318-4f73-97e5-c916d4e32518",
+    "masterName": "路博邁全球非投資等級債券基金T月配(新臺幣)(本基金配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "31a5cf80-3d63-48fd-8d55-2ffbea981144",
+    "dupName": "安聯四季回報債券組合基金-B類型(月配息)-新臺幣",
+    "masterId": "7294de09-7581-4e5f-b53c-b6e51dfe7e5d",
+    "masterName": "安聯四季回報債券組合基金-B類型(月配息)-新臺幣(本基金有相當比重之投資包含高風險非投資等級債券基金且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "3c51635f-7c9d-4abe-bcfe-e0628dd38bd9",
+    "dupName": "第一金美國100大企業債券基金-累積型-新臺幣-I",
+    "masterId": "c74cd472-8805-4f64-95a2-5f95a3d40c1f",
+    "masterName": "第一金美國100大企業債券基金-累積型-新臺幣-I(本基金有一定比重得投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "3f0dee39-8829-456d-a647-81042aa61699",
+    "dupName": "東方匯理全球非投資等級債券基金-AD 月配型(新臺幣)",
+    "masterId": "165ae1a3-32ef-49cd-a533-ea5353bc2574",
+    "masterName": "東方匯理全球非投資等級債券基金-AD 月配型(新臺幣)(本基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "41dd9e51-2509-4bec-9a3f-461a68b1966b",
+    "dupName": "柏瑞新興亞太策略債券基金-I類型",
+    "masterId": "926c8bc4-4062-430d-88e2-b418511e2c3d",
+    "masterName": "柏瑞新興亞太策略債券基金-I類型(本基金有相當比重投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "d3f0abea-11d5-4467-823c-853304d05465",
+    "dupName": "瀚亞三至六年到期新興市場收益機會債券基金A類型-新臺幣",
+    "masterId": "0577f50f-6cf0-4d35-aafc-8829b3eae7be",
+    "masterName": "瀚亞三至六年到期新興市場收益機會債券基金A類型-新臺幣(本基金有相當比重投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 23
+  },
+  {
+    "dupId": "d2832c80-8f75-4228-8e84-0f7b2d1b4040",
+    "dupName": "永豐全球基礎建設及公用事業投資等級債券基金-新台幣月配N類型",
+    "masterId": "1b0a95a5-0d37-4031-8c22-d2eeb4d52898",
+    "masterName": "永豐全球基礎建設及公用事業投資等級債券基金-新台幣月配N類型(本基金有一定比重得投資於非投資等級之高風險債券且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "f4447abf-5bdd-49e1-97b7-49791030a371",
+    "dupName": "貝萊德全方位資產收益組合基金－新台幣月配類型",
+    "masterId": "08fbc94c-3406-4e82-abfe-11b114d9367b",
+    "masterName": "貝萊德全方位資產收益組合基金－新台幣月配類型(基金有相當比重投資於非投資等級之高風險債券基金且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "55f0098b-71c4-4610-8ac1-9fd3487c2b4a",
+    "dupName": "中國信託ESG金融收益多重資產基金-臺幣A",
+    "masterId": "4cc31271-baa7-49e2-a0f5-487521542f27",
+    "masterName": "中國信託ESG金融收益多重資產基金-臺幣A(本基金有相當比重投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "60e3deda-21e4-4e58-bb09-c42b15ace98f",
+    "dupName": "中國信託趨勢領袖多重資產基金-臺幣A",
+    "masterId": "143a27fd-8e41-4547-b524-25549bde3ae1",
+    "masterName": "中國信託趨勢領袖多重資產基金-臺幣A(本基金有相當比重投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "03004672-64cd-4682-a48d-0119fd81335d",
+    "dupName": "東方匯理美國非投資等級債券基金-ND 月配型(新臺幣)",
+    "masterId": "d59760a3-6ab5-4a16-83a9-f0cb34749c04",
+    "masterName": "東方匯理美國非投資等級債券基金-ND 月配型(新臺幣)(本基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "0db55b1e-1a8b-42b0-83ff-f580d0c90126",
+    "dupName": "元大台灣高股息優質龍頭基金-新台幣I類型累積級別",
+    "masterId": "abbb94c8-866e-4c1a-96d8-643d226bbba3",
+    "masterName": "元大台灣高股息優質龍頭基金-新台幣I類型累積級別(本基金之配息來源可能為收益平準金且並無保證收益及配息)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "1ae80e46-8daf-4bda-8567-ed932872997e",
+    "dupName": "東方匯理全球淨零碳排企業債券基金-AD 月配型(新臺幣)",
+    "masterId": "46a7f742-5114-41c5-bd72-ff2f8d7faa1b",
+    "masterName": "東方匯理全球淨零碳排企業債券基金-AD 月配型(新臺幣)(本基金有一定比重得投資於非投資等級之高風險債券且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "1bb12c2e-1ff3-428c-98d3-8b5f752b1d71",
+    "dupName": "野村特別時機非投資等級債券基金-月配類型新臺幣計價",
+    "masterId": "e1468b4a-8647-4cd1-a8bc-2bbb3b0136ea",
+    "masterName": "野村特別時機非投資等級債券基金-月配類型新臺幣計價(本基金配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 20
+  },
+  {
+    "dupId": "1c151cf8-759a-4f1b-8717-29841e989249",
+    "dupName": "野村多元收益多重資產基金-累積類型新臺幣計價",
+    "masterId": "45942c37-8ed4-4b24-aa06-9c10d4ec0514",
+    "masterName": "野村多元收益多重資產基金-累積類型新臺幣計價(本基金有相當比重投資於非投資等級之高風險債券且並無保證收益)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "366bdc62-b739-4d9d-aab5-6014b345c3d2",
+    "dupName": "台新全球傘型基金之台新收益領航多重資產基金(後收累積)-新臺幣NA",
+    "masterId": "112ed14b-6bdc-4a11-9317-b600d2855a4b",
+    "masterName": "台新全球傘型基金之台新收益領航多重資產基金(後收累積)-新臺幣NA(本基金有相當比重投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "3861b0d9-b78b-4188-9d67-6b77ff78c47e",
+    "dupName": "宏利數位基礎設施多重資產基金B類型(新臺幣)",
+    "masterId": "d53e198e-d52f-486f-af4a-53656b410503",
+    "masterName": "宏利數位基礎設施多重資產基金B類型(新臺幣)(本基金有相當比重投資於非投資等級之高風險債券且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "3b9fa5ed-9580-449d-b7b2-1d44a139ee27",
+    "dupName": "東方匯理CIO精選收益基金-N2 累積型(新臺幣)",
+    "masterId": "687835a4-efcd-40b7-b141-930b87d1e41e",
+    "masterName": "東方匯理CIO精選收益基金-N2 累積型(新臺幣)(本基金有相當比重投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "45a114c9-e7e0-4137-a8e0-30e1e957a288",
+    "dupName": "安聯AI收益成長多重資產基金-B類型(月配息)-新臺幣",
+    "masterId": "e29db15b-9d18-49ab-bbe5-3ae893fdeab4",
+    "masterName": "安聯AI收益成長多重資產基金-B類型(月配息)-新臺幣(本基金有相當比重投資於非投資等級之高風險債券且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "e3bea84e-1f69-46e0-9d5e-7fc812b51ef0",
+    "dupName": "匯豐超核心優化多重資產基金-台幣月配息NM2",
+    "masterId": "3500796d-b72d-4f2e-8826-47657f1b7282",
+    "masterName": "匯豐超核心優化多重資產基金-台幣月配息NM2(本基金有相當比重投資於非投資等級之高風險債券且本基金配息來源可能為本金及收益平準金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "e7ed4296-cc3e-4f57-a0b2-cd13e9d267cd",
+    "dupName": "大華銀四至六年機動到期全球投資等級債券基金-TWD B",
+    "masterId": "4cbcf5b7-c5d4-4306-a420-bb2b84eb11cd",
+    "masterName": "大華銀四至六年機動到期全球投資等級債券基金-TWD B(本子基金有一定比重投資於非投資等級之高風險債券且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 2
+  },
+  {
+    "dupId": "88533e38-8712-4bcf-90d1-f551fa535035",
+    "dupName": "聯博收益傘型基金之聯博債券收益組合基金-AA類型(新台幣)",
+    "masterId": "a533f879-1de2-4956-9d30-c2b49a9235f5",
+    "masterName": "聯博收益傘型基金之聯博債券收益組合基金-AA類型(新台幣)(本基金得投資於非投資等級之高風險債券基金且配息來源可能為本金及收益平準金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "cf356974-b4ed-4ac1-8b80-fd63e1494036",
+    "dupName": "東方匯理CIO精選收益基金-AD 月配型(新臺幣)",
+    "masterId": "af5ac4e1-015b-4fe7-8260-235d9a945533",
+    "masterName": "東方匯理CIO精選收益基金-AD 月配型(新臺幣)(本基金有相當比重投資於非投資等級之高風險債券且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 23
+  },
+  {
+    "dupId": "6ce94f3e-3373-426d-9739-a920f0191b9b",
+    "dupName": "野村全天候環球債券基金-月配N類型新臺幣計價",
+    "masterId": "effde020-70b5-4de6-bf02-32115f688a01",
+    "masterName": "野村全天候環球債券基金-月配N類型新臺幣計價(本基金有一定比重投資於非投資等級之高風險債券且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 20
+  },
+  {
+    "dupId": "f79f8c8a-09a2-48f7-8e57-532be79d3a4d",
+    "dupName": "安聯四季雙收入息組合基金-B1類型(月配息)-新臺幣",
+    "masterId": "db3974ad-990f-4513-bbe2-b548c210020e",
+    "masterName": "安聯四季雙收入息組合基金-B1類型(月配息)-新臺幣(本基金之配息來源可能為本金且無保證收益及配息)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "365552a7-dcee-48e8-bac8-57fa743aeed8",
+    "dupName": "永豐全球基礎建設及公用事業投資等級債券基金-新台幣累積類型",
+    "masterId": "63480025-3a8e-4932-a8e8-ab484be7f66b",
+    "masterName": "永豐全球基礎建設及公用事業投資等級債券基金-新台幣累積類型(本基金有一定比重得投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 20
+  },
+  {
+    "dupId": "1617ed91-f442-42cd-a262-64d00141c382",
+    "dupName": "富達亞洲總報酬基金I 股月配息型新臺幣計價級別",
+    "masterId": "ffead298-ccd7-422b-9f7f-6c8ca278d0c8",
+    "masterName": "富達亞洲總報酬基金I 股月配息型新臺幣計價級別(本基金有相當比重投資於非投資等級之高風險債券且基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "a17e6809-a44a-4ec7-b4be-642be66c5c09",
+    "dupName": "路博邁收益成長多重資產基金T月配(新臺幣)",
+    "masterId": "f9f287b6-ad04-49dc-8c60-0467ac7419bd",
+    "masterName": "路博邁收益成長多重資產基金T月配(新臺幣)(本基金得投資於非投資等級之高風險債券且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "3abcc090-b2eb-48e8-b1a3-b78282927759",
+    "dupName": "路博邁台日雙星股票基金T月配(新臺幣)",
+    "masterId": "243c2da5-cbf1-4504-a59e-c568e96aeff5",
+    "masterName": "路博邁台日雙星股票基金T月配(新臺幣)(本基金配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 20
+  },
+  {
+    "dupId": "713730b6-77b3-4244-a2b7-dd13cfcc87db",
+    "dupName": "富蘭克林華美全球非投資等級債券基金-新台幣C分配型",
+    "masterId": "7c31c63d-2a0d-4ff1-bddb-da8aae71292e",
+    "masterName": "富蘭克林華美全球非投資等級債券基金-新台幣C分配型(本基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "22794779-0ddf-4357-be95-194c0428b9c1",
+    "dupName": "安聯AI收益成長多重資產基金-N類型(月配息)-新臺幣",
+    "masterId": "6d15b72a-f4b8-4306-8b70-ccf39b5b8f8e",
+    "masterName": "安聯AI收益成長多重資產基金-N類型(月配息)-新臺幣(本基金有相當比重投資於非投資等級之高風險債券且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "7fb234fc-67d0-4947-88c8-27b1a2899466",
+    "dupName": "聯博收益傘型基金之聯博債券收益組合基金-A2類型(新台幣)",
+    "masterId": "efc9d674-ad84-45f8-9d3f-b98f2a53cabb",
+    "masterName": "聯博收益傘型基金之聯博債券收益組合基金-A2類型(新台幣)(本基金得投資於非投資等級之高風險債券基金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "48a6dbb9-366f-42d3-94da-19a718427418",
+    "dupName": "富達亞洲非投資等級債券基金A股月配息型新臺幣計價級別",
+    "masterId": "71dc7bd5-a0de-4b6a-9f78-c77161a7cd7c",
+    "masterName": "富達亞洲非投資等級債券基金A股月配息型新臺幣計價級別(本基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "82d9137c-78d6-404f-9d8a-49f325fee5cb",
+    "dupName": "凱基新興市場ESG永續主題債券基金-新臺幣B(月配)",
+    "masterId": "4c1838be-514d-421c-b680-0c7658b69cb8",
+    "masterName": "凱基新興市場ESG永續主題債券基金-新臺幣B(月配)(本基金有相當比重投資於非投資等級之高風險債券且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "9cccbe52-f36f-4635-9629-d839b6461385",
+    "dupName": "匯豐超核心多重資產基金-台幣月配息AM2",
+    "masterId": "cbd93c10-b1c6-4606-a34d-9e125dd34922",
+    "masterName": "匯豐超核心多重資產基金-台幣月配息AM2(本基金有相當比重投資於非投資等級之高風險債券且本基金配息來源可能為本金及收益平準金)",
+    "datesToBackfill": [],
+    "dupRowCount": 20
+  },
+  {
+    "dupId": "ae4a4e9f-752c-4a00-8ddb-ce96c725d897",
+    "dupName": "第一金全球水電瓦斯及基礎建設收益基金-配息型-新臺幣-N",
+    "masterId": "565d87f9-8abf-48f7-bc8d-55d3d69c6103",
+    "masterName": "第一金全球水電瓦斯及基礎建設收益基金-配息型-新臺幣-N(本基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "a2eb6ce9-c6ab-4f3b-99ff-d1351a82b65b",
+    "dupName": "富達智慧醫療多重資產收益基金A股累積型新臺幣計價級別",
+    "masterId": "ff1e7da9-cb66-4104-a624-47742c11ed63",
+    "masterName": "富達智慧醫療多重資產收益基金A股累積型新臺幣計價級別(本基金有相當比重投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "a75efd58-a647-4856-a2d6-c74bd59fb201",
+    "dupName": "景順2028到期精選新興債券基金年配型新台幣",
+    "masterId": "76253021-4066-4415-a8b3-fa794b8b5de8",
+    "masterName": "景順2028到期精選新興債券基金年配型新台幣(本基金有相當比重投資於非投資等級之高風險債券，且基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "a7bab7c8-b017-42ba-8447-a681209f2ebe",
+    "dupName": "野村全天候組合基金-月配N類型新臺幣計價",
+    "masterId": "e3494feb-d706-4508-8d8d-bbf4697cd3d1",
+    "masterName": "野村全天候組合基金-月配N類型新臺幣計價(本基金有相當比重投資於非投資等級之高風險債券基金且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "a9727c7c-395d-4794-be8d-ed680ff3f5c6",
+    "dupName": "野村全球正向效應成長基金-季配S類型新臺幣",
+    "masterId": "a100ae0c-9823-4ba7-bfbc-082cf34c6d97",
+    "masterName": "野村全球正向效應成長基金-季配S類型新臺幣(本基金配息來源可能為本金且非屬環境、社會及治理相關主題基金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "4fc09b62-1eb7-4c91-bb6b-c07031721a22",
+    "dupName": "安聯美國短年期非投資等級債券基金- N類型(月配息)-新臺幣",
+    "masterId": "97d161c9-dc7b-4d98-aee7-f875b840cfc5",
+    "masterName": "安聯美國短年期非投資等級債券基金- N類型(月配息)-新臺幣(本基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 20
+  },
+  {
+    "dupId": "a9cd3717-0f74-46e5-9030-115f05aa99dc",
+    "dupName": "第一金台灣核心戰略建設基金-配息型-新臺幣-N",
+    "masterId": "46a201fa-d813-466d-9e85-ef08353e3909",
+    "masterName": "第一金台灣核心戰略建設基金-配息型-新臺幣-N(本基金配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "b4c5339d-6373-44a5-bb17-517fc0532b70",
+    "dupName": "中國信託樂齡收益平衡基金-台幣A",
+    "masterId": "c65f1578-bdd5-4b91-b0ac-7b93afe965d8",
+    "masterName": "中國信託樂齡收益平衡基金-台幣A(本基金有相當比重投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "b568bb14-01ee-427b-8812-7ea1f2031a65",
+    "dupName": "復華全球資產證券化基金-新臺幣B",
+    "masterId": "89e66f0f-bed3-4c3b-9191-f62630e9666b",
+    "masterName": "復華全球資產證券化基金-新臺幣B(基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "a4c3040c-dede-427e-a116-e171196af095",
+    "dupName": "野村全球不動產證券化基金月配型新臺幣計價",
+    "masterId": "d3dd39a8-d938-4dfd-84a2-ab80cada772e",
+    "masterName": "野村全球不動產證券化基金月配型新臺幣計價(本基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "d8caddbb-2b44-4bef-85a6-0e9d147bdbbf",
+    "dupName": "東方匯理全球投資等級綠色債券基金-ND 月配型(新臺幣)",
+    "masterId": "ce0daeb5-f59d-4d3f-a48b-f8cb48dbbd2d",
+    "masterName": "東方匯理全球投資等級綠色債券基金-ND 月配型(新臺幣)(本基金有一定比重得投資於非投資等級之高風險債券且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 23
+  },
+  {
+    "dupId": "280dad12-6386-4ccd-9866-6187f6247a73",
+    "dupName": "復華新興市場短期收益基金",
+    "masterId": "3e9a172c-2ae9-4cba-9d06-a9b84c951498",
+    "masterName": "復華新興市場短期收益基金(本基金有相當比重投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "5051b571-cd2f-4601-acd4-f378d0358d93",
+    "dupName": "瀚亞策略印度傘型基金之印度策略收益債券基金S類型-新臺幣",
+    "masterId": "16cbe95d-448b-4939-9d10-9d7be87844f8",
+    "masterName": "瀚亞策略印度傘型基金之印度策略收益債券基金S類型-新臺幣(本子基金有相當比重投資於非投資等級之高風險債券且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 20
+  },
+  {
+    "dupId": "5143507a-7659-4061-9dbe-cbbe2c75c936",
+    "dupName": "第一金四至六年機動到期全球富裕國家投資級債券基金-配息型-新臺幣",
+    "masterId": "b6f29d03-9091-4e26-b1c9-eb908a629707",
+    "masterName": "第一金四至六年機動到期全球富裕國家投資級債券基金-配息型-新臺幣(本基金有一定比重得投資於非投資等級之高風險債券且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "30363812-7cbd-4926-bdaa-bf24a256ee21",
+    "dupName": "野村策略轉機多重資產基金-累積N類型新臺幣計價",
+    "masterId": "66fca65e-8cf3-4cdc-8eb4-b2024b9279f5",
+    "masterName": "野村策略轉機多重資產基金-累積N類型新臺幣計價(本基金有相當比重投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "09c804ef-668d-41e7-9e1f-5fb0023a1107",
+    "dupName": "台新新興短期非投資等級債券基金(後收月配息型)－新臺幣",
+    "masterId": "62a70924-7fc6-4e6d-917a-a4c5248580d6",
+    "masterName": "台新新興短期非投資等級債券基金(後收月配息型)－新臺幣(本基金配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "798ffaee-3eaa-461c-82e2-2b84a839adf4",
+    "dupName": "聯博收益傘型基金之聯博多元資產收益組合基金-A2類型(新台幣)",
+    "masterId": "2c9f299b-4f64-4fc0-9924-a126922a19be",
+    "masterName": "聯博收益傘型基金之聯博多元資產收益組合基金-A2類型(新台幣)(本基金得投資於非投資等級之高風險債券基金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "60a21688-ddb2-48f1-9ac8-83aff382b5d3",
+    "dupName": "國泰新興非投資等級債券基金-新台幣B(配息)",
+    "masterId": "d46d4dd2-f298-41f7-875d-73cc6a750665",
+    "masterName": "國泰新興非投資等級債券基金-新台幣B(配息)(本基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 20
+  },
+  {
+    "dupId": "3b09ff00-0fb6-45a9-a8f2-4e40ff6ab6f9",
+    "dupName": "台新策略優選總回報非投資等級債券基金(月配息型)—新臺幣",
+    "masterId": "f6ca1dac-0d28-4661-8d9e-1693b890210b",
+    "masterName": "台新策略優選總回報非投資等級債券基金(月配息型)—新臺幣(本基金配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "455a1ed1-aabe-4f00-9af1-41845a60bdd4",
+    "dupName": "玉山新興市場企業債券基金-新臺幣月配息型",
+    "masterId": "c295b436-5423-4d54-a074-a79cbdbcfcdc",
+    "masterName": "玉山新興市場企業債券基金-新臺幣月配息型(本基金有相當比重投資於非投資等級之高風險債券且基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "7921ff77-3746-43ac-9561-d0f2c7dbd6d0",
+    "dupName": "合庫核心趨勢多重資產基金NB類型(新台幣)",
+    "masterId": "3329a5dd-b68c-4d61-b2d6-abbac1167d0b",
+    "masterName": "合庫核心趨勢多重資產基金NB類型(新台幣)(本基金有相當比重投資於非投資等級之高風險債券且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "9f252a4b-1f98-4ab8-9299-706e2149fe92",
+    "dupName": "瀚亞亞太不動產證券化基金B類型",
+    "masterId": "caacc2a6-496c-49d8-821c-55bf7b7247b5",
+    "masterName": "瀚亞亞太不動產證券化基金B類型(本基金之配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "ee952a87-612c-4d35-a360-f3ae40da0fe5",
+    "dupName": "柏瑞ESG新興市場企業策略債券基金-I類型",
+    "masterId": "48db38b2-b681-4328-9b11-87b01fb8f0ac",
+    "masterName": "柏瑞ESG新興市場企業策略債券基金-I類型(本基金有相當比重投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 23
+  },
+  {
+    "dupId": "9e8ff4b0-dc47-4151-8916-a35cf6adfa45",
+    "dupName": "野村全天候環球債券基金-月配類型新臺幣計價",
+    "masterId": "9e6411bd-c8c1-46fa-b120-8a948557ec19",
+    "masterName": "野村全天候環球債券基金-月配類型新臺幣計價(本基金有一定比重投資於非投資等級之高風險債券且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 20
+  },
+  {
+    "dupId": "37e1812a-7fa3-4d3b-9f75-8d0fe17526eb",
+    "dupName": "柏瑞旗艦全球債券組合基金-A類型",
+    "masterId": "90c11ad3-a62f-48d0-9527-0cd4ce9e2c30",
+    "masterName": "柏瑞旗艦全球債券組合基金-A類型(本基金有一定比例之投資包含高風險非投資等級債券基金)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "aeb7ed2d-c2f6-4bc3-a328-910c56a570f3",
+    "dupName": "摩根新興雙利平衡基金-累積型",
+    "masterId": "b1449993-3da7-4cd0-8de0-3c54506b043b",
+    "masterName": "摩根新興雙利平衡基金-累積型(本基金有相當比重投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "af9f7160-3d7e-4bec-8f16-c8b52649c016",
+    "dupName": "東方匯理CIO精選均衡基金-ND 月配型(新臺幣)",
+    "masterId": "37b4c660-af77-43b9-bff2-019c137f618d",
+    "masterName": "東方匯理CIO精選均衡基金-ND 月配型(新臺幣)(本基金有相當比重投資於非投資等級之高風險債券且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "b3c0d839-aad4-420c-809a-9dbaeaa6e44b",
+    "dupName": "宏利亞洲收益成長多重資產基金B類型(新臺幣)",
+    "masterId": "367d6e17-3994-4155-b7de-e5cf293392d8",
+    "masterName": "宏利亞洲收益成長多重資產基金B類型(新臺幣)(本基金有相當比重投資於非投資等級之高風險債券且配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  },
+  {
+    "dupId": "b9293bfc-6ae1-4740-ac7d-988ae53dfb0c",
+    "dupName": "瀚亞亞洲科技資本家股票基金B- 新台幣",
+    "masterId": "c0522831-8e89-43ea-b23b-766f797009d2",
+    "masterName": "瀚亞亞洲科技資本家股票基金B- 新台幣(本基金配息來源可能為本金)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "ce38dab6-544e-488b-99b5-00ef2be33a14",
+    "dupName": "復華亞太平衡基金",
+    "masterId": "78e3eaa0-93e9-4271-84a2-3799de41dbd8",
+    "masterName": "復華亞太平衡基金(本基金有相當比重投資於非投資等級之高風險債券)",
+    "datesToBackfill": [],
+    "dupRowCount": 22
+  },
+  {
+    "dupId": "f937134c-f3f6-4168-bc6e-099eecac26a2",
+    "dupName": "匯豐超核心多重資產基金-台幣月配息NM2",
+    "masterId": "7aed6cfd-4ac3-4f75-bb74-ce21ea44850d",
+    "masterName": "匯豐超核心多重資產基金-台幣月配息NM2(本基金有相當比重投資於非投資等級之高風險債券且本基金配息來源可能為本金及收益平準金)",
+    "datesToBackfill": [],
+    "dupRowCount": 21
+  }
+]

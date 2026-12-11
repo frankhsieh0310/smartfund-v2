@@ -96,7 +96,7 @@ export async function runStockScreenerQuery(conditions: ScreenerCondition[], mar
          SELECT * FROM stock_technical st WHERE st.stock_id = s.id ORDER BY st.date DESC LIMIT 1
        ) t
        ${fundamentalJoins}
-      WHERE s.is_active ${marketClause} ${where}`;
+      WHERE s.is_active AND s.status <> 'SUSPENDED' ${marketClause} ${where}`;
   const sql = `SELECT s.ticker, s.yahoo_symbol AS "yahooSymbol", s.company_name, s.country, t.date::text, t.rsi14::text, t.macd_histogram::text, t.ma20::text, t.ma60::text, s.latest_close::text AS "latestPrice"
             ${fundamentalSelect ? `, ${fundamentalSelect}` : ""}
        ${fromClause}
@@ -132,7 +132,7 @@ export async function countStockScreenerMatches(conditions: ScreenerCondition[],
          SELECT * FROM stock_technical st WHERE st.stock_id = s.id ORDER BY st.date DESC LIMIT 1
        ) t
        ${fundamentalJoins}
-      WHERE s.is_active ${marketClause} ${where}`.replace("$pe_fallback", "$1");
+      WHERE s.is_active AND s.status <> 'SUSPENDED' ${marketClause} ${where}`.replace("$pe_fallback", "$1");
   const rows = await prisma.$queryRawUnsafe<{ n: number }[]>(sql, ...(needsPeFallback ? [PE_FALLBACK_METRICS] : []));
   return rows[0]?.n ?? 0;
 }

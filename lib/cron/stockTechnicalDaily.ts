@@ -351,7 +351,20 @@ async function findStaleStocksByCountry(countries: string[], limit: number, afte
               )
           )
         )
-      ORDER BY s.ticker ASC
+      ORDER BY
+        CASE
+          WHEN EXISTS (SELECT 1 FROM favorites f WHERE f.asset_id::text = s.id::text)
+            OR EXISTS (SELECT 1 FROM watchlist_items w WHERE w.canonical_asset_id::text = s.id::text)
+            OR EXISTS (SELECT 1 FROM portfolio_items p WHERE p.asset_id::text = s.id::text) THEN 0
+          WHEN EXISTS (
+            SELECT 1 FROM stock_security_links l
+             WHERE l.stock_id = s.id AND l.verification_status LIKE 'VERIFIED%'
+               AND EXISTS (SELECT 1 FROM holdings h WHERE h.security_id = l.security_id)
+          ) THEN 1
+          ELSE 2
+        END ASC,
+        (SELECT MAX(t.date) FROM stock_technical t WHERE t.stock_id = s.id) ASC NULLS FIRST,
+        s.ticker ASC
       LIMIT $1`,
     limit, afterTicker ?? "", countries,
   );

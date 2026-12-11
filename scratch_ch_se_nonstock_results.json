@@ -1,0 +1,1326 @@
+{
+  "CH": [
+    {
+      "id": "8291575e-1002-4f61-8d52-1d1ce67b5a2d",
+      "ticker": "B-USD",
+      "yahoo_symbol": "B-USD.SW",
+      "yahooStatus": "NOT_FOUND"
+    },
+    {
+      "id": "60d7e88e-33b1-435c-9c37-1645a409b7a9",
+      "ticker": "BAS",
+      "yahoo_symbol": "BAS.SW",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "a7206c64-4a15-4516-bab9-352eb1edba4a",
+      "ticker": "BCA25",
+      "yahoo_symbol": "BCA25.SW",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "e07acf47-9358-4dd4-bbab-4fe268e8c74a",
+      "ticker": "CIB261",
+      "yahoo_symbol": "CIB261.SW",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "6c29ff38-cc1d-4ba5-9598-c57a5431a1f8",
+      "ticker": "CLN252",
+      "yahoo_symbol": "CLN252.SW",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "f03f3a05-85a2-4ddc-8ab9-b1f655f0dee6",
+      "ticker": "CLN253",
+      "yahoo_symbol": "CLN253.SW",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "a47c3bfe-d975-462f-977a-ea921e29c96c",
+      "ticker": "COP25",
+      "yahoo_symbol": "COP25.SW",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "d2625ed4-fe9d-468d-8cde-047f29110842",
+      "ticker": "CRM-USD",
+      "yahoo_symbol": "CRM-USD.SW",
+      "yahooStatus": "NOT_FOUND"
+    },
+    {
+      "id": "b8206549-0108-4bc6-9101-ef689c68b6d4",
+      "ticker": "FCX-USD",
+      "yahoo_symbol": "FCX-USD.SW",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "2efe0af3-88d2-434f-a6ae-60b2adac9f7f",
+      "ticker": "HAG",
+      "yahoo_symbol": "HAG.SW",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "43e1b55f-fa3a-4eff-bc82-3cfeaadbacd8",
+      "ticker": "HBA261",
+      "yahoo_symbol": "HBA261.SW",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "ca318389-4ee7-452c-9137-eef5daccf65c",
+      "ticker": "HBA262",
+      "yahoo_symbol": "HBA262.SW",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "ec3fd2aa-421e-4397-b832-5967cd4dce52",
+      "ticker": "HIL25",
+      "yahoo_symbol": "HIL25.SW",
+      "yahooStatus": "NOT_FOUND"
+    },
+    {
+      "id": "cb54839f-4a69-405e-b6e3-05c0f132c11f",
+      "ticker": "INGA",
+      "yahoo_symbol": "INGA.SW",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "37b76254-ab7c-4a9d-8e2a-8247afb2548f",
+      "ticker": "LUG26",
+      "yahoo_symbol": "LUG26.SW",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "77355bbb-11b3-41b6-b186-a60961ef9319",
+      "ticker": "LUK258",
+      "yahoo_symbol": "LUK258.SW",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "5ec22fa8-29ae-4805-9fc1-735866f3872f",
+      "ticker": "MRK-USD",
+      "yahoo_symbol": "MRK-USD.SW",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "36315ac2-9fff-4903-8855-ef9d4aa1115a",
+      "ticker": "NNO262",
+      "yahoo_symbol": "NNO262.SW",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "7de21d64-8928-49a6-b2c8-5953f4e746c1",
+      "ticker": "NNO263",
+      "yahoo_symbol": "NNO263.SW",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "0b4d8ba2-c90c-444b-b06f-b0327c80a5d2",
+      "ticker": "PB611",
+      "yahoo_symbol": "PB611.SW",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "e9d0076c-2aa7-48f0-9dae-d5eea7247cc9",
+      "ticker": "PB621",
+      "yahoo_symbol": "PB621.SW",
+      "yahooStatus": "NOT_FOUND"
+    },
+    {
+      "id": "7e9dfae1-b4cf-4f89-8013-09166ecce053",
+      "ticker": "PB623",
+      "yahoo_symbol": "PB623.SW",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "8889e89e-d520-4b53-87ba-9db74a43bb0a",
+      "ticker": "PB651",
+      "yahoo_symbol": "PB651.SW",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "81e21963-c628-4fac-b1ae-3741a66e3a98",
+      "ticker": "PB652",
+      "yahoo_symbol": "PB652.SW",
+      "yahooStatus": "NOT_FOUND"
+    },
+    {
+      "id": "014703a0-61a9-4f9c-b69d-ac06e448c15d",
+      "ticker": "PB655",
+      "yahoo_symbol": "PB655.SW",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "461d072d-ef96-4189-93b6-d8dd718bcdad",
+      "ticker": "PB666",
+      "yahoo_symbol": "PB666.SW",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "6f5333ca-6e38-493c-9af6-8df40ad85b01",
+      "ticker": "PB667",
+      "yahoo_symbol": "PB667.SW",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "06eff1a6-4216-44ec-8888-2e9d1c402e29",
+      "ticker": "PB668",
+      "yahoo_symbol": "PB668.SW",
+      "yahooStatus": "NOT_FOUND"
+    },
+    {
+      "id": "5b0cec18-877e-406c-bcce-76bcf38cc958",
+      "ticker": "PB689",
+      "yahoo_symbol": "PB689.SW",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "68d83fe1-3e66-4704-a52b-fec9ae28ef6e",
+      "ticker": "PB7571",
+      "yahoo_symbol": "PB7571.SW",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "abc769cc-15e9-46a3-a119-704050eba076",
+      "ticker": "PEDU",
+      "yahoo_symbol": "PEDU.SW",
+      "yahooStatus": "NOT_FOUND"
+    },
+    {
+      "id": "dc554aa7-17c2-4ea0-8445-5e75debabc28",
+      "ticker": "PLUG-USD",
+      "yahoo_symbol": "PLUG-USD.SW",
+      "yahooStatus": "NOT_FOUND"
+    },
+    {
+      "id": "039e7c27-56d7-424f-a99c-d0bc561ab5ca",
+      "ticker": "PZ413",
+      "yahoo_symbol": "PZ413.SW",
+      "yahooStatus": "NOT_FOUND"
+    },
+    {
+      "id": "0e764f0d-668d-4090-9913-fd33d3107ac9",
+      "ticker": "PZ457",
+      "yahoo_symbol": "PZ457.SW",
+      "yahooStatus": "NOT_FOUND"
+    },
+    {
+      "id": "1adfd578-295f-4549-8f62-2f2b10dba352",
+      "ticker": "PZ485",
+      "yahoo_symbol": "PZ485.SW",
+      "yahooStatus": "NOT_FOUND"
+    },
+    {
+      "id": "42fad60a-1f92-4de3-a002-cc1b307ef059",
+      "ticker": "PZ504",
+      "yahoo_symbol": "PZ504.SW",
+      "yahooStatus": "NOT_FOUND"
+    },
+    {
+      "id": "99f1320c-ae46-4171-8217-5f9bc4c40f1a",
+      "ticker": "PZ577",
+      "yahoo_symbol": "PZ577.SW",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "031ded20-7d94-4add-aba7-aead0b403286",
+      "ticker": "PZ586",
+      "yahoo_symbol": "PZ586.SW",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "ce6094cb-24c1-427d-8ed0-94645dfaf90f",
+      "ticker": "PZ600",
+      "yahoo_symbol": "PZ600.SW",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "06d2fe34-08f7-46e9-ae96-3f932a95bb3e",
+      "ticker": "PZ624",
+      "yahoo_symbol": "PZ624.SW",
+      "yahooStatus": "NOT_FOUND"
+    },
+    {
+      "id": "16dad747-4026-499e-ba13-e5f25a571000",
+      "ticker": "RAI292",
+      "yahoo_symbol": "RAI292.SW",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "d1fe6ddb-14d3-4f7f-8e29-ad5d9d377bfd",
+      "ticker": "RY25",
+      "yahoo_symbol": "RY25.SW",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "7ffe61ab-5a20-4419-9633-6692d6161bec",
+      "ticker": "SIK256",
+      "yahoo_symbol": "SIK256.SW",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "9b605262-3f98-4a58-97ad-d6aa6e904104",
+      "ticker": "TRF25",
+      "yahoo_symbol": "TRF25.SW",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "f97a5a74-f7de-4093-b5e2-1111c5eed5ce",
+      "ticker": "VON26",
+      "yahoo_symbol": "VON26.SW",
+      "yahooStatus": "OK"
+    }
+  ],
+  "SE": [
+    {
+      "id": "1b013913-7462-48da-8a0b-418bc2335696",
+      "ticker": "2CUREX",
+      "yahoo_symbol": "2CUREX.ST",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "acf1caba-8523-485f-9054-e8f85eb08e79",
+      "ticker": "4C-TR",
+      "yahoo_symbol": "4C-TR.ST",
+      "yahooStatus": "NOT_FOUND"
+    },
+    {
+      "id": "e7e2cc6e-23fc-4728-9ce6-9ed3f213330b",
+      "ticker": "ABB6L1250SHB",
+      "yahoo_symbol": "ABB6L1250SHB.ST",
+      "yahooStatus": "NOT_FOUND"
+    },
+    {
+      "id": "ed3f296d-889e-484c-ae61-c82c8e62cc24",
+      "ticker": "AERO-TO9",
+      "yahoo_symbol": "AERO-TO9.ST",
+      "yahooStatus": "NOT_FOUND"
+    },
+    {
+      "id": "7bcb8093-fadb-4f57-a9cd-24e6f97e29b6",
+      "ticker": "AIXIA-B",
+      "yahoo_symbol": "AIXIA-B.ST",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "b2e5566f-0226-471a-982a-49fe0541ea23",
+      "ticker": "ALZCUR-BTA",
+      "yahoo_symbol": "ALZCUR-BTA.ST",
+      "yahooStatus": "NOT_FOUND"
+    },
+    {
+      "id": "868be04e-2801-47c3-a56a-5c475c5650b3",
+      "ticker": "ANGL",
+      "yahoo_symbol": "ANGL.ST",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "1262cd36-4e96-4a7f-8af1-a11f614f86b3",
+      "ticker": "ANNX-BTA",
+      "yahoo_symbol": "ANNX-BTA.ST",
+      "yahooStatus": "NOT_FOUND"
+    },
+    {
+      "id": "862d4256-b656-414d-a336-e89ce99c38f5",
+      "ticker": "ATC6H-193SHBX",
+      "yahoo_symbol": "ATC6H-193SHBX.ST",
+      "yahooStatus": "NOT_FOUND"
+    },
+    {
+      "id": "95095228-894c-48f4-bdf5-7360b967293e",
+      "ticker": "ATC6L-196NDSY",
+      "yahoo_symbol": "ATC6L-196NDSY.ST",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "cc926408-8020-4eb0-a828-59f46eeca6a4",
+      "ticker": "ATC6L-199NDSX",
+      "yahoo_symbol": "ATC6L-199NDSX.ST",
+      "yahooStatus": "NOT_FOUND"
+    },
+    {
+      "id": "ca953a9b-1959-40a8-8cd0-c22e309b966e",
+      "ticker": "ATC7F-190NDSX",
+      "yahoo_symbol": "ATC7F-190NDSX.ST",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "a39c5685-07ab-4f60-89bd-a882a49cdeda",
+      "ticker": "AXIC-TO2A",
+      "yahoo_symbol": "AXIC-TO2A.ST",
+      "yahooStatus": "NOT_FOUND"
+    },
+    {
+      "id": "a8b20a4b-cbb3-4fb4-8138-3aee30dfa988",
+      "ticker": "BEAR-AMD-X4-AVA-2",
+      "yahoo_symbol": "BEAR-AMD-X4-AVA-2.ST",
+      "yahooStatus": "NOT_FOUND"
+    },
+    {
+      "id": "52c947c4-f7d0-4972-aa86-10cd7dcd228e",
+      "ticker": "BEAR-AMD-X5-AVA-8",
+      "yahoo_symbol": "BEAR-AMD-X5-AVA-8.ST",
+      "yahooStatus": "NOT_FOUND"
+    },
+    {
+      "id": "d0d3e82e-31f1-45fc-8769-ebadfd5a4b88",
+      "ticker": "BEAR-AMD-X8-AVA-6",
+      "yahoo_symbol": "BEAR-AMD-X8-AVA-6.ST",
+      "yahooStatus": "NOT_FOUND"
+    },
+    {
+      "id": "2c5a3da0-e92e-4190-8818-af8c4416bb63",
+      "ticker": "BEAR-ARM-X3-AVA-3",
+      "yahoo_symbol": "BEAR-ARM-X3-AVA-3.ST",
+      "yahooStatus": "NOT_FOUND"
+    },
+    {
+      "id": "7a38a091-629f-4913-94d6-0c9f41b9eff9",
+      "ticker": "BEAR-ARM-X8-AVA-12",
+      "yahoo_symbol": "BEAR-ARM-X8-AVA-12.ST",
+      "yahooStatus": "NOT_FOUND"
+    },
+    {
+      "id": "7e4f3813-7bf5-4243-a340-593bb01c8598",
+      "ticker": "BEAR-ARM-X8-AVA-9",
+      "yahoo_symbol": "BEAR-ARM-X8-AVA-9.ST",
+      "yahooStatus": "NOT_FOUND"
+    },
+    {
+      "id": "45a9db05-27fa-49f4-98cd-aff5d352b3ee",
+      "ticker": "BEAR-DAX-X8-AVA-16",
+      "yahoo_symbol": "BEAR-DAX-X8-AVA-16.ST",
+      "yahooStatus": "NOT_FOUND"
+    },
+    {
+      "id": "d498ad7b-df4f-4f87-a30c-b6bae8c592ea",
+      "ticker": "BEAR-NOVO-X5-AVA-6",
+      "yahoo_symbol": "BEAR-NOVO-X5-AVA-6.ST",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "597cf8c0-2b1c-4434-bb28-514f5415b0b2",
+      "ticker": "BEAR-OLJA-X9-AVA-1",
+      "yahoo_symbol": "BEAR-OLJA-X9-AVA-1.ST",
+      "yahooStatus": "NOT_FOUND"
+    },
+    {
+      "id": "4023dda5-94d5-4a7a-9790-632f3a64c3af",
+      "ticker": "BEAR-SAAB-X6-AVA-4",
+      "yahoo_symbol": "BEAR-SAAB-X6-AVA-4.ST",
+      "yahooStatus": "NOT_FOUND"
+    },
+    {
+      "id": "a318cb0c-b513-49c4-9725-ae9c1a25350d",
+      "ticker": "BEAR-SAAB-X6-AVA-5",
+      "yahoo_symbol": "BEAR-SAAB-X6-AVA-5.ST",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "2790c890-98e8-43e6-9096-8c137bc668c7",
+      "ticker": "BEAR-SAAB-X8-AVA-6",
+      "yahoo_symbol": "BEAR-SAAB-X8-AVA-6.ST",
+      "yahooStatus": "NOT_FOUND"
+    },
+    {
+      "id": "fee0159e-2162-41b0-bc67-6317ea54c6d8",
+      "ticker": "BEAR-WTI-X10-AVA-5",
+      "yahoo_symbol": "BEAR-WTI-X10-AVA-5.ST",
+      "yahooStatus": "NOT_FOUND"
+    },
+    {
+      "id": "dca39786-79f5-4f73-9d19-d8816869c059",
+      "ticker": "BEAR-WTI-X8-AVA-4",
+      "yahoo_symbol": "BEAR-WTI-X8-AVA-4.ST",
+      "yahooStatus": "NOT_FOUND"
+    },
+    {
+      "id": "3bd62a03-231a-47cf-93fa-3def21f88397",
+      "ticker": "BEAR-WTI-X9-AVA-3",
+      "yahoo_symbol": "BEAR-WTI-X9-AVA-3.ST",
+      "yahooStatus": "NOT_FOUND"
+    },
+    {
+      "id": "48b7045c-7175-475c-874b-b12e4baa163c",
+      "ticker": "BIOF-TO-5",
+      "yahoo_symbol": "BIOF-TO-5.ST",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "e58f20bc-0e33-45c9-b8e9-7388b2b92833",
+      "ticker": "BIOSGN",
+      "yahoo_symbol": "BIOSGN.ST",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "2a75ce49-5c9d-4968-9e9a-6d707cd42f92",
+      "ticker": "BONG-TR",
+      "yahoo_symbol": "BONG-TR.ST",
+      "yahooStatus": "NOT_FOUND"
+    },
+    {
+      "id": "4a92a694-98b0-49e4-aabe-eaaad16a00e9",
+      "ticker": "BTC-BTA-PREF-A",
+      "yahoo_symbol": "BTC-BTA-PREF-A.ST",
+      "yahooStatus": "NOT_FOUND"
+    },
+    {
+      "id": "3f7d2025-7b00-4a32-a134-744b4db305e0",
+      "ticker": "BULL-BTC-X2-VALOU",
+      "yahoo_symbol": "BULL-BTC-X2-VALOU.ST",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "5a2ba236-5f28-49fd-9b43-2e69633ae900",
+      "ticker": "BULL-ETH-X2-VALOU",
+      "yahoo_symbol": "BULL-ETH-X2-VALOU.ST",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "210fa0c6-93dd-4f94-8002-9849ff7df2e3",
+      "ticker": "BULL-NOVO-X5-AVA-6",
+      "yahoo_symbol": "BULL-NOVO-X5-AVA-6.ST",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "f9cced42-882e-4bde-b4d7-9a7e797b6116",
+      "ticker": "BULL-OLJA-X8-AVA-2",
+      "yahoo_symbol": "BULL-OLJA-X8-AVA-2.ST",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "8ed9d8bd-c51c-4d90-a9d0-4743398b8cb6",
+      "ticker": "BULL-OLJA-X9-AVA-1",
+      "yahoo_symbol": "BULL-OLJA-X9-AVA-1.ST",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "20988116-1c20-4254-91bb-098fe29bc8a6",
+      "ticker": "BULL-SKHY-X8-AVA-1",
+      "yahoo_symbol": "BULL-SKHY-X8-AVA-1.ST",
+      "yahooStatus": "NOT_FOUND"
+    },
+    {
+      "id": "2f10d7bd-4a4f-4d82-b0eb-ca8a14ffbf94",
+      "ticker": "BULL-WTI-X10-AVA-4",
+      "yahoo_symbol": "BULL-WTI-X10-AVA-4.ST",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "1a1b0c01-82aa-44cc-823e-fe5f19e1f75b",
+      "ticker": "BULL-WTI-X10-AVA-5",
+      "yahoo_symbol": "BULL-WTI-X10-AVA-5.ST",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "03e43f5b-236e-4641-abbe-9c90a0124bbc",
+      "ticker": "BULL-WTI-X12-AVA-3",
+      "yahoo_symbol": "BULL-WTI-X12-AVA-3.ST",
+      "yahooStatus": "NOT_FOUND"
+    },
+    {
+      "id": "0f7c9383-0f21-489e-b9e7-f6bc3bc1dae5",
+      "ticker": "BULL-WTI-X15-AVA-1",
+      "yahoo_symbol": "BULL-WTI-X15-AVA-1.ST",
+      "yahooStatus": "NOT_FOUND"
+    },
+    {
+      "id": "73bdb246-0f92-4088-8cd2-6439dc003587",
+      "ticker": "BULL-WTI-X9-AVA-2",
+      "yahoo_symbol": "BULL-WTI-X9-AVA-2.ST",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "99bdfbda-2cc4-4840-a31e-52b47c65c8fc",
+      "ticker": "CINT",
+      "yahoo_symbol": "CINT.ST",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "31f2d1bf-e123-44cc-b7d1-3ef2febc3687",
+      "ticker": "CIRCHE-BTA",
+      "yahoo_symbol": "CIRCHE-BTA.ST",
+      "yahooStatus": "NOT_FOUND"
+    },
+    {
+      "id": "74fedcd0-b4e5-48b3-8db8-c3677bc22d1d",
+      "ticker": "CLEMO-UR",
+      "yahoo_symbol": "CLEMO-UR.ST",
+      "yahooStatus": "NOT_FOUND"
+    },
+    {
+      "id": "5bc7cab9-9e9d-4096-8b3b-2d89ddda7213",
+      "ticker": "CMOTEC-B",
+      "yahoo_symbol": "CMOTEC-B.ST",
+      "yahooStatus": "NOT_FOUND"
+    },
+    {
+      "id": "0da93dbb-a8cf-4725-a96b-528a3c2a6b36",
+      "ticker": "CYCLE",
+      "yahoo_symbol": "CYCLE.ST",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "b13790c5-7f1d-4bbe-98fe-8909171e88a9",
+      "ticker": "ELU6H-30SHBX",
+      "yahoo_symbol": "ELU6H-30SHBX.ST",
+      "yahooStatus": "NOT_FOUND"
+    },
+    {
+      "id": "5d52a673-ce18-4c3f-98dc-ca1e02309aa1",
+      "ticker": "ELU6L-30SHBX",
+      "yahoo_symbol": "ELU6L-30SHBX.ST",
+      "yahooStatus": "NOT_FOUND"
+    },
+    {
+      "id": "0fbc98da-e08d-42b6-b033-6cc81112124b",
+      "ticker": "EXPRS2-TO-13",
+      "yahoo_symbol": "EXPRS2-TO-13.ST",
+      "yahooStatus": "NOT_FOUND"
+    },
+    {
+      "id": "022fe0df-ab42-41a0-a0c2-25e5415cfcdd",
+      "ticker": "FING-B",
+      "yahoo_symbol": "FING-B.ST",
+      "yahooStatus": "NOT_FOUND"
+    },
+    {
+      "id": "a9232c7a-cdc9-42ef-9f01-39e8ba9d6909",
+      "ticker": "GUARD",
+      "yahoo_symbol": "GUARD.ST",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "2580d8b6-04fe-449d-8409-1fc2517c8111",
+      "ticker": "HELIO",
+      "yahoo_symbol": "HELIO.ST",
+      "yahooStatus": "NOT_FOUND"
+    },
+    {
+      "id": "75071064-cb5e-4dc6-9db1-34e7b86531c9",
+      "ticker": "HEX6J-80SHBX",
+      "yahoo_symbol": "HEX6J-80SHBX.ST",
+      "yahooStatus": "NOT_FOUND"
+    },
+    {
+      "id": "2b0588ef-f543-4fb5-a0cc-6ae60ba7393a",
+      "ticker": "HEX6K-90SHB",
+      "yahoo_symbol": "HEX6K-90SHB.ST",
+      "yahooStatus": "NOT_FOUND"
+    },
+    {
+      "id": "9c621e71-93f7-4e3e-a586-000d98f8801f",
+      "ticker": "HUM",
+      "yahoo_symbol": "HUM.ST",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "4f8c84d5-f8f1-4aa2-947d-5530f3edb268",
+      "ticker": "IMS-BTA",
+      "yahoo_symbol": "IMS-BTA.ST",
+      "yahooStatus": "NOT_FOUND"
+    },
+    {
+      "id": "eb93ef4c-a8ef-42b1-8e63-36ebeb3e1689",
+      "ticker": "INSP",
+      "yahoo_symbol": "INSP.ST",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "a895d07d-6582-4d5e-8fa3-93f5f1b68046",
+      "ticker": "KLARA-B",
+      "yahoo_symbol": "KLARA-B.ST",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "d166ead0-321f-4302-9a06-91008ca24aa4",
+      "ticker": "LASER",
+      "yahoo_symbol": "LASER.ST",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "971a4439-3f68-4cc9-8d58-a81f303bf526",
+      "ticker": "LCLEAN",
+      "yahoo_symbol": "LCLEAN.ST",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "424e1dc1-83e4-447a-bef9-12bda23addf1",
+      "ticker": "LEVEL-BTA",
+      "yahoo_symbol": "LEVEL-BTA.ST",
+      "yahooStatus": "NOT_FOUND"
+    },
+    {
+      "id": "2614234b-1346-4e8b-a855-cdf82db344d0",
+      "ticker": "LOGIST-B",
+      "yahoo_symbol": "LOGIST-B.ST",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "7a927643-6ca6-41a2-b5c5-56d114011d8c",
+      "ticker": "LONG-KRAFT-H",
+      "yahoo_symbol": "LONG-KRAFT-H.ST",
+      "yahooStatus": "NOT_FOUND"
+    },
+    {
+      "id": "11278852-ad47-4e75-947b-2ccb815daf73",
+      "ticker": "LXB-BTU",
+      "yahoo_symbol": "LXB-BTU.ST",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "d902dd71-8e1a-454a-b71c-d85fa848546e",
+      "ticker": "META-BTA",
+      "yahoo_symbol": "META-BTA.ST",
+      "yahooStatus": "NOT_FOUND"
+    },
+    {
+      "id": "b209c164-9dde-4f47-be2b-0c8f44539b9d",
+      "ticker": "MINI-L-AMD-AVA-110",
+      "yahoo_symbol": "MINI-L-AMD-AVA-110.ST",
+      "yahooStatus": "NOT_FOUND"
+    },
+    {
+      "id": "aee2e159-1a47-4bec-8eb7-244b2c362ebb",
+      "ticker": "MINI-L-AMD-AVA-111",
+      "yahoo_symbol": "MINI-L-AMD-AVA-111.ST",
+      "yahooStatus": "NOT_FOUND"
+    },
+    {
+      "id": "96d35d6e-7740-42f6-bc83-ebd767118ae5",
+      "ticker": "MINI-L-AMD-AVA-89",
+      "yahoo_symbol": "MINI-L-AMD-AVA-89.ST",
+      "yahooStatus": "NOT_FOUND"
+    },
+    {
+      "id": "942d9f56-57b7-40f6-887b-94e87b5d6440",
+      "ticker": "MINI-L-ARJO-AVA-12",
+      "yahoo_symbol": "MINI-L-ARJO-AVA-12.ST",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "e37b972a-31bb-4bc3-805a-6e311dd7d67d",
+      "ticker": "MINI-L-ASTS-AVA-9",
+      "yahoo_symbol": "MINI-L-ASTS-AVA-9.ST",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "03ae99f3-e229-4926-82c9-861b3fe8d962",
+      "ticker": "MINI-L-EVO-AVA-101",
+      "yahoo_symbol": "MINI-L-EVO-AVA-101.ST",
+      "yahooStatus": "NOT_FOUND"
+    },
+    {
+      "id": "1bcfe92c-9b6d-4c95-bed0-9941471a8550",
+      "ticker": "MINI-L-GAS-AVA-158",
+      "yahoo_symbol": "MINI-L-GAS-AVA-158.ST",
+      "yahooStatus": "NOT_FOUND"
+    },
+    {
+      "id": "34d5fbf8-1a21-4663-a497-8a9d8ac09e24",
+      "ticker": "MINI-L-GAS-AVA-172",
+      "yahoo_symbol": "MINI-L-GAS-AVA-172.ST",
+      "yahooStatus": "NOT_FOUND"
+    },
+    {
+      "id": "65ae2941-5e93-4372-a0ef-4495182b2741",
+      "ticker": "MINI-L-IONQ-AVA-22",
+      "yahoo_symbol": "MINI-L-IONQ-AVA-22.ST",
+      "yahooStatus": "NOT_FOUND"
+    },
+    {
+      "id": "f34edb49-49f2-435a-92a0-5e9e057c8d78",
+      "ticker": "MINI-L-LIME-AVA-9",
+      "yahoo_symbol": "MINI-L-LIME-AVA-9.ST",
+      "yahooStatus": "NOT_FOUND"
+    },
+    {
+      "id": "5fb685ad-c6f8-4fc5-b9e7-d6b606354ecd",
+      "ticker": "MINI-L-MTRS-AVA-17",
+      "yahoo_symbol": "MINI-L-MTRS-AVA-17.ST",
+      "yahooStatus": "NOT_FOUND"
+    },
+    {
+      "id": "c55ea0c6-34f6-4611-929a-8750d1e63584",
+      "ticker": "MINI-L-NOVO-AVA-38",
+      "yahoo_symbol": "MINI-L-NOVO-AVA-38.ST",
+      "yahooStatus": "NOT_FOUND"
+    },
+    {
+      "id": "ab5d6354-1ba7-4914-ba81-051f11e685f6",
+      "ticker": "MINI-L-OKLO-AVA-2",
+      "yahoo_symbol": "MINI-L-OKLO-AVA-2.ST",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "a176b340-2050-4381-a40b-12385825a9f0",
+      "ticker": "MINI-L-OKLO-AVA-3",
+      "yahoo_symbol": "MINI-L-OKLO-AVA-3.ST",
+      "yahooStatus": "NOT_FOUND"
+    },
+    {
+      "id": "393b284a-3f3c-470f-94d6-2eea28d85c4a",
+      "ticker": "MINI-L-ORCL-AVA-2",
+      "yahoo_symbol": "MINI-L-ORCL-AVA-2.ST",
+      "yahooStatus": "NOT_FOUND"
+    },
+    {
+      "id": "1298d762-3bdd-40c1-a4aa-27f9bf5f3901",
+      "ticker": "MINI-L-RKLB-AVA-21",
+      "yahoo_symbol": "MINI-L-RKLB-AVA-21.ST",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "3793892d-15fa-4cbe-8411-be313950aa2b",
+      "ticker": "MINI-L-RKLB-AVA-27",
+      "yahoo_symbol": "MINI-L-RKLB-AVA-27.ST",
+      "yahooStatus": "NOT_FOUND"
+    },
+    {
+      "id": "c2d5ea8c-fb5a-4f8e-9d67-02a8394fab36",
+      "ticker": "MINI-L-SBB-AVA-88",
+      "yahoo_symbol": "MINI-L-SBB-AVA-88.ST",
+      "yahooStatus": "NOT_FOUND"
+    },
+    {
+      "id": "1b59f29a-6dff-4a51-ae88-6613f6661ee5",
+      "ticker": "MINI-L-SNDK-AVA-7",
+      "yahoo_symbol": "MINI-L-SNDK-AVA-7.ST",
+      "yahooStatus": "NOT_FOUND"
+    },
+    {
+      "id": "4650b302-a4af-4176-b4a9-65b6d254e1a4",
+      "ticker": "MINI-S-DAX-AVA-912",
+      "yahoo_symbol": "MINI-S-DAX-AVA-912.ST",
+      "yahooStatus": "NOT_FOUND"
+    },
+    {
+      "id": "6bf7e767-70c7-493e-afe8-53bec361ace1",
+      "ticker": "MINI-S-DAX-AVA-913",
+      "yahoo_symbol": "MINI-S-DAX-AVA-913.ST",
+      "yahooStatus": "NOT_FOUND"
+    },
+    {
+      "id": "f5d052a2-09a8-4464-aaa9-7b18068547fd",
+      "ticker": "MINI-S-DAX-AVA-916",
+      "yahoo_symbol": "MINI-S-DAX-AVA-916.ST",
+      "yahooStatus": "NOT_FOUND"
+    },
+    {
+      "id": "8ad7eba4-45f8-47dc-b63b-c62650a024a9",
+      "ticker": "MINI-S-SNDK-AVA-16",
+      "yahoo_symbol": "MINI-S-SNDK-AVA-16.ST",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "d4805f75-6ef4-4ae4-a29e-e93717222157",
+      "ticker": "MINI-S-SNDK-AVA-4",
+      "yahoo_symbol": "MINI-S-SNDK-AVA-4.ST",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "3b635ebf-f272-449b-adec-8bbea0474f2c",
+      "ticker": "MINI-S-WTI-AVA-130",
+      "yahoo_symbol": "MINI-S-WTI-AVA-130.ST",
+      "yahooStatus": "NOT_FOUND"
+    },
+    {
+      "id": "5f2c3c46-feca-4e6b-bf61-f838fdabda76",
+      "ticker": "MIR",
+      "yahoo_symbol": "MIR.ST",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "349fecad-0f5a-495f-a07d-6fb5f6379fee",
+      "ticker": "MNDRK",
+      "yahoo_symbol": "MNDRK.ST",
+      "yahooStatus": "NOT_FOUND"
+    },
+    {
+      "id": "c18c7a16-bcb2-4d36-99ee-c4c57305ad23",
+      "ticker": "MPOS",
+      "yahoo_symbol": "MPOS.ST",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "55c7d3d3-9218-46f5-9d22-9040d137852f",
+      "ticker": "NANECH",
+      "yahoo_symbol": "NANECH.ST",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "9af279b4-60ac-4304-9ebe-2ebb3d529811",
+      "ticker": "NIL-B",
+      "yahoo_symbol": "NIL-B.ST",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "ab66ff95-08f0-43f4-931e-ea7be1a0d71d",
+      "ticker": "ORGC-BTA",
+      "yahoo_symbol": "ORGC-BTA.ST",
+      "yahooStatus": "NOT_FOUND"
+    },
+    {
+      "id": "e257f6f6-ba88-4741-82b6-1a4ab3b01363",
+      "ticker": "PEXA-TR-B",
+      "yahoo_symbol": "PEXA-TR-B.ST",
+      "yahooStatus": "NOT_FOUND"
+    },
+    {
+      "id": "fd04fa04-4cd7-419b-9a21-8dad15ff3f98",
+      "ticker": "POLAR",
+      "yahoo_symbol": "POLAR.ST",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "6baa7a13-6a24-440f-b2f9-48d6ba1465f0",
+      "ticker": "PROGEN-UR",
+      "yahoo_symbol": "PROGEN-UR.ST",
+      "yahooStatus": "NOT_FOUND"
+    },
+    {
+      "id": "2a5bf70f-bfc0-4621-beb3-98bb92e59d2b",
+      "ticker": "PVRTO1-B",
+      "yahoo_symbol": "PVRTO1-B.ST",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "0dfc0114-5660-40d1-8a85-b5d6902dcde9",
+      "ticker": "QBIM-BTA",
+      "yahoo_symbol": "QBIM-BTA.ST",
+      "yahooStatus": "NOT_FOUND"
+    },
+    {
+      "id": "955e3f98-1aef-4f9a-a363-bf83d74d2e41",
+      "ticker": "REALFI-TO2",
+      "yahoo_symbol": "REALFI-TO2.ST",
+      "yahooStatus": "NOT_FOUND"
+    },
+    {
+      "id": "dbb151fa-bc18-4c66-8d49-0d9c29f0133b",
+      "ticker": "SDOS-BTA",
+      "yahoo_symbol": "SDOS-BTA.ST",
+      "yahooStatus": "NOT_FOUND"
+    },
+    {
+      "id": "075d4573-ba9a-46ee-9597-e847ebd57cb2",
+      "ticker": "SERV",
+      "yahoo_symbol": "SERV.ST",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "9f387bf3-a018-436d-965d-1d0c36fee1d0",
+      "ticker": "SES-TO-5",
+      "yahoo_symbol": "SES-TO-5.ST",
+      "yahooStatus": "NOT_FOUND"
+    },
+    {
+      "id": "c2ca8d02-59e3-4f29-90f8-454c5bd54bae",
+      "ticker": "SMOL-BTU",
+      "yahoo_symbol": "SMOL-BTU.ST",
+      "yahooStatus": "NOT_FOUND"
+    },
+    {
+      "id": "a8a0f572-e76c-4067-bd9a-9304bcd28103",
+      "ticker": "SPEONE-UR",
+      "yahoo_symbol": "SPEONE-UR.ST",
+      "yahooStatus": "NOT_FOUND"
+    },
+    {
+      "id": "3bc46fb3-eff0-4359-bad1-4386f8876942",
+      "ticker": "SPOTR",
+      "yahoo_symbol": "SPOTR.ST",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "ce039ec7-b3db-494b-b1df-3d2096238050",
+      "ticker": "SPOTR-TR",
+      "yahoo_symbol": "SPOTR-TR.ST",
+      "yahooStatus": "NOT_FOUND"
+    },
+    {
+      "id": "b9cd0f41-e8fc-4c77-a183-8ca69ada5f20",
+      "ticker": "SWE7O-263NDSX",
+      "yahoo_symbol": "SWE7O-263NDSX.ST",
+      "yahooStatus": "NOT_FOUND"
+    },
+    {
+      "id": "8a7b3ac4-7159-482a-a80c-d613de2d0f12",
+      "ticker": "TESSIN",
+      "yahoo_symbol": "TESSIN.ST",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "8230bba2-6354-4aa5-8020-24b7d4030294",
+      "ticker": "TURBO-L-SKF-AVA-19",
+      "yahoo_symbol": "TURBO-L-SKF-AVA-19.ST",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "3faa0fe5-409f-44ee-90e2-7f66895fa8b2",
+      "ticker": "VALOUR-AAVE-SEK",
+      "yahoo_symbol": "VALOUR-AAVE-SEK.ST",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "448be38b-720d-4dcf-ae69-f5ec45898804",
+      "ticker": "VALOUR-ADA-SEK",
+      "yahoo_symbol": "VALOUR-ADA-SEK.ST",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "0ea2e47d-6c47-4d2c-9a1d-b9bcb6c8ae43",
+      "ticker": "VALOUR-AERO-SEK",
+      "yahoo_symbol": "VALOUR-AERO-SEK.ST",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "22c53809-c4a2-4ded-94a4-8ff11ddb033a",
+      "ticker": "VALOUR-AKT-SEK",
+      "yahoo_symbol": "VALOUR-AKT-SEK.ST",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "d052a899-3769-434e-915e-1a7053014f19",
+      "ticker": "VALOUR-APTO-SEK",
+      "yahoo_symbol": "VALOUR-APTO-SEK.ST",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "014494d4-c3b5-44e6-a914-26d9e76f17bf",
+      "ticker": "VALOUR-AR-SEK",
+      "yahoo_symbol": "VALOUR-AR-SEK.ST",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "684dbb45-974c-4cc8-a484-a65c19090c3e",
+      "ticker": "VALOUR-ASI-SEK",
+      "yahoo_symbol": "VALOUR-ASI-SEK.ST",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "6bcd213d-4511-43b1-b9bd-5e7559d69393",
+      "ticker": "VALOUR-AVAX-SEK",
+      "yahoo_symbol": "VALOUR-AVAX-SEK.ST",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "8b79642c-1c12-4709-93dd-e2ef596e8c27",
+      "ticker": "VALOUR-BNB-SEK",
+      "yahoo_symbol": "VALOUR-BNB-SEK.ST",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "d3e35af4-acde-4979-a25e-046ebc2ff02a",
+      "ticker": "VALOUR-BTC-0-SEK",
+      "yahoo_symbol": "VALOUR-BTC-0-SEK.ST",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "13c4f488-908f-46a8-bfc8-9d5a5b0a38eb",
+      "ticker": "VALOUR-BTCST-SEK",
+      "yahoo_symbol": "VALOUR-BTCST-SEK.ST",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "5e1ef504-5ffb-4dea-a694-b7655b04fe66",
+      "ticker": "VALOUR-CORE-SEK",
+      "yahoo_symbol": "VALOUR-CORE-SEK.ST",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "0e2e73ee-e52d-4bb1-9976-3c1732e1321d",
+      "ticker": "VALOUR-CRO-SEK",
+      "yahoo_symbol": "VALOUR-CRO-SEK.ST",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "3111ae91-d84a-4a13-b12f-a222f6bf5838",
+      "ticker": "VALOUR-DAB10-EUR",
+      "yahoo_symbol": "VALOUR-DAB10-EUR.ST",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "c78370c5-994c-463a-89ac-065d84314d1b",
+      "ticker": "VALOUR-DAB10-SEK",
+      "yahoo_symbol": "VALOUR-DAB10-SEK.ST",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "c3b8eac3-62b0-45bc-9f21-eadb3bfe6d2e",
+      "ticker": "VALOUR-DOGE-SEK",
+      "yahoo_symbol": "VALOUR-DOGE-SEK.ST",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "58ce591f-f0d3-48a2-9082-f55bcc8fdbad",
+      "ticker": "VALOUR-DOT-SEK",
+      "yahoo_symbol": "VALOUR-DOT-SEK.ST",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "68160aa4-46e4-44f9-a60c-53b8c92f5aca",
+      "ticker": "VALOUR-ENA-SEK",
+      "yahoo_symbol": "VALOUR-ENA-SEK.ST",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "fd7cf7d0-bd72-441d-b5dd-657fbd0f179b",
+      "ticker": "VALOUR-ETH-0-SEK",
+      "yahoo_symbol": "VALOUR-ETH-0-SEK.ST",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "1a03993c-80d8-46ae-82ba-6bbc1bd754af",
+      "ticker": "VALOUR-GRAM-SEK",
+      "yahoo_symbol": "VALOUR-GRAM-SEK.ST",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "730c7c81-b0e2-4a33-ba02-7d0f42142cb1",
+      "ticker": "VALOUR-HBAR-SEK",
+      "yahoo_symbol": "VALOUR-HBAR-SEK.ST",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "34675f76-da46-4d78-8409-0b759ec4be5d",
+      "ticker": "VALOUR-ICP-SEK",
+      "yahoo_symbol": "VALOUR-ICP-SEK.ST",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "5fe56907-6abe-4443-bf39-18423c068567",
+      "ticker": "VALOUR-INJ-SEK",
+      "yahoo_symbol": "VALOUR-INJ-SEK.ST",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "b23be593-400d-40af-b63d-82b5fdc95d2b",
+      "ticker": "VALOUR-JUP-SEK",
+      "yahoo_symbol": "VALOUR-JUP-SEK.ST",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "18be006d-38fb-49d4-89c8-e47e61084010",
+      "ticker": "VALOUR-KAS-SEK",
+      "yahoo_symbol": "VALOUR-KAS-SEK.ST",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "7cc5a19a-f9d2-4138-aba6-c780695baa14",
+      "ticker": "VALOUR-LDO-SEK",
+      "yahoo_symbol": "VALOUR-LDO-SEK.ST",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "cc022188-6baa-4887-b203-ba77f67620ce",
+      "ticker": "VALOUR-LINK-SEK",
+      "yahoo_symbol": "VALOUR-LINK-SEK.ST",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "c58abb99-c8fc-4d42-bd9d-f2c9dc9c0e25",
+      "ticker": "VALOUR-MNT-SEK",
+      "yahoo_symbol": "VALOUR-MNT-SEK.ST",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "e20506a6-8f00-4da8-95ae-1b493ba4292b",
+      "ticker": "VALOUR-NEAR-SEK",
+      "yahoo_symbol": "VALOUR-NEAR-SEK.ST",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "a28a5e5a-3286-4021-b1b8-6d643ffd378a",
+      "ticker": "VALOUR-ONDO-SEK",
+      "yahoo_symbol": "VALOUR-ONDO-SEK.ST",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "8af5853b-be93-4bc1-8367-269e41d93ae1",
+      "ticker": "VALOUR-PI-SEK",
+      "yahoo_symbol": "VALOUR-PI-SEK.ST",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "e2a20554-0ea9-4e70-ae24-9def84309fcd",
+      "ticker": "VALOUR-PNDL-SEK",
+      "yahoo_symbol": "VALOUR-PNDL-SEK.ST",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "59c868cb-1e20-4fe3-b256-ed65de2a3ef4",
+      "ticker": "VALOUR-PYTH-SEK",
+      "yahoo_symbol": "VALOUR-PYTH-SEK.ST",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "c2aaae2e-14a2-4c4c-8b48-3fe49051357c",
+      "ticker": "VALOUR-RNDR-SEK",
+      "yahoo_symbol": "VALOUR-RNDR-SEK.ST",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "ea2d701c-eaa7-4740-aa66-65f6075530bb",
+      "ticker": "VALOUR-RUNE-SEK",
+      "yahoo_symbol": "VALOUR-RUNE-SEK.ST",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "72a8f9de-25eb-4fea-8239-189f50c2babf",
+      "ticker": "VALOUR-S-SEK",
+      "yahoo_symbol": "VALOUR-S-SEK.ST",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "fec2d550-1a77-411e-84d4-b8cd1e13adfd",
+      "ticker": "VALOUR-SEI-SEK",
+      "yahoo_symbol": "VALOUR-SEI-SEK.ST",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "b1f0d04e-e427-4459-966e-bddbf6c53f02",
+      "ticker": "VALOUR-SHBTC-SEK",
+      "yahoo_symbol": "VALOUR-SHBTC-SEK.ST",
+      "yahooStatus": "NOT_FOUND"
+    },
+    {
+      "id": "2b2dcf2f-fdd9-4100-bf97-408691afa30f",
+      "ticker": "VALOUR-SHIB-SEK",
+      "yahoo_symbol": "VALOUR-SHIB-SEK.ST",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "8700c16b-23fe-45a2-92e3-f612f979969d",
+      "ticker": "VALOUR-SKY-SKY-SEK",
+      "yahoo_symbol": "VALOUR-SKY-SKY-SEK.ST",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "dc37a5af-9561-47cd-a5e2-dee23c014470",
+      "ticker": "VALOUR-SOL-EUR",
+      "yahoo_symbol": "VALOUR-SOL-EUR.ST",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "858db635-a5f7-447e-9d97-59270a95619c",
+      "ticker": "VALOUR-SOL-SEK",
+      "yahoo_symbol": "VALOUR-SOL-SEK.ST",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "2464ca6b-4b62-47a5-822c-2ff72f7d477d",
+      "ticker": "VALOUR-STRK-SEK",
+      "yahoo_symbol": "VALOUR-STRK-SEK.ST",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "e7faf5c2-f902-4e68-8529-6db5dfcfcb05",
+      "ticker": "VALOUR-SUI-SEK",
+      "yahoo_symbol": "VALOUR-SUI-SEK.ST",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "61949e1a-39dc-45db-8331-1f343bf5f5f8",
+      "ticker": "VALOUR-TAO-SEK",
+      "yahoo_symbol": "VALOUR-TAO-SEK.ST",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "8b1fb5a0-f940-4e8d-9a31-8cb1da21ad2b",
+      "ticker": "VALOUR-TIA-SEK",
+      "yahoo_symbol": "VALOUR-TIA-SEK.ST",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "2f2d1dbf-4eaf-4478-a7c7-ad635effd5f7",
+      "ticker": "VALOUR-UNI-SEK",
+      "yahoo_symbol": "VALOUR-UNI-SEK.ST",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "ebe05365-a342-4205-8281-66e5fe9be38c",
+      "ticker": "VALOUR-VET-SEK",
+      "yahoo_symbol": "VALOUR-VET-SEK.ST",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "ef01832d-49cb-4904-bce4-7984aa7790e8",
+      "ticker": "VALOUR-W-SEK",
+      "yahoo_symbol": "VALOUR-W-SEK.ST",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "fe53648c-de22-4135-9439-ad03f3066dd1",
+      "ticker": "VALOUR-WLD-SEK",
+      "yahoo_symbol": "VALOUR-WLD-SEK.ST",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "ce255019-9791-44ef-a727-7f0f0ea1ab9d",
+      "ticker": "VALOUR-XRP-SEK",
+      "yahoo_symbol": "VALOUR-XRP-SEK.ST",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "162b1cb3-5567-43a8-b68d-d3968280b28c",
+      "ticker": "VESTUM",
+      "yahoo_symbol": "VESTUM.ST",
+      "yahooStatus": "NOT_FOUND"
+    },
+    {
+      "id": "c56daf79-f26b-4a5c-9d45-3f2c823a39c7",
+      "ticker": "VIVA",
+      "yahoo_symbol": "VIVA.ST",
+      "yahooStatus": "OK"
+    },
+    {
+      "id": "4fd79439-0cb1-4750-8509-3062dadb9990",
+      "ticker": "VOL6I-320SHBX",
+      "yahoo_symbol": "VOL6I-320SHBX.ST",
+      "yahooStatus": "NOT_FOUND"
+    },
+    {
+      "id": "9b64d69a-f50d-4712-82fc-dfd238bcce80",
+      "ticker": "WEICBB",
+      "yahoo_symbol": "WEICBB.ST",
+      "yahooStatus": "NOT_FOUND"
+    },
+    {
+      "id": "a92f4a08-c591-4e9f-8310-968a86deb5b7",
+      "ticker": "WEICBV",
+      "yahoo_symbol": "WEICBV.ST",
+      "yahooStatus": "NOT_FOUND"
+    },
+    {
+      "id": "f70eb11f-d166-461c-a88c-a5b03ae6a759",
+      "ticker": "WEISBV",
+      "yahoo_symbol": "WEISBV.ST",
+      "yahooStatus": "NOT_FOUND"
+    },
+    {
+      "id": "5c6c074f-ab6d-43e9-9399-d4c1eeec8963",
+      "ticker": "WEISDA",
+      "yahoo_symbol": "WEISDA.ST",
+      "yahooStatus": "NOT_FOUND"
+    },
+    {
+      "id": "a78c39f0-7461-46f1-93f6-06455374234a",
+      "ticker": "WEISDAA",
+      "yahoo_symbol": "WEISDAA.ST",
+      "yahooStatus": "NOT_FOUND"
+    },
+    {
+      "id": "65108879-08e9-4f34-be27-3bd0b0127a78",
+      "ticker": "WEISESCA",
+      "yahoo_symbol": "WEISESCA.ST",
+      "yahooStatus": "NOT_FOUND"
+    },
+    {
+      "id": "4c10dc71-8536-4cfb-8083-0ac3d6aa5492",
+      "ticker": "ZENA-SDR",
+      "yahoo_symbol": "ZENA-SDR.ST",
+      "yahooStatus": "OK"
+    }
+  ]
+}

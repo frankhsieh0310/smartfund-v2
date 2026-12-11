@@ -1,0 +1,90 @@
+import fs from "fs";
+
+const r = JSON.parse(fs.readFileSync("./scratch_fundclear_batch_results.json", "utf8"));
+const matched = r.filter((x) => x.status === "MATCHED");
+
+const lines = [];
+lines.push("-- ============================================================================");
+lines.push("-- 提案：234檔無歷史基金剩餘130檔（涵蓋使用者說的114檔，含重試先前未留清單的批次）");
+lines.push("-- 用官方「基金資訊觀測站」比對成功的19檔，回補完整歷史淨值（直到成立日，不是只抓30天）");
+lines.push("-- 日期：2026-12-05");
+lines.push("--");
+lines.push("-- 比對方式：同前一批，幣別+級別代碼雙重核對，候選不唯一/屬性抽不出來的一律不寫入。");
+lines.push("-- 取數方式：點擊官方頁面本身提供的「五年」範圍按鈕（這個頁面的最長內建範圍），讀取");
+lines.push("-- 該按鈕觸發、頁面原本就會呼叫的 POST /api/onshore/fund-basic/query-nav-value/picture");
+lines.push("-- 回應，取得完整淨值陣列——不是猜payload，是照抄一個人會做的操作。多數基金成立不到五年，");
+lines.push("-- 回補範圍已涵蓋到成立日（例如00647784B首筆2025-12-04 nav=10.00，標準台灣基金成立淨值）。");
+lines.push("--");
+lines.push(`-- 剩餘130檔結果：19檔MATCHED(本提案)、64檔NO_SEARCH_HIT、32檔NO_CANDIDATE、14檔`);
+lines.push("-- ATTRIBUTE_UNRESOLVED、1檔ERROR(富邦NASDAQ-100指數基金-B類型(新臺幣)，頁面選取器逾時，");
+lines.push("-- 重試仍卡住，留待下一輪)。NO_SEARCH_HIT/NO_CANDIDATE這96檔改查MoneyDJ，見另一份報告。");
+lines.push("--");
+lines.push("-- 抽樣人工核對（寫入前要求）：富邦NASDAQ-100指數基金-NA類型(新臺幣)用built-in browser直接開");
+lines.push(`-- https://www.fundclear.com.tw/fund-basic-info?site=onshore&key=00647784B&tab=fund-nav`);
+lines.push("-- 核對，網站顯示2026/12/03淨值10.7100，跟程式抓到的10.71完全一致。");
+lines.push("--");
+lines.push("-- 抓取方式：無頭瀏覽器操作官網搜尋頁+淨值分頁，每個請求間隔2秒（保守），過程沒有遇到任何");
+lines.push("-- 401/403/429（3檔ERROR是連線逾時/選取器逾時，不是封鎖）。");
+lines.push("-- ============================================================================");
+lines.push("");
+lines.push("BEGIN;");
+lines.push("");
+lines.push("CREATE TEMP TABLE tmp_fundclear_nav2 (fund_id text, nav_date date, nav numeric);");
+lines.push("INSERT INTO tmp_fundclear_nav2 (fund_id, nav_date, nav) VALUES");
+
+const valueLines = [];
+for (const m of matched) {
+  for (const p of m.points) {
+    valueLines.push(`  ('${m.id}', '${p.date}', ${p.nav})`);
+  }
+}
+lines.push(valueLines.join(",\n") + ";");
+lines.push("");
+lines.push("-- ---- 前置檢查：中止條件 ----");
+lines.push("DO $$");
+lines.push("DECLARE v_fund_count int; v_existing_history int;");
+lines.push("BEGIN");
+lines.push("  SELECT count(DISTINCT fund_id) INTO v_fund_count FROM tmp_fundclear_nav2;");
+lines.push(`  IF v_fund_count <> ${matched.length} THEN`);
+lines.push(`    RAISE EXCEPTION '中止：基金數 % 不是預期的${matched.length}檔', v_fund_count;`);
+lines.push("  END IF;");
+lines.push("");
+lines.push("  SELECT count(*) INTO v_existing_history FROM fund_history fh");
+lines.push("    WHERE fh.fund_id IN (SELECT DISTINCT fund_id FROM tmp_fundclear_nav2);");
+lines.push("  IF v_existing_history > 0 THEN");
+lines.push("    RAISE EXCEPTION '中止：這些基金目前已經有%筆fund_history，跟查證時的「0筆」前提不符，請重新確認再決定要不要改用UPSERT', v_existing_history;");
+lines.push("  END IF;");
+lines.push("END $$;");
+lines.push("");
+lines.push("-- ---- 寫入fund_history ----");
+lines.push("INSERT INTO fund_history (id, fund_id, date, nav, created_at)");
+lines.push("SELECT gen_random_uuid(), fund_id, nav_date, nav, now() FROM tmp_fundclear_nav2;");
+lines.push("");
+lines.push("-- ---- 更新funds的latest_nav/latest_nav_date/last_nav_source（標明來源） ----");
+lines.push("UPDATE funds f");
+lines.push("SET latest_nav = t.nav, latest_nav_date = t.nav_date, last_nav_source = 'FUNDCLEAR_OFFICIAL', nav_updated_at = now(), updated_at = now()");
+lines.push("FROM (SELECT DISTINCT ON (fund_id) fund_id, nav_date, nav FROM tmp_fundclear_nav2 ORDER BY fund_id, nav_date DESC) t");
+lines.push("WHERE f.id = t.fund_id;");
+lines.push("");
+lines.push("-- ---- 執行後驗證 ----");
+lines.push("SELECT f.id, f.name, f.latest_nav, f.latest_nav_date, f.last_nav_source,");
+lines.push("  (SELECT count(*) FROM fund_history fh WHERE fh.fund_id = f.id) AS history_rows");
+lines.push("FROM funds f WHERE f.id IN (");
+lines.push(matched.map((m) => `  '${m.id}'`).join(",\n"));
+lines.push(");");
+lines.push("");
+lines.push("COMMIT;");
+lines.push("");
+lines.push("-- ============================================================================");
+lines.push("-- 復原方式：");
+lines.push("-- DELETE FROM fund_history WHERE fund_id IN (");
+lines.push(matched.map((m) => `--   '${m.id}'`).join(",\n"));
+lines.push("-- ) AND created_at > now() - interval '1 day';");
+lines.push("-- UPDATE funds SET latest_nav = NULL, latest_nav_date = NULL, last_nav_source = NULL, nav_updated_at = NULL");
+lines.push("--   WHERE id IN (");
+lines.push(matched.map((m) => `--     '${m.id}'`).join(",\n"));
+lines.push("--   );");
+lines.push("-- ============================================================================");
+
+fs.writeFileSync("./scratch_19funds_proposal.sql", lines.join("\n"));
+console.error("written, funds:", matched.length, "total rows:", valueLines.length);

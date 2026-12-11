@@ -1,0 +1,13 @@
+import pg from "pg";
+import fs from "node:fs";
+const c = new pg.Client({ connectionString: process.env.DATABASE_URL });
+await c.connect();
+const pairs = JSON.parse(fs.readFileSync("./scratch_95_master_pairs.json", "utf8"));
+const masterIds = pairs.map((p) => p.masterId);
+const r = await c.query(`SELECT fund_id, count(*)::int n, max(date)::text latest FROM fund_history WHERE fund_id = ANY($1::text[]) GROUP BY fund_id`, [masterIds]);
+console.log("masters with any fund_history:", r.rows.length, "/", masterIds.length);
+const avgRows = r.rows.reduce((s, x) => s + x.n, 0) / Math.max(1, r.rows.length);
+console.log("avg rows per master (that has any):", avgRows.toFixed(1));
+const stale = r.rows.filter((x) => x.latest < "2026-11-01");
+console.log("masters whose latest date is before 2026-11-01:", stale.length);
+await c.end();

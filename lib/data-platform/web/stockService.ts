@@ -79,7 +79,7 @@ function metrics(row: { latestClose: unknown; latestDate: Date | null; currency:
 export async function getStockList(query: ListQuery = {}): Promise<ServiceResponse<Array<{ identity: CanonicalIdentity; metrics: SummaryMetrics }>>> {
   const { page, pageSize, skip } = normalizePagination(query.page, query.pageSize);
   const term = query.query?.trim();
-  const where = { isActive: true, ...(term ? { OR: [{ ticker: { contains: term, mode: "insensitive" as const } }, { yahooSymbol: { contains: term, mode: "insensitive" as const } }, { companyName: { contains: term, mode: "insensitive" as const } }, { companyNameZh: { contains: term, mode: "insensitive" as const } }] } : {}) };
+  const where = { isActive: true, status: { not: "SUSPENDED" as const }, ...(term ? { OR: [{ ticker: { contains: term, mode: "insensitive" as const } }, { yahooSymbol: { contains: term, mode: "insensitive" as const } }, { companyName: { contains: term, mode: "insensitive" as const } }, { companyNameZh: { contains: term, mode: "insensitive" as const } }] } : {}) };
   // 2026-11-28（使用者驗收回報：搜尋單字母美股代號如「F」查不到福特，全是碰巧含"f"子字串的
   // 其他商品）: 原本ORDER BY只有ticker/exchange字母序，完全沒有「代號完全相符」優先——Ford
   // 的ticker剛好是純英文字母"F"，但全球有大量數字代號股票（中港韓常見）公司名稱含"f"也符合
@@ -96,7 +96,7 @@ export async function getStockList(query: ListQuery = {}): Promise<ServiceRespon
     }>>(
       `SELECT id, ticker, yahoo_symbol, company_name, company_name_zh, currency, exchange, country, latest_close::text, latest_date, updated_at
          FROM stocks
-        WHERE is_active = true
+        WHERE is_active = true AND status <> 'SUSPENDED'
           AND (ticker ILIKE '%' || $1 || '%' OR yahoo_symbol ILIKE '%' || $1 || '%' OR company_name ILIKE '%' || $1 || '%' OR company_name_zh ILIKE '%' || $1 || '%')
         ORDER BY
           (lower(ticker) = lower($1)) DESC,
@@ -268,7 +268,7 @@ export async function getStockDetail(symbol: string): Promise<ServiceResponse<{ 
   const resolvedId = await resolveStockId(key);
   if (!resolvedId) throw new WebDataError("NOT_FOUND", "Stock not found.");
   const [row, hkProfileRows] = await Promise.all([
-    prisma.stock.findFirstOrThrow({ where: { id: resolvedId }, select: { id: true, ticker: true, yahooSymbol: true, companyName: true, companyNameZh: true, currency: true, exchange: true, country: true, latestClose: true, latestDate: true, updatedAt: true, sector: true, industry: true, financialFacts: { orderBy: [{ periodEnd: "desc" }, { publicationDate: "desc" }], take: 200, select: { metric: true, value: true, unit: true, currency: true, periodEnd: true, fiscalPeriod: true } }, versionedAnalytics: { orderBy: [{ asOf: "desc" }, { timeframe: "asc" }, { metricKey: "asc" }], take: 160, select: { asOf: true, timeframe: true, metricKey: true, window: true, value: true, stateValue: true } }, history: { orderBy: { date: "desc" }, take: 2, select: { date: true, close: true, volume: true, source: true, sourceSymbol: true, updatedAt: true, importedAt: true } }, technical: { orderBy: { date: "desc" }, take: 1, select: { date: true, ma5: true, ma20: true, ma60: true, ma120: true, ma240: true, ema12: true, ema26: true, macd: true, macdSignal: true, macdHistogram: true, kdK: true, kdD: true, rsi14: true, atr14: true, bollingerUpper: true, bollingerMiddle: true, bollingerLower: true, volumeMa20: true, obv: true, marketStructure: true, relativeStrength: true } } } }),
+    prisma.stock.findFirstOrThrow({ where: { id: resolvedId }, select: { id: true, ticker: true, yahooSymbol: true, companyName: true, companyNameZh: true, currency: true, exchange: true, country: true, status: true, latestClose: true, latestDate: true, updatedAt: true, sector: true, industry: true, financialFacts: { orderBy: [{ periodEnd: "desc" }, { publicationDate: "desc" }], take: 200, select: { metric: true, value: true, unit: true, currency: true, periodEnd: true, fiscalPeriod: true } }, versionedAnalytics: { orderBy: [{ asOf: "desc" }, { timeframe: "asc" }, { metricKey: "asc" }], take: 160, select: { asOf: true, timeframe: true, metricKey: true, window: true, value: true, stateValue: true } }, history: { orderBy: { date: "desc" }, take: 2, select: { date: true, close: true, volume: true, source: true, sourceSymbol: true, updatedAt: true, importedAt: true } }, technical: { orderBy: { date: "desc" }, take: 1, select: { date: true, ma5: true, ma20: true, ma60: true, ma120: true, ma240: true, ema12: true, ema26: true, macd: true, macdSignal: true, macdHistogram: true, kdK: true, kdD: true, rsi14: true, atr14: true, bollingerUpper: true, bollingerMiddle: true, bollingerLower: true, volumeMa20: true, obv: true, marketStructure: true, relativeStrength: true } } } }),
     // 2026-11-12: 52週區間/市值serve時自算（見下方computeSelfRange），不再從這張表讀；這裡只
     // 剩公司簡介（美股CMoney/台股MOPS）跟流通在外股數（美股CMoney/台股官方開放資料，自算市值用）。
     // 畫面顯示用的日期直接附在數值文字裡，抓不到就是undefined，經過下面metric()過濾後自然
@@ -378,7 +378,7 @@ export async function getStockDetail(symbol: string): Promise<ServiceResponse<{ 
     // 算的）那組資料的日期，不是另一張表自己的停更狀態，改成以technical?.date為主，
     // versionedAnalytics只在technical本身沒有資料時才當備援。
     { key: "technicalAsOf", label: "技術資料日期", value: technical?.date.toISOString().slice(0, 10) ?? row.versionedAnalytics[0]?.asOf.toISOString().slice(0, 10) ?? null },
-  ] }, meta: { asOfDate: provenance.asOfDate, lastUpdated: provenance.lastUpdated, freshnessStatus: freshnessStatus(asOf, "MARKET_DAY"), source, provenance, coverageStatus: "FULL" }, pagination: null, error: null };
+  ] }, meta: { asOfDate: provenance.asOfDate, lastUpdated: provenance.lastUpdated, freshnessStatus: row.status === "SUSPENDED" ? "SUSPENDED" : freshnessStatus(asOf, "MARKET_DAY"), source, provenance, coverageStatus: "FULL" }, pagination: null, error: null };
 }
 
 export async function getStockHistory(symbol: string, query: HistoryQuery = {}): Promise<ServiceResponse<Array<{ date: string; open: number | null; high: number | null; low: number | null; close: number; adjustedClose: number | null; volume: number | null }>>> {

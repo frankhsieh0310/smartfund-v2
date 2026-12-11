@@ -1,0 +1,1362 @@
+[
+  {
+    "fundId": "e64cf631-4ded-4ac1-9343-0e92f7aa8747",
+    "fundName": "群益全民安穩樂退組合基金R(累積型-新台幣)",
+    "taxId": "76317197H",
+    "company": "群益投信",
+    "status": "UNIQUE_NAME_MATCH"
+  },
+  {
+    "fundId": "be1fde6a-d73d-43e3-a75f-61764c0d2fd1",
+    "fundName": "富邦景氣循環多元資產組合基金-A新臺幣",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "2f811ba0-99b8-4bf1-afdb-6e6fa6e4b047",
+    "fundName": "國泰主順位資產抵押非投資等級債券基金-新台幣B(配息)",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "feaea18d-1458-408b-a6cd-274cc570f0dc",
+    "fundName": "兆豐美國戰略智造多重資產基金-A新臺幣",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "2603fb91-0aab-4900-aaf1-763a9a9ef3c4",
+    "fundName": "兆豐美國戰略智造多重資產基金-B新臺幣",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "ba16e19d-b46d-4eb3-be24-fe17def4e96f",
+    "fundName": "兆豐美國戰略智造多重資產基金-NA新臺幣",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "e850bc22-035a-42d8-969c-aa9f38619c9a",
+    "fundName": "群益全民成長樂退組合A基金(累積型－新台幣)",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "062fa3e0-ce93-47b9-bfaa-ae556307a322",
+    "fundName": "元大優質收益成長多重資產基金-新台幣NB類型",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "91894def-15e0-44f8-9ae9-0c791158a10f",
+    "fundName": "群益金選報酬平衡基金NB(月配型-新台幣)",
+    "taxId": "42440058H",
+    "company": "群益投信",
+    "status": "UNIQUE_NAME_MATCH"
+  },
+  {
+    "fundId": "30d937ac-62b6-43a5-8874-a5e9c1f01767",
+    "fundName": "中國信託科技趨勢多重資產基金-TISA級別",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "5e553457-77ca-4f7f-8713-999264d0dbcd",
+    "fundName": "貝萊德環球動態趨勢多元資產組合基金－N累積類型（新台幣）",
+    "taxId": "88313338J",
+    "company": "貝萊德投信",
+    "status": "UNIQUE_NAME_MATCH"
+  },
+  {
+    "fundId": "1239b17e-1e28-48c4-8d8a-9a278be85314",
+    "fundName": "復華台灣菁英50指數基金",
+    "taxId": "00683789",
+    "company": "復華投信",
+    "status": "UNIQUE_NAME_MATCH"
+  },
+  {
+    "fundId": "8e5b3f6c-1782-48b5-8020-d3e500eb681b",
+    "fundName": "野村美國增長股票ETF組合基金(台幣月配N級別)",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "bdfc628b-152d-49cb-a617-be3be0e4dabb",
+    "fundName": "滙豐AI人型機器人多重資產基金-台幣月配型NM2",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "bba83a41-1423-4a62-936e-ae16c5222cb6",
+    "fundName": "群益全球策略收益金融債券基金I(累積型-新台幣)",
+    "taxId": "76344835M",
+    "company": "群益投信",
+    "status": "UNIQUE_NAME_MATCH"
+  },
+  {
+    "fundId": "d9ec1aa6-7087-40b2-bc08-3eb05d6f51fb",
+    "fundName": "群益優化收益成長多重資產基金B（月配型－新台幣）",
+    "taxId": "93148318B",
+    "company": "群益投信",
+    "status": "UNIQUE_NAME_MATCH"
+  },
+  {
+    "fundId": "cb9f2648-537e-4bce-a98c-b0767e9a0bc9",
+    "fundName": "群益優化收益成長多重資產基金A（累積型－新台幣）",
+    "taxId": "93148318A",
+    "company": "群益投信",
+    "status": "UNIQUE_NAME_MATCH"
+  },
+  {
+    "fundId": "41e95eeb-9513-4e54-965b-00bcec6314e3",
+    "fundName": "群益優化收益成長多重資產基金NB(月配型-新台幣)",
+    "taxId": "93148318D",
+    "company": "群益投信",
+    "status": "UNIQUE_NAME_MATCH"
+  },
+  {
+    "fundId": "e4f7625b-3a67-413b-8133-859d099cd1bd",
+    "fundName": "台新創新科技基金",
+    "taxId": "81585242",
+    "company": "台新投信",
+    "status": "UNIQUE_NAME_MATCH"
+  },
+  {
+    "fundId": "7f412717-5f05-4aea-ad68-a5a177654565",
+    "fundName": "復華新興亞洲3至10年期美元債券指數基金-新台幣",
+    "taxId": "76918656A",
+    "company": "復華投信",
+    "status": "UNIQUE_NAME_MATCH"
+  },
+  {
+    "fundId": "75bd5cf1-e90e-470e-83e5-d92967ef2e8d",
+    "fundName": "國泰全球多重收益平衡基金-新台幣C(配息)",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "91eca8de-d595-4d6c-a0e7-03b6c033704b",
+    "fundName": "瀚亞全球非投資等級債券基金A-新台幣",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "7767d0c9-a207-4f84-a366-f657b167e5a7",
+    "fundName": "群益時機對策非投資等級債券基金B(月配型-新台幣)",
+    "taxId": "93176030B",
+    "company": "群益投信",
+    "status": "UNIQUE_NAME_MATCH"
+  },
+  {
+    "fundId": "b77126b0-f7e8-4bd4-9c6e-42bda470982b",
+    "fundName": "群益時機對策非投資等級債券基金NB(月配型-新台幣)",
+    "taxId": "93176030D",
+    "company": "群益投信",
+    "status": "UNIQUE_NAME_MATCH"
+  },
+  {
+    "fundId": "32b495da-788d-4a25-bee7-35bcc6a8083a",
+    "fundName": "聯邦臺灣精選收益多重資產基金-B新臺幣",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "bdf7967d-94f5-47e6-a3a1-aff6f4917da7",
+    "fundName": "群益全民成長樂退組合B基金(月配型－新台幣)",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "8c60433a-a828-44e5-a876-e94bfd582fd2",
+    "fundName": "群益全民成長樂退組合NB基金(月配型－新台幣)",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "8f554e52-6c14-49a2-b4af-e683e7b24367",
+    "fundName": "元大優質收益成長多重資產基金-新台幣NA類型",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "e8e92219-273b-4908-9721-cd43f7ac4d2f",
+    "fundName": "群益馬拉松基金 TISA 類型",
+    "taxId": "97984293D",
+    "company": "群益投信",
+    "status": "UNIQUE_NAME_MATCH"
+  },
+  {
+    "fundId": "04dd901d-525e-4f77-adee-4de8118962af",
+    "fundName": "富邦台灣永續成長股息基金-A類型",
+    "taxId": "88175551A",
+    "company": "富邦投信",
+    "status": "UNIQUE_NAME_MATCH"
+  },
+  {
+    "fundId": "859cb7e6-e00e-4e9d-b973-972b7e367eac",
+    "fundName": "台新優先順位資產抵押非投資等級債券基金(後收月配息型)－新臺幣",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "bf95cc49-ae12-4c86-9b53-d237c2fe5df5",
+    "fundName": "群益工業國入息基金NA(累積型-新台幣)",
+    "taxId": "38531773G",
+    "company": "群益投信",
+    "status": "UNIQUE_NAME_MATCH"
+  },
+  {
+    "fundId": "036fd0dd-cbb2-4767-88b4-183cb3f74799",
+    "fundName": "兆豐雙動能組合基金新臺幣",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "aa755667-f10c-4dd7-8a17-030702c8c31c",
+    "fundName": "富邦標普500指數基金-A類型(新臺幣)",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "c691e40e-f4ed-41ae-af37-2c49d7e0245a",
+    "fundName": "中國信託成長轉機多重資產基金-A類型新臺幣",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "1a1f37f3-dfc3-4560-a970-39a981590021",
+    "fundName": "國泰全球多重收益平衡基金-新台幣NC(配息)",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "4acbe43d-ec38-4e70-bd70-501d6ad70670",
+    "fundName": "滙豐資源豐富國家收益基金-月配型",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "1cf33c80-d2ab-490f-b8ed-85d0e8a52395",
+    "fundName": "群益環球金綻雙喜基金NA(累積型-新台幣)",
+    "taxId": "38648529I",
+    "company": "群益投信",
+    "status": "UNIQUE_NAME_MATCH"
+  },
+  {
+    "fundId": "83cfae02-90d9-4401-95c5-87665cdf373d",
+    "fundName": "東方匯理全球多重資產成長收益基金-N2新臺幣",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "f0c8b8ce-1720-4984-90b0-01e73d9581bf",
+    "fundName": "東方匯理全球多重資產成長收益基金-A2新臺幣",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "1a417b76-68b5-4546-bce0-498d0f567ef3",
+    "fundName": "台新全球債券基金(R類型)新台幣",
+    "taxId": "42443463G",
+    "company": "台新投信",
+    "status": "UNIQUE_NAME_MATCH"
+  },
+  {
+    "fundId": "acd2bfb2-7294-4c82-869a-e260bbea2476",
+    "fundName": "滙豐全球基礎建設收益基金-台幣月分配",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "9eb7cc89-b019-4419-a2a6-ddfebe4db235",
+    "fundName": "匯豐台灣精典基金-台幣NM2類型",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "c2767df9-63cd-48ef-9a87-02002881f2ed",
+    "fundName": "群益印美戰略多重資產基金NB(月配型-新台幣)",
+    "taxId": "00573256D",
+    "company": "群益投信",
+    "status": "UNIQUE_NAME_MATCH"
+  },
+  {
+    "fundId": "31601407-8903-485c-95bf-6759b47e6d14",
+    "fundName": "群益印美戰略多重資產基金NA(累積型-新台幣)",
+    "taxId": "00573256C",
+    "company": "群益投信",
+    "status": "UNIQUE_NAME_MATCH"
+  },
+  {
+    "fundId": "9fa7a7c7-fb0f-4880-be98-0b0413033617",
+    "fundName": "元大全球優質龍頭平衡基金-新台幣A類型不配息",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "1af121e4-bb74-468b-9f4e-10dbde4da188",
+    "fundName": "富邦精銳中小基金-TISA級別",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "46d2c246-5a91-406e-a9e6-48d50f2ed588",
+    "fundName": "群益印美戰略多重資產基金A(累積型-新台幣)",
+    "taxId": "00573256A",
+    "company": "群益投信",
+    "status": "UNIQUE_NAME_MATCH"
+  },
+  {
+    "fundId": "d627a697-fba7-4997-b0dc-7660da50443e",
+    "fundName": "群益印美戰略多重資產基金B(月配型-新台幣)",
+    "taxId": "00573256B",
+    "company": "群益投信",
+    "status": "UNIQUE_NAME_MATCH"
+  },
+  {
+    "fundId": "18fa72e3-84dd-4687-a772-4e7c1f471673",
+    "fundName": "富邦新台商基金-A類型",
+    "taxId": "94991068A",
+    "company": "富邦投信",
+    "status": "UNIQUE_NAME_MATCH"
+  },
+  {
+    "fundId": "fa17b7d5-a866-488d-a4c4-531ba8235411",
+    "fundName": "匯豐台灣精典基金-台幣AM2類型",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "7effcd25-c5d1-49f5-97cf-12d78e9da97c",
+    "fundName": "富蘭克林華美全球債券組合基金-分配型",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "ea397d08-0d66-458d-8dbb-cfe408a392e5",
+    "fundName": "群益金選報酬平衡基金B(月配型-新台幣)",
+    "taxId": "42440058B",
+    "company": "群益投信",
+    "status": "UNIQUE_NAME_MATCH"
+  },
+  {
+    "fundId": "7c036df3-e89e-43e6-ae0c-2fedd9344720",
+    "fundName": "群益全球關鍵生技基金N-新台幣",
+    "taxId": "38486708C",
+    "company": "群益投信",
+    "status": "UNIQUE_NAME_MATCH"
+  },
+  {
+    "fundId": "1d7d97fb-e803-4dd0-878a-d78d00435451",
+    "fundName": "群益智慧聯網電動車基金-新台幣",
+    "taxId": "88343425A",
+    "company": "群益投信",
+    "status": "UNIQUE_NAME_MATCH"
+  },
+  {
+    "fundId": "dbf2e464-42db-4a35-aa74-d71b104485f3",
+    "fundName": "復華已開發國家300股票指數基金-新台幣",
+    "taxId": "76330804A",
+    "company": "復華投信",
+    "status": "UNIQUE_NAME_MATCH"
+  },
+  {
+    "fundId": "c7f621d5-fa11-444a-87b6-fbcbd96dad9a",
+    "fundName": "富邦NASDAQ-100指數基金-NA類型(新臺幣)",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "3530e588-8d6f-48fc-b7b0-3564be85b0dd",
+    "fundName": "富邦NASDAQ-100指數基金-NB類型(新臺幣)",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "2f947962-0cea-4a18-935a-7f9b07a49b74",
+    "fundName": "群益全民優質樂退組合P基金(累積型-新台幣)",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "3bfda8fe-6f67-4896-a8ef-c391e49fb087",
+    "fundName": "路博邁收益成長多重資產基金R累積(新台幣)",
+    "taxId": "73667086U",
+    "company": "路博邁投信",
+    "status": "UNIQUE_NAME_MATCH"
+  },
+  {
+    "fundId": "e2690983-aa7e-43d0-a104-0b818117f9d3",
+    "fundName": "國泰美國多重收益平衡基金-新台幣NB(配息)",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "b1941ad7-e564-49e3-990a-5592249c3915",
+    "fundName": "東方匯理全球策略收益基金-N2累積類型新臺幣",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "d5114615-b42e-4612-bb87-14458319a20c",
+    "fundName": "群益全球特別股收益基金NA(累積型-新台幣)",
+    "taxId": "42519414G",
+    "company": "群益投信",
+    "status": "UNIQUE_NAME_MATCH"
+  },
+  {
+    "fundId": "17dd2370-cc5e-4935-974d-9e0c888b1cff",
+    "fundName": "滙豐AI人型機器人多重資產基金-台幣月配息AM2",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "e7ebc4b0-0a23-440a-b94e-1fa573f472ab",
+    "fundName": "群益優化收益成長多重資產基金NA(累積型-新台幣)",
+    "taxId": "93148318C",
+    "company": "群益投信",
+    "status": "UNIQUE_NAME_MATCH"
+  },
+  {
+    "fundId": "f06fcc02-0915-4ee4-b8a9-a8a4c6e274ba",
+    "fundName": "富邦景氣循環多元資產組合基金-B新臺幣",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "efbb31aa-88d0-49ab-b09c-5ce440337bab",
+    "fundName": "富邦景氣循環多元資產組合基金-NB新臺幣",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "5e204ec0-33f1-4fb7-b921-03308c8f9e2b",
+    "fundName": "富邦景氣循環多元資產組合基金-NA新臺幣",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "966610b6-1b7c-4948-b375-6d1be6b10709",
+    "fundName": "富蘭克林華美美國收益多重資產基金-A新臺幣",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "b7012b4d-2e56-468c-9848-28fa149a8173",
+    "fundName": "富蘭克林華美美國收益多重資產基金-NA新臺幣",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "b4f114c9-64e6-459f-b7a9-786406aa1bf1",
+    "fundName": "富蘭克林華美美國收益多重資產基金-B新臺幣",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "569bc0e3-065e-4b90-b70d-1d5e126ab6cc",
+    "fundName": "富蘭克林華美美國收益多重資產基金-NB新臺幣",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "2bc50645-b317-400e-b3fd-a28c6f2e54d3",
+    "fundName": "台新全球債券基金(A累積)新臺幣",
+    "taxId": "42443463A",
+    "company": "台新投信",
+    "status": "UNIQUE_NAME_MATCH"
+  },
+  {
+    "fundId": "998afe27-287d-4116-afd1-d79d8cd7373c",
+    "fundName": "兆豐美國戰略智造多重資產基金-NB新臺幣",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "7518bcd4-1e8e-4818-beeb-73c7b4dddd6b",
+    "fundName": "滙豐AI人型機器人多重資產基金-台幣不配息",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "b558bb48-aafd-4811-805e-cdc32e8796d9",
+    "fundName": "滙豐AI人型機器人多重資產基金-台幣不配息N類型",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "b072498b-be8f-4229-baaa-8f2973fa53a4",
+    "fundName": "永豐新興市場及非投資等級雙債組合基金月配類型",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "a9fcf89b-1bcc-4b52-a4c3-2f109cbac810",
+    "fundName": "宏利新興市場非投資等級債券基金NC類型(新臺幣)",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "f1488aa3-ef70-41f3-b172-4462112a9e56",
+    "fundName": "合庫台灣基金A類型(新台幣)",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "0c44f498-a493-47b9-93d0-00fcedf8761a",
+    "fundName": "野村臺灣創新科技50ETF連結基金(累積型)",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "1433853d-bdfd-4cb4-9852-dbf9abbe2dde",
+    "fundName": "合庫台灣基金B類型(新台幣)",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "d16937f7-8ebf-45c3-9047-0f960f41723c",
+    "fundName": "元大台灣卓越50 ETF連結基金-TISA類型",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "b497e442-e1bc-4075-8d2d-0682997dbf8a",
+    "fundName": "野村臺灣創新科技50ETF連結基金(半年配)",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "860478e6-671d-453d-abb6-861eaa4aafc5",
+    "fundName": "宏利臺灣股息收益基金B類型(新臺幣)",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "e2084650-19ba-401f-9800-9ba35011f416",
+    "fundName": "台新臺灣高股息基金(A累積)新台幣",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "5955ee8d-4df9-4e80-9194-3445be9596e2",
+    "fundName": "台新臺灣高股息基金(B配息)新台幣",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "de4821e3-a841-4cc7-947b-550b01e1de61",
+    "fundName": "施羅德台灣樂活中小基金 - TISA類型",
+    "taxId": "48948834D",
+    "company": "施羅德投信",
+    "status": "UNIQUE_NAME_MATCH"
+  },
+  {
+    "fundId": "bd6456a7-b469-456e-8a54-c7ac4a9b9835",
+    "fundName": "凱基雲端趨勢基金-台幣計價A",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "37573edb-cf75-415c-93f4-073db99fefd8",
+    "fundName": "華南永昌台灣環境永續高股息指數基金-A類型",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "b5ce69e2-5321-4685-9384-af56680ae989",
+    "fundName": "華南永昌台灣環境永續高股息指數基金-B類型",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "68d090af-e5b2-4ad9-bd62-52685cf81355",
+    "fundName": "台新全球AI新創產業基金新臺幣",
+    "taxId": "73706623A",
+    "company": "台新投信",
+    "status": "UNIQUE_NAME_MATCH"
+  },
+  {
+    "fundId": "da510fd8-4b7f-4682-8244-da0f8a048bbb",
+    "fundName": "群益金選報酬平衡基金A(累積型-新台幣)",
+    "taxId": "42440058A",
+    "company": "群益投信",
+    "status": "UNIQUE_NAME_MATCH"
+  },
+  {
+    "fundId": "137b5cf4-d074-4b2d-9e99-b3b8c6ceb819",
+    "fundName": "元大日本龍頭企業基金-I新臺幣",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "47be8525-53b5-4dc9-8fe3-3425e3f238a5",
+    "fundName": "群益智慧聯網電動車基金N-新台幣",
+    "taxId": "88343425B",
+    "company": "群益投信",
+    "status": "UNIQUE_NAME_MATCH"
+  },
+  {
+    "fundId": "cd19e6e6-f094-42bb-90ca-473c04d7315c",
+    "fundName": "元大日本龍頭企業基金-A新臺幣",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "dcb71de2-6cfb-456a-8199-f5b2589e0226",
+    "fundName": "群益馬拉松基金N-新台幣",
+    "taxId": "97984293C",
+    "company": "群益投信",
+    "status": "UNIQUE_NAME_MATCH"
+  },
+  {
+    "fundId": "c2e0a815-596f-4f4e-b895-1ce9d571e221",
+    "fundName": "富邦NASDAQ-100指數基金-A類型(新臺幣)",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "ac2e9798-f8cc-44e4-93a8-e7b0ef68baf8",
+    "fundName": "台新中國成長基金(新臺幣)",
+    "taxId": "25515841A",
+    "company": "台新投信",
+    "status": "UNIQUE_NAME_MATCH"
+  },
+  {
+    "fundId": "f284e397-4a33-4faa-8b5f-af72edd3a14e",
+    "fundName": "群益工業國入息基金A(累積型-新台幣)",
+    "taxId": "38531773A",
+    "company": "群益投信",
+    "status": "UNIQUE_NAME_MATCH"
+  },
+  {
+    "fundId": "836e2700-bccb-48ee-bf65-f149bb1ec30b",
+    "fundName": "群益工業國入息基金NB(月配型-新台幣)",
+    "taxId": "38531773H",
+    "company": "群益投信",
+    "status": "UNIQUE_NAME_MATCH"
+  },
+  {
+    "fundId": "2ddd3b02-27e5-4ef2-b527-6a807fe3d0a9",
+    "fundName": "群益工業國入息基金B(月配型-新台幣)",
+    "taxId": "38531773B",
+    "company": "群益投信",
+    "status": "UNIQUE_NAME_MATCH"
+  },
+  {
+    "fundId": "77124a67-d909-4dea-8d12-b366b2d9db81",
+    "fundName": "景順全球科技基金M8月配息型新台幣",
+    "taxId": "97993482D",
+    "company": "景順投信",
+    "status": "UNIQUE_NAME_MATCH"
+  },
+  {
+    "fundId": "deb591bb-4dde-438e-a284-5c515e87afec",
+    "fundName": "富邦NASDAQ-100指數基金-B類型(新臺幣)",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "75db170a-5f1a-4822-adb0-ae6a7514a2d1",
+    "fundName": "台新全球生技醫療基金(新臺幣)",
+    "taxId": "38600433A",
+    "company": "台新投信",
+    "status": "UNIQUE_NAME_MATCH"
+  },
+  {
+    "fundId": "d8812433-65e4-4cb8-ad31-a74ed897fa7b",
+    "fundName": "野村美國增長股票ETF組合基金(台幣月配)",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "6f2ad3f2-76dc-4df3-960a-40f0ccd63a6d",
+    "fundName": "中國信託成長轉機多重資產基金-B類型新臺幣",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "36e755b0-ffe8-449f-ae18-1a486a536a00",
+    "fundName": "中國信託成長轉機多重資產基金-NB類型新臺幣",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "cb54881d-9c2d-4c07-acf8-beb62223ecad",
+    "fundName": "聯邦臺灣精選收益多重資產基金-A新臺幣",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "c01e1249-93c2-4497-9f47-31d36f9f910a",
+    "fundName": "聯邦臺灣精選收益多重資產基金-NA新臺幣",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "ced0b0fa-f0c2-41cf-a241-8e7c64b84c53",
+    "fundName": "國泰全球多重收益平衡基金-新台幣A(不配息)",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "dd24291a-4fb1-4209-9677-fcc7ef1fc693",
+    "fundName": "國泰全球多重收益平衡基金-新台幣B(配息)",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "8c9c0be0-8114-46ba-a880-eac3fad87452",
+    "fundName": "群益全民成長樂退組合基金R(累積型-新台幣)",
+    "taxId": "76317128H",
+    "company": "群益投信",
+    "status": "UNIQUE_NAME_MATCH"
+  },
+  {
+    "fundId": "ac9f38d1-8eda-4466-bc91-258c24e10493",
+    "fundName": "國泰全球積極組合基金-新台幣B(配息)",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "7e989d9c-743e-420a-a69a-ceee2b4ab7cd",
+    "fundName": "群益全民優質樂退組合B基金(月配型-新台幣)",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "a49fb5a7-eb75-4d6f-b610-82d5659a6c14",
+    "fundName": "台新美國標普日常消費品精選行業指數基金-A新臺幣",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "4c219987-ab4c-4f4f-bf0f-41699fc44bb9",
+    "fundName": "台新美國標普日常消費品精選行業指數基金-B新臺幣",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "9d670b4b-0431-47d5-bf73-43f5775018c1",
+    "fundName": "摩根大美國領先收成多重資產基金-月配息型新臺幣",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "1b9eedb0-680e-498f-acda-930621378521",
+    "fundName": "摩根大美國領先收成多重資產基金-月配息後收型新臺幣",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "ee42c11e-5aaf-42c0-8218-db48d6b6921c",
+    "fundName": "台新全球多重資產基金-(A累積)新臺幣",
+    "taxId": "88388506A",
+    "company": "台新投信",
+    "status": "UNIQUE_NAME_MATCH"
+  },
+  {
+    "fundId": "4ccacb9d-0476-4a88-a603-16fa33af90fd",
+    "fundName": "台新全球多重資產基金-(NB配息)新臺幣",
+    "taxId": "88388506D",
+    "company": "台新投信",
+    "status": "UNIQUE_NAME_MATCH"
+  },
+  {
+    "fundId": "5e36d23c-4d0a-4d08-8724-04bb8b7456df",
+    "fundName": "富邦標普500指數基金-B類型(新臺幣)",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "f115a6e4-905a-4efd-9096-b225a7f2a86a",
+    "fundName": "瀚亞亞太豐收平衡基金B-新台幣",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "46b69967-56cc-4160-8222-e14af00f9790",
+    "fundName": "瀚亞亞太豐收平衡基金A-新台幣",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "2d1d488c-90b4-447b-bc67-ab4427654829",
+    "fundName": "復華全球創新金融指數基金-新臺幣",
+    "taxId": "00683795A",
+    "company": "復華投信",
+    "status": "UNIQUE_NAME_MATCH"
+  },
+  {
+    "fundId": "c9637402-39b6-4f64-bb7c-3ecdf6c95d01",
+    "fundName": "群益全球地產入息基金NA(累積型-新台幣)",
+    "taxId": "42385061G",
+    "company": "群益投信",
+    "status": "UNIQUE_NAME_MATCH"
+  },
+  {
+    "fundId": "4a4c3e89-bc23-49f8-83e3-8f2e5ea80185",
+    "fundName": "群益環球金綻雙喜基金A(累積型-新台幣)",
+    "taxId": "38648529A",
+    "company": "群益投信",
+    "status": "UNIQUE_NAME_MATCH"
+  },
+  {
+    "fundId": "63015a41-8b96-4f9c-b60c-7ffea3348d01",
+    "fundName": "群益環球金綻雙喜基金NB(月配型-新台幣)",
+    "taxId": "38648529J",
+    "company": "群益投信",
+    "status": "UNIQUE_NAME_MATCH"
+  },
+  {
+    "fundId": "d7cbcf8b-86ba-4123-b4ac-1f3b0a7bc1eb",
+    "fundName": "中國信託策略優利多重資產證券基金-台幣B",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "b5935d0e-1ef3-494c-942b-b716a446b243",
+    "fundName": "中國信託策略優利多重資產證券基金-台幣A",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "9735c4d8-4774-4375-ba9d-9fc42a9d0af3",
+    "fundName": "中國信託策略優利多重資產證券基金-台幣NB",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "d7f5e318-0ce4-4bfb-ac87-b9863115ed35",
+    "fundName": "群益全球地產入息基金B(月配型-新台幣)",
+    "taxId": "42385061B",
+    "company": "群益投信",
+    "status": "UNIQUE_NAME_MATCH"
+  },
+  {
+    "fundId": "1cadde0c-4e0d-4128-aeb8-97acc462d72e",
+    "fundName": "東方匯理全球多重資產成長收益基金-ND新臺幣",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "e1527b0e-030e-48eb-8275-08eb2482a46d",
+    "fundName": "東方匯理全球多重資產成長收益基金-AD新臺幣",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "b67449fd-3c1f-4a25-a052-4a6c26fd432a",
+    "fundName": "富邦標普500指數基金-NB類型(新臺幣)",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "68b7ef90-7348-427d-8352-119334a67d4d",
+    "fundName": "摩根新興科技基金－數位型",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "4ee6ebf8-dbf3-4aa9-af8c-4bdfb2479468",
+    "fundName": "台新店頭基金",
+    "taxId": "73998071",
+    "company": "台新投信",
+    "status": "UNIQUE_NAME_MATCH"
+  },
+  {
+    "fundId": "5ce96388-fe6d-432d-be5b-71714928fed7",
+    "fundName": "滙豐全球基礎建設收益基金-台幣不配息",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "c43c1e60-8086-4057-b88a-e974e84421f9",
+    "fundName": "滙豐全球基礎建設收益基金-台幣月分配N",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "45828332-2885-44ce-aa97-40b0a981ecf0",
+    "fundName": "滙豐全球基礎建設收益基金-台幣不配息N",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "74852b4e-a537-44e3-b3c2-de5f494d6199",
+    "fundName": "貝萊德iShares安碩0-3月美國國庫證券指數基金-A累積類型(新台幣)",
+    "taxId": "00513429A",
+    "company": "貝萊德投信",
+    "status": "UNIQUE_NAME_MATCH"
+  },
+  {
+    "fundId": "9569c286-4be1-4b74-9578-863964be8878",
+    "fundName": "台新四年到期美國投資等級債券基金-新臺幣",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "a766e64e-12a6-4e8c-ac39-3396d1edc950",
+    "fundName": "富邦標普500指數基金-NA類型(新臺幣)",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "7c190873-c200-4749-b08e-33d891707267",
+    "fundName": "復華新興市場非投資等級債券基金A",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "69318b83-6a92-4a8e-a406-e95d5174accf",
+    "fundName": "國泰美國多重收益平衡基金-新台幣A(不配息)",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "b3473f06-3672-441e-95ce-70caa6e610a2",
+    "fundName": "國泰美國多重收益平衡基金-新台幣B(配息)",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "f0f1089d-80bd-4319-822a-9dc1a901026d",
+    "fundName": "東方匯理全球策略收益基金-A2累積類型新臺幣",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "7cc4d9dc-1988-4c0e-acc2-0df6b0e5be41",
+    "fundName": "東方匯理全球策略收益基金-ND月配類型新臺幣",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "7d0eca5f-06d6-4fe8-8a07-d52acf0f7cce",
+    "fundName": "東方匯理全球策略收益基金-AD月配類型新臺幣",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "3d1fe8fe-92e2-4dd7-8204-9c80e1c2a514",
+    "fundName": "群益全球優先順位非投資等級債券基金A(累積型-新台幣)",
+    "taxId": "72960111A",
+    "company": "群益投信",
+    "status": "UNIQUE_NAME_MATCH"
+  },
+  {
+    "fundId": "0d67743d-bdf6-4658-ad60-770c3acc8ca5",
+    "fundName": "群益全球優先順位非投資等級債券基金NA(累積型-新台幣)",
+    "taxId": "72960111C",
+    "company": "群益投信",
+    "status": "UNIQUE_NAME_MATCH"
+  },
+  {
+    "fundId": "5059c26f-a656-407b-aa98-951c6152e262",
+    "fundName": "群益全球優先順位非投資等級債券基金B(月配型-新台幣)",
+    "taxId": "72960111B",
+    "company": "群益投信",
+    "status": "UNIQUE_NAME_MATCH"
+  },
+  {
+    "fundId": "2c182650-ffff-4e35-99f1-2d6b393d7bda",
+    "fundName": "群益全球優先順位非投資等級債券基金NB(月配型-新台幣)",
+    "taxId": "72960111D",
+    "company": "群益投信",
+    "status": "UNIQUE_NAME_MATCH"
+  },
+  {
+    "fundId": "3b7c0f86-124d-46ad-92d4-eefba05b4f61",
+    "fundName": "群益全民安穩樂退組合P基金(累積型－新台幣)",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "d67fb58b-bd90-4140-bf18-1cfd53bf95a1",
+    "fundName": "群益潛力收益多重資產基金A(累積型-新台幣)",
+    "taxId": "73709234A",
+    "company": "群益投信",
+    "status": "UNIQUE_NAME_MATCH"
+  },
+  {
+    "fundId": "3835e7c3-59a1-4ea4-8dc8-2c16ffc46f39",
+    "fundName": "群益潛力收益多重資產基金NA(累積型-新台幣)",
+    "taxId": "73709234C",
+    "company": "群益投信",
+    "status": "UNIQUE_NAME_MATCH"
+  },
+  {
+    "fundId": "076339c4-7e16-45c9-b91a-3ed9d98c223c",
+    "fundName": "群益潛力收益多重資產基金B(月配型-新台幣)",
+    "taxId": "73709234B",
+    "company": "群益投信",
+    "status": "UNIQUE_NAME_MATCH"
+  },
+  {
+    "fundId": "e8fe521e-b3f7-4710-936e-c6b881a4d823",
+    "fundName": "群益潛力收益多重資產基金NB(月配型-新台幣)",
+    "taxId": "73709234D",
+    "company": "群益投信",
+    "status": "UNIQUE_NAME_MATCH"
+  },
+  {
+    "fundId": "05270522-6c2d-4f74-96fc-d0f13b7e8096",
+    "fundName": "國泰主順位資產抵押非投資等級債券基金-新台幣NB(配息)",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "85f364e6-6559-435b-b9c5-7a3481631cd2",
+    "fundName": "國泰主順位資產抵押非投資等級債券基金-新台幣C(配息)",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "f8234b75-cde0-4872-a70c-22bd70cf0257",
+    "fundName": "國泰主順位資產抵押非投資等級債券基金-新台幣NC(配息)",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "eb368ce9-aa92-4191-9e7f-187458fb23a2",
+    "fundName": "群益全民安穩樂退組合B基金(月配型－新台幣)",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "e4016700-ea1c-45dc-bd53-5b08d8543fa9",
+    "fundName": "群益全民安穩樂退組合A基金(累積型－新台幣)",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "23c1948b-362c-46a2-b18c-409acfd04b43",
+    "fundName": "群益全民安穩樂退組合NB基金(月配型－新台幣)",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "e0317c9d-5909-4e14-bd4c-883c9e06da96",
+    "fundName": "滙豐台灣精典基金-台幣不配息A",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "06f57d7d-c0b6-4300-8b3e-711b460b638e",
+    "fundName": "瀚亞全球非投資等級債券基金IA類型-新台幣",
+    "taxId": "26257384M",
+    "company": "瀚亞投信",
+    "status": "UNIQUE_NAME_MATCH"
+  },
+  {
+    "fundId": "66bad163-7463-4200-8e1e-c15c8b913584",
+    "fundName": "群益全球策略收益金融債券基金A(累積型-新台幣)",
+    "taxId": "76344835A",
+    "company": "群益投信",
+    "status": "UNIQUE_NAME_MATCH"
+  },
+  {
+    "fundId": "445c1433-1e23-485d-aa9b-b37f6636841f",
+    "fundName": "群益全球策略收益金融債券基金B(月配型-新台幣)",
+    "taxId": "76344835B",
+    "company": "群益投信",
+    "status": "UNIQUE_NAME_MATCH"
+  },
+  {
+    "fundId": "d43c04d7-1e62-43f3-960a-9a972fe8b732",
+    "fundName": "群益全球策略收益金融債券基金NA(累積型-新台幣)",
+    "taxId": "76344835C",
+    "company": "群益投信",
+    "status": "UNIQUE_NAME_MATCH"
+  },
+  {
+    "fundId": "445c84cd-6fa3-47bb-bf14-30e458a05498",
+    "fundName": "群益全球策略收益金融債券基金NB(月配型-新台幣)",
+    "taxId": "76344835D",
+    "company": "群益投信",
+    "status": "UNIQUE_NAME_MATCH"
+  },
+  {
+    "fundId": "1e43cd5c-c32d-4d6d-abda-25c9b4ba4556",
+    "fundName": "瀚亞全球非投資等級債券基金B-新台幣",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "af01c225-0359-4426-8785-6b25a081f3cc",
+    "fundName": "瀚亞全球非投資等級債券基金C-新台幣",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "d7692eb2-51ea-4204-92a2-660b99d43e73",
+    "fundName": "瀚亞全球非投資等級債券基金S-新台幣",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "619f4aaf-22c0-4ef0-ac4c-da566e34c246",
+    "fundName": "群益時機對策非投資等級債券基金NA(累積型-新台幣)",
+    "taxId": "93176030C",
+    "company": "群益投信",
+    "status": "UNIQUE_NAME_MATCH"
+  },
+  {
+    "fundId": "e932d0e4-7042-480f-a971-da816f78e1bd",
+    "fundName": "群益時機對策非投資等級債券基金A(累積型-新台幣)",
+    "taxId": "93176030A",
+    "company": "群益投信",
+    "status": "UNIQUE_NAME_MATCH"
+  },
+  {
+    "fundId": "faa4ae18-19be-4ef9-9882-c5686db95d15",
+    "fundName": "宏利新興市場非投資等級債券基金NA類型(新臺幣)",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "b675a391-2158-4e07-ae5a-fd509fe2f17c",
+    "fundName": "台新優先順位資產抵押非投資等級債券基金(累積型)－新臺幣",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "019d3940-1fda-491f-9be4-f20b0a08aa80",
+    "fundName": "台新優先順位資產抵押非投資等級債券基金(月配息型)－新臺幣",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "c14b5d90-792c-484e-88ff-5e57c0ce478b",
+    "fundName": "台新優先順位資產抵押非投資等級債券基金(法人累積型)－新臺幣",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "22c32638-7ae0-4bf0-9a6c-127bc1c76ad2",
+    "fundName": "滙豐資源豐富國家收益基金-累積型",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "eee819c9-1e30-4e75-9e89-221ad6a2b689",
+    "fundName": "群益中國金采平衡基金A(累積型－新台幣)",
+    "taxId": "42301416A",
+    "company": "群益投信",
+    "status": "UNIQUE_NAME_MATCH"
+  },
+  {
+    "fundId": "9387c866-d61d-4078-83e5-920b6dcfc34c",
+    "fundName": "群益中國金采平衡基金B(月配型－新台幣)",
+    "taxId": "42301416B",
+    "company": "群益投信",
+    "status": "UNIQUE_NAME_MATCH"
+  },
+  {
+    "fundId": "27cf2a03-1aae-4a4d-8c44-b28c79f23beb",
+    "fundName": "瀚亞策略印度傘型基金之印度策略收益債券基金A類型新台幣",
+    "taxId": "42481944A",
+    "company": "瀚亞投信",
+    "status": "UNIQUE_NAME_MATCH"
+  },
+  {
+    "fundId": "6e698716-7637-45c6-8773-37b92068aad1",
+    "fundName": "瀚亞策略印度傘型基金之印度策略收益債券基金B類型新台幣",
+    "taxId": "42481944B",
+    "company": "瀚亞投信",
+    "status": "UNIQUE_NAME_MATCH"
+  },
+  {
+    "fundId": "9cf5f38f-e72c-4cd0-a389-4bb3cd6781e6",
+    "fundName": "台新首選收益傘型基金之台新全球特別股收益基金(B配息)新台幣",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "6dcc82c2-8428-4ef0-876e-4f232d48a329",
+    "fundName": "台新新興富域國家債券基金(B配)臺幣",
+    "taxId": "76861627B",
+    "company": "台新投信",
+    "status": "UNIQUE_NAME_MATCH"
+  },
+  {
+    "fundId": "0334909c-3427-481a-87ef-616f446c9d95",
+    "fundName": "施羅德美國成長多重資產基金(台幣)－C累積型",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "1e246cde-9b5d-4ea2-8feb-bcf8998b02ad",
+    "fundName": "台新美國標普日常消費品精選行業指數基金-I新臺幣",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "c4ab233c-523d-43c9-992b-c87e8f8faebd",
+    "fundName": "合庫入息優化多重資產基金NA類型(新台幣)",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "0d1dc8cd-374f-4572-9d5d-160b5855b289",
+    "fundName": "瀚亞策略印度傘型基金之印度策略收益債券基金IA類型新台幣",
+    "taxId": "42481944I",
+    "company": "瀚亞投信",
+    "status": "UNIQUE_NAME_MATCH"
+  },
+  {
+    "fundId": "f10d1036-88c1-4761-859b-5189e19915e0",
+    "fundName": "瀚亞策略印度傘型基金之印度策略收益債券基金IB類型新台幣",
+    "taxId": "42481944J",
+    "company": "瀚亞投信",
+    "status": "UNIQUE_NAME_MATCH"
+  },
+  {
+    "fundId": "72179087-b614-4d12-8285-6e7d9048b10e",
+    "fundName": "元大黃金期貨基金",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "f18f73cd-5dc7-4df3-b876-cb77dc15c49b",
+    "fundName": "合庫AI電力創新多重資產基金－Ａ類（累積型）台幣",
+    "taxId": "00666281A",
+    "company": "合庫投信",
+    "status": "UNIQUE_NAME_MATCH"
+  },
+  {
+    "fundId": "83361066-f69f-4d71-ad79-6e624ddfea8b",
+    "fundName": "群益全球特別股收益基金NB(月配型-新台幣)",
+    "taxId": "42519414H",
+    "company": "群益投信",
+    "status": "UNIQUE_NAME_MATCH"
+  },
+  {
+    "fundId": "ea9e5e31-861f-4676-8d40-78dcee53dc87",
+    "fundName": "群益全球特別股收益基金B(月配型-新台幣)",
+    "taxId": "42519414B",
+    "company": "群益投信",
+    "status": "UNIQUE_NAME_MATCH"
+  },
+  {
+    "fundId": "de0ecf2c-60b2-4a23-a136-d78cf321769a",
+    "fundName": "群益店頭市場基金N-新台幣",
+    "taxId": "20081352B",
+    "company": "群益投信",
+    "status": "UNIQUE_NAME_MATCH"
+  },
+  {
+    "fundId": "4d13d88e-6bc0-4c5e-a683-0b693b94e49e",
+    "fundName": "元大全球優質龍頭平衡基金-新台幣I類型不配息",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "ad45a79d-5ab7-4587-9248-15ce848e6db9",
+    "fundName": "永豐永豐基金TISA類型",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "1a806aef-c38c-4117-a502-9fa2e38f32a2",
+    "fundName": "凱基新興市場中小基金-台幣計價A",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "7d6c4149-23b0-42c3-97dc-12310257beae",
+    "fundName": "群益全球優先順位非投資等級債券基金-I(累積型-新台幣)",
+    "taxId": "72960111M",
+    "company": "群益投信",
+    "status": "UNIQUE_NAME_MATCH"
+  },
+  {
+    "fundId": "9cbd987b-38d5-463e-95e6-a898efde6cf3",
+    "fundName": "國泰環球策略收益債券基金-B新臺幣",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "7f6c73d7-4e3e-4ab6-bbce-fff00bbb105e",
+    "fundName": "國泰環球策略收益債券基金-A新臺幣",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "6c38b524-b22d-40f4-8859-420b7e1edfae",
+    "fundName": "國泰環球策略收益債券基金-NB新臺幣",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "3fd19b68-0aa1-4f84-bf75-a30a22ecc41d",
+    "fundName": "永豐新興市場及非投資等級雙債組合基金累積類型",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "3d46a9e4-a5a1-436f-a093-39b69ca627e9",
+    "fundName": "聯邦臺灣精選收益多重資產基金-ND新臺幣",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "4e93fbc1-5219-4551-a827-59f29f944d59",
+    "fundName": "元大台灣高股息ETF連結基金-TISA類型",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "0f4ab200-814d-40fe-845c-d2d82b929590",
+    "fundName": "野村美國增長股票ETF組合基金(台幣累積)",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "021b34ac-fbf5-4c58-a2a3-8e3b275f8bd3",
+    "fundName": "施羅德美國成長多重資產基金(台幣)－A累積型",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "93eb7de2-2031-4d22-bef2-19456b91a852",
+    "fundName": "國泰全球多重收益平衡基金-新台幣R(不配息)",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "39265479-2133-4304-97f0-21430a4b3bbb",
+    "fundName": "群益全民優質樂退組合基金R(累積型-新台幣)",
+    "taxId": "76317231H",
+    "company": "群益投信",
+    "status": "UNIQUE_NAME_MATCH"
+  },
+  {
+    "fundId": "825f1c57-3668-489d-9b8b-4b20d8442019",
+    "fundName": "群益全民優質樂退組合NB基金(月配型-新台幣)",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "2f8f2e51-a50c-47b6-a08d-d9fa3cd4d24f",
+    "fundName": "群益全民成長樂退組合P基金(累積型－新台幣)",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "dd6d947b-87b4-4f4f-8d0c-f02b1127d675",
+    "fundName": "群益全民優質樂退組合A基金(累積型-新台幣)",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "fa0c726a-b171-4123-a564-7948edf818eb",
+    "fundName": "合庫樂活安養ESG積極成長組合基金B(TWD配息)",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "4487da31-695c-4066-9cb9-9db2fbb5c6c8",
+    "fundName": "群益全球地產入息基金A(累積型-新台幣)",
+    "taxId": "42385061A",
+    "company": "群益投信",
+    "status": "UNIQUE_NAME_MATCH"
+  },
+  {
+    "fundId": "1b760524-6ffd-4d7f-bc5f-a12f81987dc9",
+    "fundName": "摩根大美國領先收成多重資產基金-累積型新臺幣",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "757b2f64-8a82-4f28-bd26-ac3cf996a62a",
+    "fundName": "合庫樂活安養ESG積極成長組合基金A(TWD不配息)",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "a37966a7-e775-45c5-a3cf-da74d70f95fd",
+    "fundName": "群益環球金綻雙喜基金B(月配型-新台幣)",
+    "taxId": "38648529B",
+    "company": "群益投信",
+    "status": "UNIQUE_NAME_MATCH"
+  },
+  {
+    "fundId": "3d958243-ce4a-45ba-bc4b-dd391d7e3657",
+    "fundName": "復華十年到期新興市場債券基金(新台幣)",
+    "taxId": "73723952A",
+    "company": "復華投信",
+    "status": "UNIQUE_NAME_MATCH"
+  },
+  {
+    "fundId": "fa6d621f-75d2-44f2-9869-760c543a4b9b",
+    "fundName": "台新吉星貨幣市場基金",
+    "taxId": "97988122",
+    "company": "台新投信",
+    "status": "UNIQUE_NAME_MATCH"
+  },
+  {
+    "fundId": "3cd38abb-cbef-4bcd-a02b-0e459e9882a7",
+    "fundName": "群益全球地產入息基金NB(月配型-新台幣)",
+    "taxId": "42385061H",
+    "company": "群益投信",
+    "status": "UNIQUE_NAME_MATCH"
+  },
+  {
+    "fundId": "403fc982-7595-4309-b94a-5a9a70222a8a",
+    "fundName": "永豐四年到期美國優質投資等級債券基金-新臺幣累積類型",
+    "taxId": "93149463A",
+    "company": "永豐投信",
+    "status": "UNIQUE_NAME_MATCH"
+  },
+  {
+    "fundId": "c5615961-aa3b-412d-b14f-2e679d1b44da",
+    "fundName": "復華新興市場非投資等級債券基金B",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "473f0047-f3bc-4c88-8846-65844e980857",
+    "fundName": "永豐四年到期美國優質投資等級債券基金-新臺幣季配類型",
+    "taxId": "93149463B",
+    "company": "永豐投信",
+    "status": "UNIQUE_NAME_MATCH"
+  },
+  {
+    "fundId": "1e965f81-3f63-49db-85a7-98b8b9b576b6",
+    "fundName": "永豐中小基金TISA類型",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "5ca89655-173d-4ccd-b174-765e90cac9b7",
+    "fundName": "群益全球特別股收益基金A(累積型-新台幣)",
+    "taxId": "42519414A",
+    "company": "群益投信",
+    "status": "UNIQUE_NAME_MATCH"
+  },
+  {
+    "fundId": "7d529a66-86ac-47df-be73-7bc20ff91a88",
+    "fundName": "復華全球AI動力成長指數基金-新臺幣",
+    "taxId": "00683802A",
+    "company": "復華投信",
+    "status": "UNIQUE_NAME_MATCH"
+  },
+  {
+    "fundId": "8187af1f-b29a-40df-b66c-b3581b22293c",
+    "fundName": "台新美國豐收平衡基金(B配息)新臺幣",
+    "taxId": "42384458B",
+    "company": "台新投信",
+    "status": "UNIQUE_NAME_MATCH"
+  },
+  {
+    "fundId": "b472976f-8778-484c-b007-01a1401a5254",
+    "fundName": "台新全球債券基金(B配息)新臺幣",
+    "taxId": "42443463B",
+    "company": "台新投信",
+    "status": "UNIQUE_NAME_MATCH"
+  },
+  {
+    "fundId": "34cecb87-5115-43ff-9419-0dcdbb2c0ca8",
+    "fundName": "台新首選收益傘型基金之台新全球特別股收益基金(A累積)新台幣",
+    "status": "NO_MATCH"
+  },
+  {
+    "fundId": "7599a3ee-bae4-4f24-9452-db5bb847240a",
+    "fundName": "台新恒生科技指數基金新臺幣",
+    "taxId": "88125080A",
+    "company": "台新投信",
+    "status": "UNIQUE_NAME_MATCH"
+  },
+  {
+    "fundId": "01cf0d6c-685e-4758-b7b8-dcd662de1380",
+    "fundName": "台新全球多重資產基金-(B配息)新臺幣",
+    "taxId": "88388506B",
+    "company": "台新投信",
+    "status": "UNIQUE_NAME_MATCH"
+  },
+  {
+    "fundId": "86240a7b-df1e-421a-ae09-c7a188240b2e",
+    "fundName": "台新美國豐收平衡基金(A累積)新臺幣",
+    "taxId": "42384458A",
+    "company": "台新投信",
+    "status": "UNIQUE_NAME_MATCH"
+  },
+  {
+    "fundId": "25113822-cfbb-4a85-80c0-b2ba13ffbc9e",
+    "fundName": "台新新興富域國家債券基金(A累)臺幣",
+    "taxId": "76861627A",
+    "company": "台新投信",
+    "status": "UNIQUE_NAME_MATCH"
+  },
+  {
+    "fundId": "0a058f42-03cf-4a1e-ac54-ab02be9342bd",
+    "fundName": "台新全球多重資產基金-(NA累積)新臺幣",
+    "taxId": "88388506C",
+    "company": "台新投信",
+    "status": "UNIQUE_NAME_MATCH"
+  }
+]
