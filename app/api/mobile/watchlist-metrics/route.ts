@@ -7,6 +7,7 @@ import { prisma } from "@/lib/prisma";
 import { classifyEtfBucketJs, classifyFundBucketJs } from "@/lib/data-platform/assetCategoryBucketJs";
 import { getNavDisclosureOverrides, resolveNavDisclosed } from "@/lib/data-platform/web/navDisclosure";
 import { maxAsOfDate, isAsOfDateFresh } from "@/lib/data-platform/metricFreshness";
+import { buildUsEtfDisplaySuffix } from "@/lib/tw-purchasable/usEtfDisplayLabel";
 
 const headers = { "Access-Control-Allow-Origin": "*", "Cache-Control": "no-store" };
 
@@ -18,17 +19,25 @@ export async function GET(request: Request) {
   const etfIds = (q.get("etfIds") ?? "").split(",").map((s) => s.trim()).filter(Boolean).slice(0, 200);
   const fundIds = (q.get("fundIds") ?? "").split(",").map((s) => s.trim()).filter(Boolean).slice(0, 200);
 
-  const result: Record<string, { category: string; aum: number | null; dividendYield: number | null; return_1m: number | null; return_3m: number | null; return_6m: number | null; return_ytd: number | null; return_1y: number | null; return_3y: number | null; return_5y: number | null; metricAsOfDate: string | null; metricStale: boolean; navDisclosed: boolean | null; navLastKnownDate: string | null }> = {};
+  const result: Record<string, { category: string; aum: number | null; dividendYield: number | null; return_1m: number | null; return_3m: number | null; return_6m: number | null; return_ytd: number | null; return_1y: number | null; return_3y: number | null; return_5y: number | null; metricAsOfDate: string | null; metricStale: boolean; navDisclosed: boolean | null; navLastKnownDate: string | null; usEtfDisplaySuffix?: string }> = {};
 
   if (etfIds.length) {
-    const rows = await prisma.$queryRawUnsafe<MetricRow[]>(
+    const rows = await prisma.$queryRawUnsafe<(MetricRow & { exchange: string | null })[]>(
       `WITH latest_perf AS (SELECT DISTINCT ON (etf_id) etf_id, date, return_1m, return_3m, return_6m, return_ytd, return_1y, return_3y, return_5y FROM etf_performances WHERE etf_id = ANY($1::text[]) ORDER BY etf_id, date DESC)
-       SELECT e.id asset_id, e.code, e.name, e.category, e.aum::text aum, e.dividend_yield::text dividend_yield,
+       SELECT e.id asset_id, e.code, e.name, e.category, e.exchange, e.aum::text aum, e.dividend_yield::text dividend_yield,
          lp.return_1m::text return_1m, lp.return_3m::text return_3m, lp.return_6m::text return_6m, lp.return_ytd::text return_ytd,
          lp.return_1y::text return_1y, lp.return_3y::text return_3y, lp.return_5y::text return_5y, lp.date::text perf_date
        FROM etfs e LEFT JOIN latest_perf lp ON lp.etf_id = e.id WHERE e.id = ANY($1::text[])`,
       etfIds,
     );
+    // 2026-12-16（第十六輪第四點）: 自選清單的ETF項目在這裡補「（複委託）」字串後綴，只在這支
+    // route的回傳層加，不改etfs.name本身、不改分類計算。source要另外查
+    // tw_purchasable_classification，這裡批量查一次。
+    const classRows = await prisma.$queryRawUnsafe<{ asset_id: string; source: string }[]>(
+      `SELECT asset_id, source FROM tw_purchasable_classification WHERE asset_type='ETF' AND asset_id = ANY($1::text[])`,
+      rows.map((r) => r.asset_id),
+    );
+    const classificationByAssetId = new Map(classRows.map((r) => [r.asset_id, r.source]));
     for (const r of rows) {
       result[r.asset_id] = {
         category: classifyEtfBucketJs(r.code, r.name, r.category),
@@ -36,6 +45,7 @@ export async function GET(request: Request) {
         return_1m: toNum(r.return_1m), return_3m: toNum(r.return_3m), return_6m: toNum(r.return_6m),
         return_ytd: toNum(r.return_ytd), return_1y: toNum(r.return_1y), return_3y: toNum(r.return_3y), return_5y: toNum(r.return_5y),
         metricAsOfDate: r.perf_date, metricStale: false, navDisclosed: null, navLastKnownDate: null,
+        usEtfDisplaySuffix: buildUsEtfDisplaySuffix(r.exchange, classificationByAssetId.get(r.asset_id) ?? null) || undefined,
       };
     }
   }

@@ -14,3 +14,20 @@ export function appendUsEtfDisplaySuffix(name: string, exchange: string | null |
   const suffix = buildUsEtfDisplaySuffix(exchange, classificationSource);
   return suffix ? `${name}${suffix}` : name;
 }
+
+// 2026-12-16（第十六輪）: 反查結果／自選／投組這些「清單是先查出來、名稱在回傳前批量補標」的
+// API 回傳層共用——只在這一層組字串，不碰各自的計算/寫入來源（refresh_reverse_products()、
+// reverse_current_positions 本身、watchlist/portfolio 的既有查詢都完全不動）。呼叫端自己批量查
+// tw_purchasable_classification 的 source 傳進來，這個函式不做任何 DB 存取。
+export function applyUsEtfDisplaySuffixToList<T extends { type?: string; assetType?: string; exchange?: string | null; name?: string; id?: string; assetId?: string }>(
+  items: T[],
+  classificationByAssetId: Map<string, string | null>,
+): T[] {
+  return items.map((item) => {
+    const isEtf = item.type === "ETF" || item.assetType === "ETF";
+    if (!isEtf || typeof item.name !== "string") return item;
+    const assetId = item.assetId ?? item.id;
+    const source = assetId ? classificationByAssetId.get(assetId) ?? null : null;
+    return { ...item, name: appendUsEtfDisplaySuffix(item.name, item.exchange, source) };
+  });
+}
