@@ -36,9 +36,16 @@ const nextConfig: NextConfig = {
     // 本身靜態寫出來的"pdfjs-dist/legacy/build/pdf.mjs"這個路徑、不會連帶追蹤pdf.mjs內部動態
     // 組出來的workerSrc路徑，所以pdf.worker.mjs沒被一起打包進deploy。明確把整個
     // pdfjs-dist/legacy/build目錄都帶進去，不只帶pdf.mjs一個檔案。
+    // 2026-12-21 VERIFIED（第二十一輪項目六，正式環境首次實測log，38次全部失敗、同一句錯誤
+    // 原文"Cannot find module '/var/task/.next/server/chunks/pdf.worker.mjs'"）：第二十輪把
+    // worker.mjs改成用pdf-parse套件的PDFParse類別取代直接import pdfjs-dist，但沒注意到
+    // pdf-parse自己內部也是包一層pdfjs-dist、自己另外在node_modules/pdf-parse/dist/底下放了
+    // 一份它自己的pdf.worker.mjs（cjs/esm/web三個版本＋worker/目錄），路徑跟舊的
+    // pdfjs-dist/legacy/build/完全不一樣——上面這條nft規則還是只認舊路徑，新路徑沒被帶進
+    // deploy，所以換了套件、同一個錯誤原封不動。改成把pdf-parse/dist整個目錄都帶進去。
     "/api/cron/sitca-nav-sync": [
       "./lib/cloud-ingestion/fundProspectusFeeWorker.mjs",
-      "./node_modules/pdfjs-dist/legacy/build/**",
+      "./node_modules/pdf-parse/dist/**",
     ],
   },
 };

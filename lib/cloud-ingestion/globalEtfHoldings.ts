@@ -264,6 +264,12 @@ export async function persistIsharesHoldings(
     };
   });
 
+  // 2026-12-21 VERIFIED（第二十一輪項目五）：AGG/USIG/MBB/IUSB/IAGG 這5檔是持股筆數上萬筆的
+  // 債券指數ETF（AGG 13491筆、IUSB 18348筆），單一交易內的jsonb_to_recordset大量INSERT執行
+  // 時間超過Prisma $transaction預設5秒逾時，production_scheduler_runs實際記錄到的錯誤原文：
+  // "PrismaClientKnownRequestError: Transaction API error: Transaction already closed:
+  // Could not perform operation."——股票類ETF通常只有幾百筆持股，這個預設逾時夠用，從沒踩到。
+  // 加大timeout（maxWait等待取得連線的時間不受影響，不需要調）。
   await prisma.$transaction(async (tx) => {
     await tx.$executeRawUnsafe(
       `DELETE FROM holdings WHERE etf_id = $1 AND as_of_date = $2::date AND asset_type = 'ETF' AND source = $3`,
@@ -285,7 +291,7 @@ export async function persistIsharesHoldings(
       reportDate,
       JSON.stringify(records),
     );
-  });
+  }, { timeout: 30_000 });
 
   const readBack = await prisma.$queryRawUnsafe<Array<{ count: bigint }>>(
     `SELECT COUNT(*)::bigint count FROM holdings WHERE etf_id = $1 AND as_of_date = $2::date AND asset_type = 'ETF' AND source = $3`,
