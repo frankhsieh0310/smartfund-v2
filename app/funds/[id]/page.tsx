@@ -53,7 +53,7 @@ export default async function FundDetailPage({ params, searchParams }: { params:
         <Summary label="最新 NAV" value={fund.nav.coverage === "NAV_NOT_DISCLOSED" ? (fund.nav.data.date ? "淨值已停止更新" : "淨值未公開") : fund.nav.coverage === "SOURCE_PENDING" ? "官方尚未申報淨值" : `${number(fund.nav.data.value, 4)} ${formatCurrencyZh(fund.nav.data.currency)}`} note={fund.nav.coverage === "NAV_NOT_DISCLOSED" ? (fund.nav.data.date ? `最後淨值日期：${date(fund.nav.data.date)}` : "官方尚未公開過淨值") : fund.nav.coverage === "SOURCE_PENDING" ? "核准銷售中，尚未開始每日申報" : date(fund.nav.data.date)} warn={(() => { if (fund.nav.coverage === "NAV_NOT_DISCLOSED") return null; const d = navDelayDays(fund.nav.data.date); return d !== null && d > NAV_DELAY_WARNING_DAYS ? `資料延遲 ${d} 天` : null; })()} />
         <Summary label="1Y NAV 報酬" value={fund.performance.coverage === "NAV_NOT_DISCLOSED" ? (fund.nav.data.date ? "淨值已停止更新" : "淨值未公開") : percent(fund.performance.data.return1Y)} note="以 NAV 計算" />
         <Summary label="風險等級" value={fund.riskRating === null ? "—" : `等級 ${fund.riskRating}`} note="來源未提供時不推估" />
-        <Summary label="資料狀態" value={response.meta.freshnessStatus} note={`更新 ${date(response.meta.lastUpdated)}`} />
+        <Summary label="資料狀態" value={FRESHNESS_STATUS_LABEL_ZH[response.meta.freshnessStatus] ?? response.meta.freshnessStatus} note={`更新 ${date(response.meta.lastUpdated)}`} />
       </section>
       <section className="mt-6 grid gap-6 xl:grid-cols-[1.6fr_1fr]">
         <Panel title="NAV 走勢" section={fund.history} footer><div className="mb-5 flex gap-2 overflow-x-auto pb-1">{ranges.map((item) => <Link key={item} href={`?range=${item}`} className={`shrink-0 rounded-full border px-3 py-1.5 text-xs ${range === item ? "border-[#F5B700]/70 bg-[#F5B700]/10 text-[#F5B700]" : "border-white/10 text-slate-500"}`}>{item}</Link>)}</div>{history.length > 1 ? <NavChart points={history} /> : <Empty title="尚無足夠 NAV 歷史資料" detail="不會以假數值繪製走勢。" />}</Panel>
@@ -128,7 +128,20 @@ export default async function FundDetailPage({ params, searchParams }: { params:
 
 function Header() { return <header className="fixed inset-x-0 top-0 z-50 border-b border-white/[0.08] bg-[#040a18]/90 backdrop-blur-xl"><div className="mx-auto flex h-20 max-w-[1700px] items-center justify-between px-4 sm:px-10"><Link href="/" className="text-[26px] font-black text-white">Smart<span className="text-[#F5B700]">Fund</span></Link><nav className="hidden gap-7 text-sm font-semibold text-slate-300 lg:flex"><Link href="/">市場總覽</Link><Link href="/etf">ETF</Link><Link href="/funds" className="text-[#F5B700]">基金</Link><Link href="/compare">比較</Link><Link href="/rankings">排行榜</Link></nav><Link href="/search" className="rounded-lg border border-white/20 px-4 py-2 text-sm">搜尋</Link></div></header>; }
 function Panel<T>({ title, section, children, footer, className = "" }: { title: string; section: { coverage: FundSectionCoverage; provenance: { source: string | null; asOfDate: string | null; lastUpdated: string | null; provenanceStatus: string } }; children: React.ReactNode; footer?: boolean; className?: string }) { return <section className={`rounded-2xl border border-white/[0.08] bg-white/[0.025] p-5 sm:p-6 ${className}`}><div className="mb-5 flex items-center justify-between gap-3"><h2 className="text-lg font-bold text-white">{title}</h2><Coverage value={section.coverage} /></div>{children}{footer && <div className="mt-6 border-t border-white/[0.06] pt-4 text-[10px] leading-5 text-slate-600">Source: {text(section.provenance.source)} · As of: {date(section.provenance.asOfDate)} · Updated: {date(section.provenance.lastUpdated)} · Provenance: {section.provenance.provenanceStatus}</div>}</section>; }
-function Coverage({ value }: { value: string }) { const active = value === "AVAILABLE" || value === "CURRENT" || value === "PARTIAL_CURRENT"; return <span className={`shrink-0 rounded-full border px-2.5 py-1 text-[10px] font-bold tracking-wide ${active ? "border-emerald-500/25 bg-emerald-500/10 text-emerald-400" : "border-amber-500/25 bg-amber-500/10 text-amber-300"}`}>{value}</span>; }
+const FRESHNESS_STATUS_LABEL_ZH: Record<string, string> = {
+  CURRENT: "資料最新",
+  HEALTHY_WAITING: "資料最新（等待下次更新）",
+  PARTIAL_CURRENT: "部分資料最新",
+  SOURCE_RECOVERY_PENDING: "來源待恢復",
+  LICENSE_PENDING: "授權審核中",
+  STALE: "資料過期",
+  SUSPENDED: "已暫停",
+  UNKNOWN: "狀態未知",
+  AVAILABLE: "資料可用",
+  FULL: "資料完整",
+};
+
+function Coverage({ value }: { value: string }) { const active = value === "AVAILABLE" || value === "CURRENT" || value === "PARTIAL_CURRENT"; return <span className={`shrink-0 rounded-full border px-2.5 py-1 text-[10px] font-bold tracking-wide ${active ? "border-emerald-500/25 bg-emerald-500/10 text-emerald-400" : "border-amber-500/25 bg-amber-500/10 text-amber-300"}`}>{FRESHNESS_STATUS_LABEL_ZH[value] ?? value}</span>; }
 function Summary({ label, value, note, warn }: { label: string; value: string; note: string; warn?: string | null }) { return <div className="rounded-2xl border border-white/[0.08] bg-white/[0.025] p-5"><p className="text-xs text-slate-500">{label}</p><p className="mt-3 break-words text-xl font-bold text-white">{value}</p><p className="mt-2 text-[10px] text-slate-600">{note}</p>{warn ? <p className="mt-1.5 inline-block rounded-full border border-amber-500/40 bg-amber-500/10 px-2 py-0.5 text-[10px] font-semibold text-amber-400">⚠ {warn}</p> : null}</div>; }
 function Metric({ label, value, detail }: { label: string; value: string; detail?: string }) { return <div className="rounded-xl border border-white/[0.07] p-4"><p className="text-xs text-slate-500">{label}</p><p className="mt-2 text-lg font-bold text-white">{value}</p>{detail && <p className="mt-2 text-[10px] leading-4 text-slate-600">{detail}</p>}</div>; }
 function Empty({ title, detail }: { title: string; detail?: string }) { return <div className="flex min-h-32 items-center justify-center rounded-xl border border-dashed border-white/10 p-6 text-center"><div><p className="text-sm font-semibold text-slate-400">{title}</p>{detail && <p className="mt-2 text-xs text-slate-600">{detail}</p>}</div></div>; }
