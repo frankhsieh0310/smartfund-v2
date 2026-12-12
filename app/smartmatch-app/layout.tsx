@@ -18,6 +18,7 @@ export default function SmartMatchAppLayout({ children }: { children: React.Reac
             <Link href="/smartmatch-app/privacy" className="text-slate-300 underline-offset-4 hover:text-white hover:underline">隱私權政策</Link>
             <Link href="/smartmatch-app/terms" className="text-slate-300 underline-offset-4 hover:text-white hover:underline">使用條款</Link>
             <Link href="/smartmatch-app/support" className="text-slate-300 underline-offset-4 hover:text-white hover:underline">支援與聯絡</Link>
+            <Link href="/" className="text-[#F5B700] underline-offset-4 hover:underline">← 返回首頁</Link>
           </nav>
         </div>
         {children}
