@@ -1,0 +1,151 @@
+name: cloud-data-ingestion-tw-sec
+
+# Cloud-only ingestion scheduler. Vercel Functions do the work; GitHub Actions is only the clock.
+# Hobby Vercel plan cannot run sub-daily crons, so the schedule lives here instead.
+#
+# Requires repo secret: SMARTFUND_CRON_SECRET  (must equal the Vercel Production env var CRON_SECRET)
+# Scheduled workflows only run from the repository default branch.
+#
+# 2026-12-22（第二十二輪，使用者核准拆分）：原本單一 cloud-data-ingestion.yml 塞了超過50條排程，
+# 疑似被GitHub Actions平台在排程條目過多時靜默漏掉部分觸發（詳見第二十一輪報告項目六.2），依功能
+# 拆成7個檔案、每個檔案排程條目不超過8條。這個檔案負責：
+# TW/SEC fundamentals + industry classification: BWIBBU PE, global PE recompute, MOPS financial, SEC EDGAR financial/Form4/SIC, TW industry classification.
+# 觸發的網址、參數、時間點（頻率/星期/小時）全部跟拆分前一致；只有原本卡在整點/半點(:00/:30)
+# 的幾條分鐘數錯開1~9分，避開GitHub/各種workflow常見的整點/半點尖峰時段，降低排隊被卡住的機率，
+# 不影響實際抓取的時間窗口語意（例如每3小時一次還是每3小時一次，只是從:00變成:04那一刻觸發）。
+
+on:
+  schedule:
+    - cron: "33 8 * * 1-5" # TW BWIBBU PE refresh — 16:30 Taipei, after TWSE/TPEx 13:30 close (weekdays only) [原為 "30 8 * * 1-5"，分鐘數錯開避開整點/半點，時間點/頻率不變]
+    - cron: "4 */3 * * *" # Global PE recompute — every 3h, bounded batch + checkpoint cycles the full NASDAQ/NYSE universe over a day [原為 "0 */3 * * *"，分鐘數錯開避開整點/半點，時間點/頻率不變]
+    - cron: "32 10 * * 1-5" # MOPS financial incremental — 18:30 Taipei, after-hours filing check (weekdays) [原為 "30 10 * * 1-5"，分鐘數錯開避開整點/半點，時間點/頻率不變]
+    - cron: "34 14 * * 1-5" # MOPS financial incremental (2nd pass) — 22:30 Taipei, catches late filers same day [原為 "30 14 * * 1-5"，分鐘數錯開避開整點/半點，時間點/頻率不變]
+    - cron: "6 13 * * *" # SEC EDGAR financial incremental (discovery + bounded issuer refresh) — daily [原為 "0 13 * * *"，分鐘數錯開避開整點/半點，時間點/頻率不變]
+    - cron: "8 22 * * *" # SEC EDGAR Form 4 insider trades — 06:00 Taipei daily [原為 "0 22 * * *"，分鐘數錯開避開整點/半點，時間點/頻率不變]
+    - cron: "15 1 * * *" # TW industry classification (TWSE/TPEx) — 09:15 Taipei daily
+    - cron: "15 22 * * *" # SEC SIC industry classification (US) — 06:15 Taipei daily, checkpointed
+  workflow_dispatch:
+    inputs:
+      job:
+        description: "Which job to run (this file only)"
+        type: choice
+        default: all
+        options: [tw-fundamentals-refresh, global-pe-recompute, mops-financial-incremental, sec-financial-incremental, sec-form4-insider-trades, tw-industry-classification, sec-sic-classification, all]
+
+concurrency:
+  group: cloud-data-ingestion-tw-sec
+  cancel-in-progress: false
+
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      BASE_URL: https://smartfund-v2.vercel.app
+      SECRET: ${{ secrets.SMARTFUND_CRON_SECRET }}
+    steps:
+      - name: Guard — secret present
+        run: |
+          if [ -z "${SECRET}" ]; then
+            echo "::error::SMARTFUND_CRON_SECRET is not set on this repository."
+            exit 1
+          fi
+
+      - name: Select job
+        id: pick
+        run: |
+          case "${{ github.event.schedule }}" in
+            "33 8 * * 1-5") echo "job=tw-fundamentals-refresh" >> "$GITHUB_OUTPUT" ;;
+            "4 */3 * * *") echo "job=global-pe-recompute" >> "$GITHUB_OUTPUT" ;;
+            "32 10 * * 1-5") echo "job=mops-financial-incremental" >> "$GITHUB_OUTPUT" ;;
+            "34 14 * * 1-5") echo "job=mops-financial-incremental" >> "$GITHUB_OUTPUT" ;;
+            "6 13 * * *") echo "job=sec-financial-incremental" >> "$GITHUB_OUTPUT" ;;
+            "8 22 * * *") echo "job=sec-form4-insider-trades" >> "$GITHUB_OUTPUT" ;;
+            "15 1 * * *") echo "job=tw-industry-classification" >> "$GITHUB_OUTPUT" ;;
+            "15 22 * * *") echo "job=sec-sic-classification" >> "$GITHUB_OUTPUT" ;;
+            *)            echo "job=${{ github.event.inputs.job || 'all' }}" >> "$GITHUB_OUTPUT" ;;
+          esac
+
+      - name: TW fundamentals refresh (BWIBBU PE, full market batch)
+        if: ${{ contains(fromJSON('["tw-fundamentals-refresh","all"]'), steps.pick.outputs.job) }}
+        run: |
+          set -euo pipefail
+          curl --fail-with-body --show-error --silent \
+               --connect-timeout 15 --max-time 60 \
+               --retry 2 --retry-connrefused --retry-delay 10 \
+               -H "Authorization: Bearer ${SECRET}" \
+               "${BASE_URL}/api/cron/cloud-tw-fundamentals-refresh" | tee tw-fundamentals-refresh-response.json
+          echo
+
+      - name: Global PE recompute (DB-side, bounded batch)
+        if: ${{ contains(fromJSON('["global-pe-recompute","all"]'), steps.pick.outputs.job) }}
+        run: |
+          set -euo pipefail
+          curl --fail-with-body --show-error --silent \
+               --connect-timeout 15 --max-time 60 \
+               --retry 2 --retry-connrefused --retry-delay 10 \
+               -H "Authorization: Bearer ${SECRET}" \
+               "${BASE_URL}/api/cron/cloud-global-pe-recompute" | tee global-pe-recompute-response.json
+          echo
+
+      - name: MOPS financial incremental (TWSE/TPEx, recent quarters only)
+        if: ${{ contains(fromJSON('["mops-financial-incremental","all"]'), steps.pick.outputs.job) }}
+        run: |
+          set -euo pipefail
+          curl --fail-with-body --show-error --silent \
+               --connect-timeout 15 --max-time 110 \
+               --retry 2 --retry-connrefused --retry-delay 10 \
+               -H "Authorization: Bearer ${SECRET}" \
+               "${BASE_URL}/api/cron/cloud-mops-financial-incremental" | tee mops-financial-incremental-response.json
+          echo
+
+      - name: SEC EDGAR financial incremental (discovery + bounded issuer refresh)
+        if: ${{ contains(fromJSON('["sec-financial-incremental","all"]'), steps.pick.outputs.job) }}
+        run: |
+          set -euo pipefail
+          curl --fail-with-body --show-error --silent \
+               --connect-timeout 15 --max-time 110 \
+               --retry 2 --retry-connrefused --retry-delay 10 \
+               -H "Authorization: Bearer ${SECRET}" \
+               "${BASE_URL}/api/cron/cloud-sec-financial-incremental" | tee sec-financial-incremental-response.json
+          echo
+
+      - name: SEC EDGAR Form 4 insider trades (eligible-issuer universe, bounded+checkpointed)
+        if: ${{ contains(fromJSON('["sec-form4-insider-trades","all"]'), steps.pick.outputs.job) }}
+        run: |
+          set -euo pipefail
+          curl --fail-with-body --show-error --silent \
+               --connect-timeout 15 --max-time 300 \
+               -H "Authorization: Bearer ${SECRET}" \
+               "${BASE_URL}/api/cron/sec-form4-insider-trades" | tee sec-form4-insider-trades-response.json
+          echo
+
+      - name: TW industry classification (TWSE/TPEx official, full daily compare)
+        if: ${{ contains(fromJSON('["tw-industry-classification","all"]'), steps.pick.outputs.job) }}
+        run: |
+          set -euo pipefail
+          curl --fail-with-body --show-error --silent \
+               --connect-timeout 15 --max-time 110 \
+               --retry 2 --retry-connrefused --retry-delay 10 \
+               -H "Authorization: Bearer ${SECRET}" \
+               "${BASE_URL}/api/cron/tw-industry-classification" | tee tw-industry-classification-response.json
+          echo
+
+      - name: SEC SIC industry classification (US, bounded+checkpointed)
+        if: ${{ contains(fromJSON('["sec-sic-classification","all"]'), steps.pick.outputs.job) }}
+        run: |
+          set -euo pipefail
+          curl --fail-with-body --show-error --silent \
+               --connect-timeout 15 --max-time 300 \
+               -H "Authorization: Bearer ${SECRET}" \
+               "${BASE_URL}/api/cron/sec-sic-classification" | tee sec-sic-classification-response.json
+          echo
+
+      - name: Upload responses
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ingestion-responses-${{ github.run_id }}
+          path: "*-response.json"
+          if-no-files-found: ignore
+          retention-days: 7

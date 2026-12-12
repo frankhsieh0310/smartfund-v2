@@ -1,0 +1,120 @@
+name: cloud-data-ingestion-index-1
+
+# Cloud-only ingestion scheduler. Vercel Functions do the work; GitHub Actions is only the clock.
+# Hobby Vercel plan cannot run sub-daily crons, so the schedule lives here instead.
+#
+# Requires repo secret: SMARTFUND_CRON_SECRET  (must equal the Vercel Production env var CRON_SECRET)
+# Scheduled workflows only run from the repository default branch.
+#
+# 2026-12-22（第二十二輪，使用者核准拆分）：原本單一 cloud-data-ingestion.yml 塞了超過50條排程，
+# 疑似被GitHub Actions平台在排程條目過多時靜默漏掉部分觸發（詳見第二十一輪報告項目六.2），依功能
+# 拆成7個檔案、每個檔案排程條目不超過8條。這個檔案負責：
+# International index close sweep, part 1: Japan/Korea/China/Philippines/Hong Kong.
+# 觸發的網址、參數、時間點（頻率/星期/小時）全部跟拆分前一致；只有原本卡在整點/半點(:00/:30)
+# 的幾條分鐘數錯開1~9分，避開GitHub/各種workflow常見的整點/半點尖峰時段，降低排隊被卡住的機率，
+# 不影響實際抓取的時間窗口語意（例如每3小時一次還是每3小時一次，只是從:00變成:04那一刻觸發）。
+
+on:
+  schedule:
+    - cron: "20 6 * * 1-5" # Index: Japan (^N225) — close 15:00 JST = 06:00 UTC
+    - cron: "45 6 * * 1-5" # Index: Korea (^KS11) — close 15:30 KST = 06:30 UTC
+    - cron: "20 7 * * 1-5" # Index: China A/B shares (SSE+SZSE, 6 symbols) — close 15:00 CST = 07:00 UTC
+    - cron: "45 7 * * 1-5" # Index: Philippines (PSEI.PS) — close 15:30 PHT = 07:30 UTC
+    - cron: "25 8 * * 1-5" # Index: Hong Kong (^HSI) — close 16:10 HKT = 08:10 UTC
+  workflow_dispatch:
+    inputs:
+      job:
+        description: "Which job to run (this file only)"
+        type: choice
+        default: all
+        options: [index-japan, index-korea, index-china, index-philippines, index-hongkong, all]
+
+concurrency:
+  group: cloud-data-ingestion-index-1
+  cancel-in-progress: false
+
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      BASE_URL: https://smartfund-v2.vercel.app
+      SECRET: ${{ secrets.SMARTFUND_CRON_SECRET }}
+    steps:
+      - name: Guard — secret present
+        run: |
+          if [ -z "${SECRET}" ]; then
+            echo "::error::SMARTFUND_CRON_SECRET is not set on this repository."
+            exit 1
+          fi
+
+      - name: Select job
+        id: pick
+        run: |
+          case "${{ github.event.schedule }}" in
+            "20 6 * * 1-5") echo "job=index-japan" >> "$GITHUB_OUTPUT" ;;
+            "45 6 * * 1-5") echo "job=index-korea" >> "$GITHUB_OUTPUT" ;;
+            "20 7 * * 1-5") echo "job=index-china" >> "$GITHUB_OUTPUT" ;;
+            "45 7 * * 1-5") echo "job=index-philippines" >> "$GITHUB_OUTPUT" ;;
+            "25 8 * * 1-5") echo "job=index-hongkong" >> "$GITHUB_OUTPUT" ;;
+            *)            echo "job=${{ github.event.inputs.job || 'all' }}" >> "$GITHUB_OUTPUT" ;;
+          esac
+
+      - name: Index — Japan market close (^N225)
+        if: ${{ contains(fromJSON('["index-japan","all"]'), steps.pick.outputs.job) }}
+        run: |
+          set -euo pipefail
+          curl --fail-with-body --show-error --silent \
+               --connect-timeout 15 --max-time 120 \
+               -H "Authorization: Bearer ${SECRET}" \
+               "${BASE_URL}/api/cron/yahoo-index?phase=history&market=japan&symbols=%5EN225" | tee index-japan-response.json
+          echo
+
+      - name: Index — Korea market close (^KS11)
+        if: ${{ contains(fromJSON('["index-korea","all"]'), steps.pick.outputs.job) }}
+        run: |
+          set -euo pipefail
+          curl --fail-with-body --show-error --silent \
+               --connect-timeout 15 --max-time 120 \
+               -H "Authorization: Bearer ${SECRET}" \
+               "${BASE_URL}/api/cron/yahoo-index?phase=history&market=korea&symbols=%5EKS11" | tee index-korea-response.json
+          echo
+
+      - name: Index — China A/B shares market close (SSE+SZSE)
+        if: ${{ contains(fromJSON('["index-china","all"]'), steps.pick.outputs.job) }}
+        run: |
+          set -euo pipefail
+          curl --fail-with-body --show-error --silent \
+               --connect-timeout 15 --max-time 150 \
+               -H "Authorization: Bearer ${SECRET}" \
+               "${BASE_URL}/api/cron/yahoo-index?phase=history&market=china&symbols=000001.SS,000002.SS,000003.SS,399001.SZ,399107.SZ,399108.SZ" | tee index-china-response.json
+          echo
+
+      - name: Index — Philippines market close (PSEI.PS)
+        if: ${{ contains(fromJSON('["index-philippines","all"]'), steps.pick.outputs.job) }}
+        run: |
+          set -euo pipefail
+          curl --fail-with-body --show-error --silent \
+               --connect-timeout 15 --max-time 120 \
+               -H "Authorization: Bearer ${SECRET}" \
+               "${BASE_URL}/api/cron/yahoo-index?phase=history&market=philippines&symbols=PSEI.PS" | tee index-philippines-response.json
+          echo
+
+      - name: Index — Hong Kong market close (^HSI)
+        if: ${{ contains(fromJSON('["index-hongkong","all"]'), steps.pick.outputs.job) }}
+        run: |
+          set -euo pipefail
+          curl --fail-with-body --show-error --silent \
+               --connect-timeout 15 --max-time 120 \
+               -H "Authorization: Bearer ${SECRET}" \
+               "${BASE_URL}/api/cron/yahoo-index?phase=history&market=hongkong&symbols=%5EHSI" | tee index-hongkong-response.json
+          echo
+
+      - name: Upload responses
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ingestion-responses-${{ github.run_id }}
+          path: "*-response.json"
+          if-no-files-found: ignore
+          retention-days: 7

@@ -1,0 +1,131 @@
+name: cloud-data-ingestion-etf-official-holdings
+
+# Cloud-only ingestion scheduler. Vercel Functions do the work; GitHub Actions is only the clock.
+# Hobby Vercel plan cannot run sub-daily crons, so the schedule lives here instead.
+#
+# Requires repo secret: SMARTFUND_CRON_SECRET  (must equal the Vercel Production env var CRON_SECRET)
+# Scheduled workflows only run from the repository default branch.
+#
+# 2026-12-22（第二十二輪，使用者核准拆分）：原本單一 cloud-data-ingestion.yml 塞了超過50條排程，
+# 疑似被GitHub Actions平台在排程條目過多時靜默漏掉部分觸發（詳見第二十一輪報告項目六.2），依功能
+# 拆成7個檔案、每個檔案排程條目不超過8條。這個檔案獨立負責：
+# Taiwan ETF official daily holdings（兩個job：issuer matrix setup + per-issuer matrix job），
+# 只有這一條排程、結構跟其他檔案不一樣（matrix策略），單獨一個檔案最簡單也最安全。
+# 觸發的網址、參數、時間點不變，只把分鐘數從原本卡在半點的 "30 11 * * 1-5" 錯開成 "36 11 * * 1-5"，
+# 避開整點/半點尖峰時段，頻率/星期/小時語意不變（一樣是19:30 Taipei前後、weekdays only）。
+
+on:
+  schedule:
+    - cron: "36 11 * * 1-5" # Taiwan ETF official daily holdings — 19:30 Taipei, weekdays only [原為 "30 11 * * 1-5"，分鐘數錯開避開整點/半點，時間點/頻率不變]
+  workflow_dispatch:
+    inputs:
+      job:
+        description: "Which job to run"
+        type: choice
+        default: etf-official-holdings
+        options: [etf-official-holdings, all]
+      issuer:
+        description: "ETF issuer to run (etf-official-holdings job only; ignored by every other job)"
+        type: choice
+        default: all
+        options: [all, Cathay, JPMorgan, Allianz, UPAMC, AB, Fubon, CTBC, KGI, First, FHT, SinoPac, Yuanta, Capital, Mega, Taishin, Nomura, BlackRock]
+
+  etf-issuer-matrix-setup:
+    if: ${{ github.event.schedule == '36 11 * * 1-5' || github.event.inputs.job == 'etf-official-holdings' || github.event.inputs.job == 'all' }}
+    runs-on: ubuntu-latest
+    outputs:
+      issuers: ${{ steps.set.outputs.issuers }}
+    steps:
+      - id: set
+        run: |
+          set -euo pipefail
+          # Mega official site blocks cloud/datacenter egress (Vercel + GitHub 403);
+          # Mega is updated via DESKTOP fallback. Excluded from the schedule/issuer=all list below —
+          # manual single-issuer dispatch (issuer=Mega) still works, for diagnostics only.
+          all='["Cathay","JPMorgan","Allianz","UPAMC","AB","Fubon","CTBC","KGI","First","FHT","SinoPac","Yuanta","Capital","Taishin","Nomura","BlackRock"]'
+          selected="${{ github.event.inputs.issuer }}"
+          if [ -z "${selected}" ] || [ "${selected}" = "all" ]; then
+            echo "issuers=${all}" >> "$GITHUB_OUTPUT"
+          else
+            echo "issuers=[\"${selected}\"]" >> "$GITHUB_OUTPUT"
+          fi
+
+  etf-official-holdings:
+    needs: etf-issuer-matrix-setup
+    if: ${{ github.event.schedule == '36 11 * * 1-5' || github.event.inputs.job == 'etf-official-holdings' || github.event.inputs.job == 'all' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      # All 17 issuer legs hitting the same Vercel project concurrently was the actual systemic
+      # blocker: 14 of 17 timed out at curl's own 240s ceiling with 0 bytes received (exit 28) — not an
+      # issuer-side or route-side failure, concurrency contention against the single Production
+      # deployment. Capping concurrent legs bounds that contention; fail-fast stays false so one
+      # issuer's outcome still never affects any other's.
+      max-parallel: 3
+      matrix:
+        issuer: ${{ fromJSON(needs.etf-issuer-matrix-setup.outputs.issuers) }}
+    env:
+      BASE_URL: https://smartfund-v2.vercel.app
+      SECRET: ${{ secrets.SMARTFUND_CRON_SECRET }}
+    steps:
+      - name: Guard — secret present
+        run: |
+          if [ -z "${SECRET}" ]; then
+            echo "::error::SMARTFUND_CRON_SECRET is not set on this repository."
+            exit 1
+          fi
+
+      - name: "ETF official holdings — ${{ matrix.issuer }}"
+        run: |
+          set -euo pipefail
+          # Each call does real, time-boxed work server-side (WORK_BUDGET_MS in the route) and
+          # checkpoints per ticker — no sleep/poll here. Loops until this issuer's own reachedEnd=true;
+          # the 90-minute job timeout above is the hard backstop against an unbounded loop, and 200 is
+          # a generous sanity cap well beyond what any single issuer's own ticker count could need.
+          #
+          # skip_streak is a defensive guard against a DIFFERENT failure mode than reachedEnd itself:
+          # `skipped: true` (route.ts's run_key double-trigger guard) means this call made ZERO
+          # progress. One or two in a row can be benign (a near-simultaneous retry racing the prior
+          # call's own in-flight request), but several in a row means the loop is genuinely spinning
+          # with no progress — stop well short of burning the whole 200-call sanity cap on no-op calls.
+          # This is deliberately NOT "skipped => reachedEnd=true": a skip is never treated as done, only
+          # as "stop retrying without progress" — the actual fix for why a legitimate same-day retry
+          # could get skipped at all belongs in route.ts/runContext.ts's run_key lifecycle, not here.
+          reached_end=false
+          call=0
+          skip_streak=0
+          while [ "${reached_end}" != "true" ]; do
+            call=$((call + 1))
+            if [ "${call}" -gt 200 ]; then
+              echo "::error::${{ matrix.issuer }} did not reach reachedEnd=true within 200 calls — stopping."
+              exit 1
+            fi
+            echo "${{ matrix.issuer }} call ${call}"
+            curl --fail-with-body --show-error --silent \
+                 --connect-timeout 15 --max-time 240 \
+                 -H "Authorization: Bearer ${SECRET}" \
+                 "${BASE_URL}/api/cron/etf-official-holdings?issuer=${{ matrix.issuer }}" \
+                 | tee "etf-${{ matrix.issuer }}-response-${call}.json"
+            echo
+            if jq -e '.reachedEnd == true' "etf-${{ matrix.issuer }}-response-${call}.json" > /dev/null; then
+              reached_end=true
+            elif jq -e '.skipped == true' "etf-${{ matrix.issuer }}-response-${call}.json" > /dev/null; then
+              skip_streak=$((skip_streak + 1))
+              if [ "${skip_streak}" -ge 5 ]; then
+                echo "::error::${{ matrix.issuer }} got ${skip_streak} consecutive skipped (no-progress) responses — stopping without reachedEnd=true."
+                exit 1
+              fi
+            else
+              skip_streak=0
+            fi
+          done
+
+      - name: Upload responses
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: etf-official-holdings-${{ matrix.issuer }}-${{ github.run_id }}
+          path: "etf-${{ matrix.issuer }}-response-*.json"
+          if-no-files-found: ignore
+          retention-days: 7
