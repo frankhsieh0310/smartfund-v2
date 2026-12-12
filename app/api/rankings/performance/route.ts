@@ -213,7 +213,7 @@ export async function GET(request: Request) {
       const rows = await prisma.$queryRawUnsafe<Array<{
         id: string; code: string; name: string; exchange: string | null; dividend_yield: string; latest_price: string | null; price_date: string | null; total: string;
       }>>(
-        `SELECT id, code, name, exchange, dividend_yield::text AS dividend_yield, latest_price::text AS latest_price, price_updated_at::text AS price_date,
+        `SELECT id, code, name, exchange, dividend_yield::text AS dividend_yield, latest_price::text AS latest_price, price_updated_at::date::text AS price_date,
                 COUNT(*) OVER ()::text AS total
            FROM etfs
           WHERE is_active = true AND currency = 'TWD' AND code !~ '\\.' AND dividend_yield IS NOT NULL AND name ~ $3 ${categoryClause} ${CORE_ETF_FILTER_SQL}

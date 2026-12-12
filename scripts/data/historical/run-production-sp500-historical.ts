@@ -72,8 +72,14 @@ async function fetchMax(symbol: string): Promise<Candle[] | null> {
   }
 }
 
+function validDailyCandle(candle: Candle): boolean {
+  return [candle.open, candle.high, candle.low, candle.close, candle.volume].every((value) => value !== null && Number.isFinite(value))
+    && candle.open! > 0 && candle.high! > 0 && candle.low! > 0 && candle.close! > 0
+    && candle.high! >= candle.low! && candle.volume! >= 0;
+}
+
 async function upsertYahooCandles(stock: Stock, candles: Candle[]): Promise<{ inserted: number; updated: number }> {
-  const valid = candles.filter((candle) => candle.close !== null);
+  const valid = candles.filter(validDailyCandle);
   const existing = await prisma.stockHistory.count({ where: { stockId: stock.id } });
   const payload = valid.map((candle) => ({
     id: randomUUID(),

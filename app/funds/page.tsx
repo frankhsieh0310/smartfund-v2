@@ -226,9 +226,20 @@ function FundCard({ fund }: { fund: Fund }) {
   return <article className="p-5"><Link href={`/funds/${encodeURIComponent(fund.identity.id)}`} className="block"><div className="flex items-start justify-between gap-3"><div><h2 className="font-bold text-white hover:text-[#F5B700] hover:underline">{fund.identity.name}{fund.shareClassCount > 1 ? <span title={`這個基金共有 ${fund.shareClassCount} 個級別，列表只顯示代表級別`} className="ml-2 cursor-help rounded bg-white/10 px-1.5 py-0.5 text-[10px] font-normal text-slate-400">共 {fund.shareClassCount} 個級別</span> : null}</h2><p className="mt-1 font-mono text-[10px] text-slate-600">{fund.identity.symbol}{fund.isin ? ` · ${fund.isin}` : ""}</p></div><Status value={fund.freshnessStatus} /></div></Link><div className="mt-4 grid grid-cols-2 gap-3 text-xs"><Info label="基金公司" value={display(fund.company)} /><Info label="類別 / 幣別" value={`${display(fund.category, "未分類")} · ${formatCurrencyZh(fund.identity.currency)}`} /><Info label="最新 NAV" value={fund.navPending ? NAV_PENDING_FULL : !fund.navDisclosed ? navNotDisclosedShort(fund) : numberLabel(fund.metrics.priceOrNav, 4)} /><Info label="NAV 日期" value={fund.navPending ? NAV_PENDING_DETAIL : !fund.navDisclosed ? (fund.metrics.asOfDate ? `最後公開：${dateLabel(fund.metrics.asOfDate)}` : NAV_NOT_DISCLOSED_DETAIL) : dateLabel(fund.metrics.asOfDate)} /><Info label="1Y NAV 報酬" value={!fund.navDisclosed ? navNotDisclosedShort(fund) : percentLabel(fund.metrics.performance1Y)} /><Info label="風險" value={fund.riskLevel === null ? "未提供" : `等級 ${fund.riskLevel}`} /></div><p className="mt-4 truncate border-t border-white/[0.06] pt-3 text-[10px] text-slate-600">來源：{display(fund.source, "未標示")}</p></article>;
 }
 
+const FRESHNESS_STATUS_LABEL_ZH: Record<string, string> = {
+  CURRENT: "資料最新",
+  HEALTHY_WAITING: "資料最新（等待下次更新）",
+  PARTIAL_CURRENT: "部分資料最新",
+  SOURCE_RECOVERY_PENDING: "來源待恢復",
+  LICENSE_PENDING: "授權審核中",
+  STALE: "資料過期",
+  SUSPENDED: "已暫停",
+  UNKNOWN: "狀態未知",
+};
+
 function Status({ value }: { value: string }) {
   const healthy = value === "CURRENT" || value === "HEALTHY_WAITING";
-  return <span className={`inline-flex rounded-full border px-2 py-1 text-[9px] font-bold tracking-wide ${healthy ? "border-emerald-500/25 bg-emerald-500/10 text-emerald-400" : "border-white/10 bg-white/[0.04] text-slate-500"}`}>{value}</span>;
+  return <span className={`inline-flex rounded-full border px-2 py-1 text-[9px] font-bold tracking-wide ${healthy ? "border-emerald-500/25 bg-emerald-500/10 text-emerald-400" : "border-white/10 bg-white/[0.04] text-slate-500"}`}>{FRESHNESS_STATUS_LABEL_ZH[value] ?? value}</span>;
 }
 
 function Info({ label, value }: { label: string; value: string }) {
