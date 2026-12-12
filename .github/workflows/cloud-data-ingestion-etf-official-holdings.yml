@@ -30,6 +30,12 @@ on:
         default: all
         options: [all, Cathay, JPMorgan, Allianz, UPAMC, AB, Fubon, CTBC, KGI, First, FHT, SinoPac, Yuanta, Capital, Mega, Taishin, Nomura, BlackRock]
 
+# 2026-12-26（第二十六輪，使用者核准修正）：這個檔案從拆分當時（第二十二輪）就漏了最上層的
+# jobs: 這個key，導致etf-issuer-matrix-setup/etf-official-holdings被誤縮排成on:底下的子項目，
+# 不是合法的job定義——推送到master後GitHub立刻判定「workflow file issue」執行失敗（run id
+# 48957753071），這條排程（BlackRock/iShares等17家發行商的ETF持股）實際上完全沒在跑過。
+# 補上jobs:即可，其餘內容（觸發時間、網址、參數）完全不變。
+jobs:
   etf-issuer-matrix-setup:
     if: ${{ github.event.schedule == '36 11 * * 1-5' || github.event.inputs.job == 'etf-official-holdings' || github.event.inputs.job == 'all' }}
     runs-on: ubuntu-latest
