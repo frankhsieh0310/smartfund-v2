@@ -1,0 +1,120 @@
+name: cloud-data-ingestion-index-2
+
+# Cloud-only ingestion scheduler. Vercel Functions do the work; GitHub Actions is only the clock.
+# Hobby Vercel plan cannot run sub-daily crons, so the schedule lives here instead.
+#
+# Requires repo secret: SMARTFUND_CRON_SECRET  (must equal the Vercel Production env var CRON_SECRET)
+# Scheduled workflows only run from the repository default branch.
+#
+# 2026-12-22（第二十二輪，使用者核准拆分）：原本單一 cloud-data-ingestion.yml 塞了超過50條排程，
+# 疑似被GitHub Actions平台在排程條目過多時靜默漏掉部分觸發（詳見第二十一輪報告項目六.2），依功能
+# 拆成7個檔案、每個檔案排程條目不超過8條。這個檔案負責：
+# International index close sweep, part 2: SE Asia/India/Russia/Europe/US.
+# 觸發的網址、參數、時間點（頻率/星期/小時）全部跟拆分前一致；只有原本卡在整點/半點(:00/:30)
+# 的幾條分鐘數錯開1~9分，避開GitHub/各種workflow常見的整點/半點尖峰時段，降低排隊被卡住的機率，
+# 不影響實際抓取的時間窗口語意（例如每3小時一次還是每3小時一次，只是從:00變成:04那一刻觸發）。
+
+on:
+  schedule:
+    - cron: "15 9 * * 1-5" # Index: SE Asia (^JKSE, ^KLSE, ^STI) — close 09:00 UTC (all three coincide)
+    - cron: "15 10 * * 1-5" # Index: India (^BSESN) — close 15:30 IST = 10:00 UTC
+    - cron: "5 16 * * 1-5" # Index: Russia (RTSI.ME) — nominal MOEX close ~15:50 UTC (source frozen since 2022, expect NOOP)
+    - cron: "50 16 * * 1-5" # Index: Europe (^GDAXI, ^FTSE, ^FCHI) — latest winter close 16:30-16:35 UTC
+    - cron: "15 21 * * 1-5" # Index: US (^DJI, ^GSPC, ^IXIC, ^SOX) — latest winter close 21:00 UTC
+  workflow_dispatch:
+    inputs:
+      job:
+        description: "Which job to run (this file only)"
+        type: choice
+        default: all
+        options: [index-sea, index-india, index-russia, index-europe, index-us, all]
+
+concurrency:
+  group: cloud-data-ingestion-index-2
+  cancel-in-progress: false
+
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      BASE_URL: https://smartfund-v2.vercel.app
+      SECRET: ${{ secrets.SMARTFUND_CRON_SECRET }}
+    steps:
+      - name: Guard — secret present
+        run: |
+          if [ -z "${SECRET}" ]; then
+            echo "::error::SMARTFUND_CRON_SECRET is not set on this repository."
+            exit 1
+          fi
+
+      - name: Select job
+        id: pick
+        run: |
+          case "${{ github.event.schedule }}" in
+            "15 9 * * 1-5") echo "job=index-sea" >> "$GITHUB_OUTPUT" ;;
+            "15 10 * * 1-5") echo "job=index-india" >> "$GITHUB_OUTPUT" ;;
+            "5 16 * * 1-5") echo "job=index-russia" >> "$GITHUB_OUTPUT" ;;
+            "50 16 * * 1-5") echo "job=index-europe" >> "$GITHUB_OUTPUT" ;;
+            "15 21 * * 1-5") echo "job=index-us" >> "$GITHUB_OUTPUT" ;;
+            *)            echo "job=${{ github.event.inputs.job || 'all' }}" >> "$GITHUB_OUTPUT" ;;
+          esac
+
+      - name: Index — SE Asia market close (^JKSE, ^KLSE, ^STI)
+        if: ${{ contains(fromJSON('["index-sea","all"]'), steps.pick.outputs.job) }}
+        run: |
+          set -euo pipefail
+          curl --fail-with-body --show-error --silent \
+               --connect-timeout 15 --max-time 150 \
+               -H "Authorization: Bearer ${SECRET}" \
+               "${BASE_URL}/api/cron/yahoo-index?phase=history&market=sea&symbols=%5EJKSE,%5EKLSE,%5ESTI" | tee index-sea-response.json
+          echo
+
+      - name: Index — India market close (^BSESN)
+        if: ${{ contains(fromJSON('["index-india","all"]'), steps.pick.outputs.job) }}
+        run: |
+          set -euo pipefail
+          curl --fail-with-body --show-error --silent \
+               --connect-timeout 15 --max-time 120 \
+               -H "Authorization: Bearer ${SECRET}" \
+               "${BASE_URL}/api/cron/yahoo-index?phase=history&market=india&symbols=%5EBSESN" | tee index-india-response.json
+          echo
+
+      - name: Index — Russia market close (RTSI.ME, source frozen since 2022 — expect NOOP)
+        if: ${{ contains(fromJSON('["index-russia","all"]'), steps.pick.outputs.job) }}
+        run: |
+          set -euo pipefail
+          curl --fail-with-body --show-error --silent \
+               --connect-timeout 15 --max-time 120 \
+               -H "Authorization: Bearer ${SECRET}" \
+               "${BASE_URL}/api/cron/yahoo-index?phase=history&market=russia&symbols=RTSI.ME" | tee index-russia-response.json
+          echo
+
+      - name: Index — Europe market close (^GDAXI, ^FTSE, ^FCHI)
+        if: ${{ contains(fromJSON('["index-europe","all"]'), steps.pick.outputs.job) }}
+        run: |
+          set -euo pipefail
+          curl --fail-with-body --show-error --silent \
+               --connect-timeout 15 --max-time 150 \
+               -H "Authorization: Bearer ${SECRET}" \
+               "${BASE_URL}/api/cron/yahoo-index?phase=history&market=europe&symbols=%5EGDAXI,%5EFTSE,%5EFCHI" | tee index-europe-response.json
+          echo
+
+      - name: Index — US market close (^DJI, ^GSPC, ^IXIC, ^SOX)
+        if: ${{ contains(fromJSON('["index-us","all"]'), steps.pick.outputs.job) }}
+        run: |
+          set -euo pipefail
+          curl --fail-with-body --show-error --silent \
+               --connect-timeout 15 --max-time 150 \
+               -H "Authorization: Bearer ${SECRET}" \
+               "${BASE_URL}/api/cron/yahoo-index?phase=history&market=us&symbols=%5EDJI,%5EGSPC,%5EIXIC,%5ESOX" | tee index-us-response.json
+          echo
+
+      - name: Upload responses
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ingestion-responses-${{ github.run_id }}
+          path: "*-response.json"
+          if-no-files-found: ignore
+          retention-days: 7

@@ -1,0 +1,110 @@
+name: cloud-data-ingestion-fx-crypto
+
+# Cloud-only ingestion scheduler. Vercel Functions do the work; GitHub Actions is only the clock.
+# Hobby Vercel plan cannot run sub-daily crons, so the schedule lives here instead.
+#
+# Requires repo secret: SMARTFUND_CRON_SECRET  (must equal the Vercel Production env var CRON_SECRET)
+# Scheduled workflows only run from the repository default branch.
+#
+# 2026-12-22（第二十二輪，使用者核准拆分）：原本單一 cloud-data-ingestion.yml 塞了超過50條排程，
+# 疑似被GitHub Actions平台在排程條目過多時靜默漏掉部分觸發（詳見第二十一輪報告項目六.2），依功能
+# 拆成7個檔案、每個檔案排程條目不超過8條。這個檔案負責：
+# FX quote, crypto bounded slices (marketcap/history/quote), global index history.
+# 觸發的網址、參數、時間點（頻率/星期/小時）全部跟拆分前一致；只有原本卡在整點/半點(:00/:30)
+# 的幾條分鐘數錯開1~9分，避開GitHub/各種workflow常見的整點/半點尖峰時段，降低排隊被卡住的機率，
+# 不影響實際抓取的時間窗口語意（例如每3小時一次還是每3小時一次，只是從:00變成:04那一刻觸發）。
+
+on:
+  schedule:
+    - cron: "9 */2 * * 1-5" # FX quote (390 Yahoo-direct pairs, auto-chains 162 derived-cross) — every 2h weekdays [原為 "0 */2 * * 1-5"，分鐘數錯開避開整點/半點，時間點/頻率不變]
+    - cron: "39 0 * * *" # marketcap: daily 08:39 Taipei, max 250 markets
+    - cron: "23 0 * * *" # history: daily 08:23 Taipei, existing small batches
+    - cron: "26 0 * * *" # index history: daily 08:26 Taipei, existing checkpointed batches
+  workflow_dispatch:
+    inputs:
+      job:
+        description: "Which job to run (this file only)"
+        type: choice
+        default: all
+        options: [fx-quote, crypto-marketcap, crypto-history, index-history, all]
+
+concurrency:
+  group: cloud-data-ingestion-fx-crypto
+  cancel-in-progress: false
+
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      BASE_URL: https://smartfund-v2.vercel.app
+      SECRET: ${{ secrets.SMARTFUND_CRON_SECRET }}
+    steps:
+      - name: Guard — secret present
+        run: |
+          if [ -z "${SECRET}" ]; then
+            echo "::error::SMARTFUND_CRON_SECRET is not set on this repository."
+            exit 1
+          fi
+
+      - name: Select job
+        id: pick
+        run: |
+          case "${{ github.event.schedule }}" in
+            "9 */2 * * 1-5") echo "job=fx-quote" >> "$GITHUB_OUTPUT" ;;
+            "26 0 * * *") echo "job=index-history" >> "$GITHUB_OUTPUT" ;;
+            "39 0 * * *") echo "job=crypto-marketcap" >> "$GITHUB_OUTPUT" ;;
+            "23 0 * * *") echo "job=crypto-history" >> "$GITHUB_OUTPUT" ;;
+            *)            echo "job=${{ github.event.inputs.job || 'all' }}" >> "$GITHUB_OUTPUT" ;;
+          esac
+
+      - name: FX quote (390 Yahoo-direct pairs, auto-chains 162 derived-cross)
+        if: ${{ contains(fromJSON('["fx-quote","all"]'), steps.pick.outputs.job) }}
+        run: |
+          set -euo pipefail
+          # Observed live to take up to ~250s for a full 390-pair sweep on Vercel — max-time is
+          # comfortably above that and above the route's own maxDuration (280s), so curl never hangs
+          # up on a still-running function. No retry: a partial run already checkpoints cleanly and
+          # a retry would just re-hit the same in-progress dedup window.
+          curl --fail-with-body --show-error --silent \
+               --connect-timeout 15 --max-time 320 \
+               -H "Authorization: Bearer ${SECRET}" \
+               "${BASE_URL}/api/cron/yahoo-fx?phase=quote" | tee fx-quote-response.json
+          echo
+
+      - name: Crypto bounded slice
+        # Keep legacy all/both semantics unchanged; manual Crypto runs select a phase explicitly.
+        if: ${{ startsWith(steps.pick.outputs.job, 'crypto-') }}
+        env:
+          CRYPTO_JOB: ${{ steps.pick.outputs.job }}
+          CRYPTO_INVOCATION_ID: ${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          phase="${CRYPTO_JOB#crypto-}"
+          case "$phase" in quote|marketcap|history) ;; *) exit 1 ;; esac
+          curl --fail-with-body --show-error --silent \
+               --connect-timeout 15 --max-time 320 \
+               -H "Authorization: Bearer ${SECRET}" \
+               -H "x-crypto-invocation-id: ${CRYPTO_INVOCATION_ID}" \
+               "${BASE_URL}/api/cron/yahoo-crypto?phase=${phase}" | tee "crypto-${phase}-response.json"
+          # A 200 PARTIAL response must not hide provider/symbol failures in Actions.
+          jq -e '.ok == true and ((.failedMarkets // []) | length == 0)' "crypto-${phase}-response.json" >/dev/null
+
+      - name: Index history (52-index registry, incremental, checkpointed)
+        if: ${{ contains(fromJSON('["index-history","all"]'), steps.pick.outputs.job) }}
+        run: |
+          set -euo pipefail
+          curl --fail-with-body --show-error --silent \
+               --connect-timeout 15 --max-time 300 \
+               -H "Authorization: Bearer ${SECRET}" \
+               "${BASE_URL}/api/cron/yahoo-index?phase=history" | tee index-history-response.json
+          echo
+
+      - name: Upload responses
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ingestion-responses-${{ github.run_id }}
+          path: "*-response.json"
+          if-no-files-found: ignore
+          retention-days: 7

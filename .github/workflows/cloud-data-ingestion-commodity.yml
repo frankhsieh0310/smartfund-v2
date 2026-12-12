@@ -1,0 +1,120 @@
+name: cloud-data-ingestion-commodity
+
+# Cloud-only ingestion scheduler. Vercel Functions do the work; GitHub Actions is only the clock.
+# Hobby Vercel plan cannot run sub-daily crons, so the schedule lives here instead.
+#
+# Requires repo secret: SMARTFUND_CRON_SECRET  (must equal the Vercel Production env var CRON_SECRET)
+# Scheduled workflows only run from the repository default branch.
+#
+# 2026-12-22（第二十二輪，使用者核准拆分）：原本單一 cloud-data-ingestion.yml 塞了超過50條排程，
+# 疑似被GitHub Actions平台在排程條目過多時靜默漏掉部分觸發（詳見第二十一輪報告項目六.2），依功能
+# 拆成7個檔案、每個檔案排程條目不超過8條。這個檔案負責：
+# Commodity close sweeps (CBOT/COMEX-NYMEX/Livestock/ICE) + technical indicators.
+# 觸發的網址、參數、時間點（頻率/星期/小時）全部跟拆分前一致；只有原本卡在整點/半點(:00/:30)
+# 的幾條分鐘數錯開1~9分，避開GitHub/各種workflow常見的整點/半點尖峰時段，降低排隊被卡住的機率，
+# 不影響實際抓取的時間窗口語意（例如每3小時一次還是每3小時一次，只是從:00變成:04那一刻觸發）。
+
+on:
+  schedule:
+    - cron: "40 19 * * 1-5" # Commodity: CBOT (Corn/Wheat/Soybeans/Soybean Oil) — day-session settle ~1:20pm CT = 19:20 UTC winter
+    - cron: "3 20 * * 1-5" # Commodity: COMEX/NYMEX (WTI, Nat Gas, Gold, Silver, Copper, Platinum, Palladium) — settle 1:30-2:30pm ET = 18:30-19:30 UTC winter [原為 "0 20 * * 1-5"，分鐘數錯開避開整點/半點，時間點/頻率不變]
+    - cron: "20 20 * * 1-5" # Commodity: CME Livestock (Live Cattle, Lean Hogs) — Chicago settle ~1-2pm CT = 19:00-20:00 UTC winter
+    - cron: "7 21 * * 1-5" # Commodity: ICE (Coffee, Cocoa, Sugar, Cotton, Brent, Orange Juice) — NY softs ~1-2pm ET + ICE Europe Brent, safe latest bound [原為 "0 21 * * 1-5"，分鐘數錯開避開整點/半點，時間點/頻率不變]
+    - cron: "33 21 * * 1-5" # Commodity: technical indicators (SMA/EMA/MACD/RSI/Bollinger/KD/N-day-high-low/volume-multiple) [原為 "30 21 * * 1-5"，分鐘數錯開避開整點/半點，時間點/頻率不變]
+  workflow_dispatch:
+    inputs:
+      job:
+        description: "Which job to run (this file only)"
+        type: choice
+        default: all
+        options: [commodity-cbot, commodity-comex-nymex, commodity-livestock, commodity-ice, commodity-technical, all]
+
+concurrency:
+  group: cloud-data-ingestion-commodity
+  cancel-in-progress: false
+
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      BASE_URL: https://smartfund-v2.vercel.app
+      SECRET: ${{ secrets.SMARTFUND_CRON_SECRET }}
+    steps:
+      - name: Guard — secret present
+        run: |
+          if [ -z "${SECRET}" ]; then
+            echo "::error::SMARTFUND_CRON_SECRET is not set on this repository."
+            exit 1
+          fi
+
+      - name: Select job
+        id: pick
+        run: |
+          case "${{ github.event.schedule }}" in
+            "40 19 * * 1-5") echo "job=commodity-cbot" >> "$GITHUB_OUTPUT" ;;
+            "3 20 * * 1-5") echo "job=commodity-comex-nymex" >> "$GITHUB_OUTPUT" ;;
+            "20 20 * * 1-5") echo "job=commodity-livestock" >> "$GITHUB_OUTPUT" ;;
+            "7 21 * * 1-5") echo "job=commodity-ice" >> "$GITHUB_OUTPUT" ;;
+            "33 21 * * 1-5") echo "job=commodity-technical" >> "$GITHUB_OUTPUT" ;;
+            *)            echo "job=${{ github.event.inputs.job || 'all' }}" >> "$GITHUB_OUTPUT" ;;
+          esac
+
+      - name: Commodity — CBOT close (Corn, Wheat, Soybeans, Soybean Oil)
+        if: ${{ contains(fromJSON('["commodity-cbot","all"]'), steps.pick.outputs.job) }}
+        run: |
+          set -euo pipefail
+          curl --fail-with-body --show-error --silent \
+               --connect-timeout 15 --max-time 300 \
+               -H "Authorization: Bearer ${SECRET}" \
+               "${BASE_URL}/api/cron/yahoo-commodity?phase=history&group=cbot&symbols=ZC=F,ZW=F,KE=F,ZS=F,ZL=F,ZM=F,ZO=F,ZR=F" | tee commodity-cbot-response.json
+          echo
+
+      - name: Commodity — COMEX/NYMEX close (WTI, Nat Gas, Gold, Silver, Copper, Platinum, Palladium)
+        if: ${{ contains(fromJSON('["commodity-comex-nymex","all"]'), steps.pick.outputs.job) }}
+        run: |
+          set -euo pipefail
+          curl --fail-with-body --show-error --silent \
+               --connect-timeout 15 --max-time 300 \
+               -H "Authorization: Bearer ${SECRET}" \
+               "${BASE_URL}/api/cron/yahoo-commodity?phase=history&group=comex-nymex&symbols=CL=F,NG=F,GC=F,SI=F,HG=F,PL=F,PA=F,RB=F,HO=F" | tee commodity-comex-nymex-response.json
+          echo
+
+      - name: Commodity — CME Livestock close (Live Cattle, Lean Hogs)
+        if: ${{ contains(fromJSON('["commodity-livestock","all"]'), steps.pick.outputs.job) }}
+        run: |
+          set -euo pipefail
+          curl --fail-with-body --show-error --silent \
+               --connect-timeout 15 --max-time 300 \
+               -H "Authorization: Bearer ${SECRET}" \
+               "${BASE_URL}/api/cron/yahoo-commodity?phase=history&group=livestock&symbols=LE=F,HE=F,GF=F" | tee commodity-livestock-response.json
+          echo
+
+      - name: Commodity — ICE close (Coffee, Cocoa, Sugar, Cotton, Brent)
+        if: ${{ contains(fromJSON('["commodity-ice","all"]'), steps.pick.outputs.job) }}
+        run: |
+          set -euo pipefail
+          curl --fail-with-body --show-error --silent \
+               --connect-timeout 15 --max-time 300 \
+               -H "Authorization: Bearer ${SECRET}" \
+               "${BASE_URL}/api/cron/yahoo-commodity?phase=history&group=ice&symbols=KC=F,CC=F,SB=F,CT=F,BZ=F,OJ=F" | tee commodity-ice-response.json
+          echo
+
+      - name: Commodity — technical indicators (daily, DB-to-DB, no external calls)
+        if: ${{ contains(fromJSON('["commodity-technical","all"]'), steps.pick.outputs.job) }}
+        run: |
+          set -euo pipefail
+          curl --fail-with-body --show-error --silent \
+               --connect-timeout 15 --max-time 60 \
+               -H "Authorization: Bearer ${SECRET}" \
+               "${BASE_URL}/api/cron/yahoo-commodity-technical" | tee commodity-technical-response.json
+          echo
+
+      - name: Upload responses
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ingestion-responses-${{ github.run_id }}
+          path: "*-response.json"
+          if-no-files-found: ignore
+          retention-days: 7
