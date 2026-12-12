@@ -87,10 +87,14 @@ export default async function EtfDetailPage({ params }: { params: Promise<{ code
       // 2026-10-30（使用者核准）: 證交所MIS這份資料本質是盤中預估值（投信/總代理人自己算的
       // 「預估淨值」，不是收盤後結算的正式淨值），標籤要清楚標示「預估」，不能讓人誤以為是
       // 官方結算後的折溢價；附上資料日期，跟上面trackingMetrics同一套「標示來源跟日期」慣例。
-      const premiumLabel = "預估折溢價（證交所MIS）";
+      // 2026-12-23 第二十三輪第三點：證交所MIS只涵蓋台股ETF，美股/海外ETF沒有這個來源——
+      // label跟顯示文字都要看這筆資料實際存不存在才決定要不要提「證交所MIS」，不能對所有ETF
+      // 都寫死台股專屬用語；沒有資料時這兩個欄位整列不顯示（見下方summary/keyData的filter）。
+      const premiumLabel = sameDatePremium != null ? "預估折溢價（證交所MIS）" : "預估折溢價";
       const premiumDisplay = sameDatePremium != null && premiumRow
         ? `${fmt(sameDatePremium, "%")}（${dateText(premiumRow.date)}盤中預估，來源：證交所MIS）`
-        : "—";
+        : null;
+      const navLabel = sameDateNav != null ? "NAV（同期，證交所MIS盤中預估）" : "NAV（同期）";
       // 同一檔持股被不同來源各寫一筆時，優先留 ETF_OFFICIAL_DAILY_SNAPSHOT 那一筆（官方每日快照
       // 流程，比舊版URL字串來源的欄位更完整）；兩者都沒有就留先出現的那筆，不是用猜的，只是避免
       // 同一檔重複顯示兩次。
@@ -173,10 +177,10 @@ export default async function EtfDetailPage({ params }: { params: Promise<{ code
         // 新發明一套算法。
         { label: "追蹤差距（累計）", value: trackingRow?.cumulative_pct != null ? `${fmt(trackingRow.cumulative_pct, "%")}（計算期間：${trackingRow.observation_date.getFullYear()}-01-01 至 ${dateText(trackingRow.observation_date)}，來源：元大投信官網，每年初重新起算）` : "無資料" },
       ] : [];
-      data = { type: "ETF", code: etf.code, name: etf.name, officialName: etf.nameEn ?? undefined, exchange: etf.exchange ?? undefined, region: etf.region ?? undefined, currency: etf.currency, isin: etf.isin ?? undefined, summary: [metric("最新價格", latest), metric("NAV（同期，證交所MIS盤中預估）", sameDateNav), { label: premiumLabel, value: premiumDisplay }, { label: "漲跌 / 漲跌幅", value: change == null || !previous ? "—" : `${fmt(change)} / ${((change / previous) * 100).toFixed(2)}%` }], performance: [metric("1M", etf.return1m, "%"), metric("3M", etf.return3m, "%"), metric("6M", etf.return6m, "%"), metric("YTD", etf.returnYtd, "%"), metric("1Y", etf.return1y, "%"), metric("3Y", etf.return3y, "%"), metric("5Y", etf.return5y, "%")], risk: [volatilityMetric, metric("Beta", etf.beta), metric("Max Drawdown", etf.maxDrawdown, "%"), sharpeMetric, ...(riskMethodNote ? [{ label: "計算方法", value: riskMethodNote }] : [])], keyData: [metric("NAV", etf.latestNav), metric("AUM", etf.aum), (etf.expenseRatio == null && expenseRatioTierText) ? { label: "Expense Ratio", value: `${expenseRatioTierText}（原文為官網費率級距/區間，本App未自行加權換算）` } : metric("Expense Ratio", pctFraction(etf.expenseRatio), "%"), etf.distributionFreq === "NONE" ? { label: "Dividend Yield", value: "本基金不配息（來源：發行商官網「收益分配」欄位）" }
+      data = { type: "ETF", code: etf.code, name: etf.name, officialName: etf.nameEn ?? undefined, exchange: etf.exchange ?? undefined, region: etf.region ?? undefined, currency: etf.currency, isin: etf.isin ?? undefined, summary: [metric("最新價格", latest), ...(sameDateNav != null ? [metric(navLabel, sameDateNav)] : []), ...(premiumDisplay != null ? [{ label: premiumLabel, value: premiumDisplay }] : []), { label: "漲跌 / 漲跌幅", value: change == null || !previous ? "—" : `${fmt(change)} / ${((change / previous) * 100).toFixed(2)}%` }], performance: [metric("1M", etf.return1m, "%"), metric("3M", etf.return3m, "%"), metric("6M", etf.return6m, "%"), metric("YTD", etf.returnYtd, "%"), metric("1Y", etf.return1y, "%"), metric("3Y", etf.return3y, "%"), metric("5Y", etf.return5y, "%")], risk: [volatilityMetric, metric("Beta", etf.beta), metric("Max Drawdown", etf.maxDrawdown, "%"), sharpeMetric, ...(riskMethodNote ? [{ label: "計算方法", value: riskMethodNote }] : [])], keyData: [metric("NAV", etf.latestNav), metric("AUM", etf.aum), (etf.expenseRatio == null && expenseRatioTierText) ? { label: "Expense Ratio", value: `${expenseRatioTierText}（原文為官網費率級距/區間，本App未自行加權換算）` } : metric("Expense Ratio", pctFraction(etf.expenseRatio), "%"), etf.distributionFreq === "NONE" ? { label: "Dividend Yield", value: "本基金不配息（來源：發行商官網「收益分配」欄位）" }
         : etf.distributionFreq === "NO_DIST_12M_YAHOO" ? { label: "Dividend Yield", value: "近12個月未配息（來源：Yahoo）" }
         : (etf.distributionFreq === "UNSPECIFIED" && etf.dividendYield == null) ? { label: "Dividend Yield", value: "可配息，至今未曾配息（資料來源：發行商官網、Yahoo）" }
-        : metric("Dividend Yield", pctFraction(etf.dividendYield), "%"), { label: "Issuer", value: etf.provider }, { label: "Asset Class", value: etf.category ?? "—" }, { label: "Benchmark", value: etf.benchmark ?? "—" }, { label: "Holdings Count", value: dedupedHoldings.length ? `${dedupedHoldings.length}${npportHoldingsNote}` : "—" }, { label: premiumLabel, value: premiumDisplay }, ...trackingMetrics], relatedData: related, history: allHistory, priceDate: dateText(latestRow?.date ?? etf.priceUpdatedAt), source: etf.dataProvider ?? etf.provider, lastUpdated: dateText(etf.updatedAt), updatedAt: dateText(etf.priceUpdatedAt ?? etf.updatedAt), frequency: "依既有 ETF Canonical Data 更新", freshnessStatus: displayFreshness };
+        : metric("Dividend Yield", pctFraction(etf.dividendYield), "%"), { label: "Issuer", value: etf.provider }, { label: "Asset Class", value: etf.category ?? "—" }, { label: "Benchmark", value: etf.benchmark ?? "—" }, { label: "Holdings Count", value: dedupedHoldings.length ? `${dedupedHoldings.length}${npportHoldingsNote}` : "—" }, ...(premiumDisplay != null ? [{ label: premiumLabel, value: premiumDisplay }] : []), ...trackingMetrics], relatedData: related, history: allHistory, priceDate: dateText(latestRow?.date ?? etf.priceUpdatedAt), source: etf.dataProvider ?? etf.provider, lastUpdated: dateText(etf.updatedAt), updatedAt: dateText(etf.priceUpdatedAt ?? etf.updatedAt), frequency: "依既有 ETF Canonical Data 更新", freshnessStatus: displayFreshness };
     }
   } catch { data = null; }
   if (!data) notFound();

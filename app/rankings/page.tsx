@@ -67,7 +67,7 @@ async function fetchRanking(assetType: AssetType, rankingType: RankingType, opts
   return res.json();
 }
 
-function RankingTable() {
+function RankingTable({ onLatestDate }: { onLatestDate: (date: string | null) => void }) {
   const [assetType, setAssetType] = useState<AssetType>("ETF");
   const [dimension, setDimension] = useState<RankingType>("PERFORMANCE");
   const [period, setPeriod] = useState<Period>("1Y");
@@ -95,7 +95,14 @@ function RankingTable() {
     const controller = new AbortController();
     setState({ status: "loading" });
     fetchRanking(assetType, dimension, { ...(dimension === "PERFORMANCE" ? { period } : {}), category }, controller.signal)
-      .then((data) => !controller.signal.aborted && setState({ status: "ready", data }))
+      .then((data) => {
+        if (controller.signal.aborted) return;
+        setState({ status: "ready", data });
+        // 2026-12-23 第二十三輪第三點：「資料更新時間」原本是寫死的「—」，從沒接過真實資料；
+        // 改成取這批排行結果裡最新的 priceDate（本來就是純日期字串，不含秒），沒有結果時清空。
+        const dates = data.results.map((row) => row.priceDate).filter((d): d is string => Boolean(d));
+        onLatestDate(dates.length ? dates.sort().at(-1)! : null);
+      })
       .catch(() => !controller.signal.aborted && setState({ status: "error" }));
     return () => controller.abort();
   }, [assetType, dimension, period, category]);
@@ -152,6 +159,7 @@ function RankingTable() {
 
 export default function RankingsPage() {
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
+  const [latestDate, setLatestDate] = useState<string | null>(null);
   const headerRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -198,12 +206,12 @@ export default function RankingsPage() {
             <h1 className="mt-4 text-[42px] font-black tracking-[-0.03em] md:text-[52px]">全球排行榜</h1>
             <p className="mt-4 text-[17px] leading-8 text-slate-400">快速探索不同市場與投資商品的表現排行。</p>
           </div>
-          <div className="text-[13px] text-slate-500">資料更新時間：—</div>
+          <div className="text-[13px] text-slate-500">資料更新時間：{latestDate ?? "—"}</div>
         </section>
 
         {/* 2026-10-24: 接上 /api/rankings/performance（既有、已上線、App 排行中心本來就在用的
             同一支 API），取代之前永遠顯示「資料準備中」的死畫面。 */}
-        <RankingTable />
+        <RankingTable onLatestDate={setLatestDate} />
 
       </div>
     </main>
