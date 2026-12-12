@@ -347,5 +347,10 @@
   ],
   "regions": [
     "sin1"
-  ]
+  ],
+  "git": {
+    "deploymentEnabled": {
+      "master": false
+    }
+  }
 }
